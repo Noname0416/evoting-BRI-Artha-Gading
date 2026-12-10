@@ -1592,25 +1592,48 @@
     }
 
     .candidate-pick-grid-compact .candidate-pick-card {
-      padding: 13px 10px 12px;
-      gap: 6px;
+      padding: 14px 14px 13px;
+      gap: 10px;
       border-radius: 16px;
+      flex-direction: row;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .candidate-pick-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      padding-right: 28px;
+    }
+
+    .candidate-pick-card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 5px;
+      text-align: left;
     }
 
     .candidate-pick-grid-compact .cand-avatar-pick {
-      width: 88px;
-      height: 88px;
+      width: 104px;
+      height: 104px;
       border-radius: 16px;
-      font-size: 1.32rem;
-      object-fit: contain;
-      padding: 2px;
+      font-size: 1.45rem;
+      object-fit: cover;
+      object-position: top center;
+      padding: 0;
       background: var(--bg-card);
     }
 
     .candidate-pick-grid-compact .pick-name {
-      font-size: 0.96rem;
-      line-height: 1.25;
+      font-size: 1rem;
+      line-height: 1.22;
       cursor: pointer;
+      word-break: break-word;
     }
 
     .candidate-pick-grid-compact .pick-name:hover {
@@ -1620,7 +1643,12 @@
 
     .candidate-pick-grid-compact .pick-sub {
       font-size: 0.74rem;
-      padding: 2px 9px;
+      padding: 2px 10px;
+      text-align: left;
+    }
+
+    .candidate-pick-grid-compact .pick-mini-actions {
+      justify-content: flex-start;
     }
 
     .pick-rank-pill {
@@ -1784,9 +1812,9 @@
       position: relative;
       width: 100%;
       flex-direction: column;
-      align-items: center;
-      text-align: center;
-      padding: 22px 16px 18px;
+      align-items: stretch;
+      text-align: left;
+      padding: 16px;
       background: var(--bg-tint);
       border: 2px solid var(--border-soft);
       border-radius: 18px;
@@ -2063,8 +2091,8 @@
             <p class="card-subtitle">Klik foto atau nama kandidat untuk membuka slide profil, atau ketuk kartu untuk memilih</p>
           </div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-            <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
             <span class="hasil-admin-actions" style="display: inline-flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
               <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
               <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
             </span>
@@ -3349,7 +3377,7 @@
                 ${getAvatarHtml(item.cand, "cand-avatar-rank-big cand-avatar-clickable podium-photo-motion", `openCandidateProfileSlide('${safeId}', 'next')`)}
                 ${isWinner ? `<span class="podium-cheek left"></span><span class="podium-cheek right"></span>` : ""}
               </div>
-              <span class="podium-cute-badge">${cuteEmoji} ${isWinner ? "Gemoy Juara!" : "Keren Banget!"}</span>
+              <span class="podium-cute-badge">${cuteEmoji} ${isWinner ? "Selamat !!!" : "Selamat!"}</span>
               <div class="podium-name" onclick="openCandidateProfileSlide('${safeId}', 'next')" title="Klik untuk melihat Slide Profil">${escapeHtml(item.cand.name)}</div>
               <div class="rank-role">${escapeHtml(item.cand.unit || "Kandidat CAK")}</div>
               <div class="podium-score-pill">${votes} Suara • ${pct}%</div>
@@ -3882,32 +3910,36 @@
           >
             <span class="pick-rank-pill">#${rank}${rank === 1 && totalVotes > 0 ? " Unggul" : ""}</span>
             <span class="pick-check-badge">${isSelected ? "✓" : ""}</span>
-            <div onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" style="display: inline-flex;">
-              ${getAvatarHtml(cand, "cand-avatar-pick cand-avatar-clickable")}
-            </div>
-            <span class="pick-name" onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" title="Klik untuk melihat Slide Profil">${escapeHtml(cand.name)}</span>
-            <span class="pick-sub">${escapeHtml(cand.unit || "Kandidat")}</span>
-
-            <div class="pick-realtime-bar-wrap">
-              <div class="pick-realtime-numbers">
-                <span class="pick-realtime-votes">${votes} Suara</span>
-                <span class="pick-realtime-pct">${pct}%</span>
+            <div class="candidate-pick-card-top">
+              <div onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" style="display: inline-flex; flex-shrink: 0;">
+                ${getAvatarHtml(cand, "cand-avatar-pick cand-avatar-clickable")}
               </div>
-              <div class="progress-track" style="height: 8px;">
-                <div class="progress-fill" style="width: ${pct}%;"></div>
-              </div>
-            </div>
+              <div class="candidate-pick-card-body">
+                <span class="pick-name" onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" title="Klik untuk melihat Slide Profil">${escapeHtml(cand.name)}</span>
+                <span class="pick-sub">${escapeHtml(cand.unit || "Kandidat")}</span>
 
-            <div class="pick-mini-actions" onclick="event.stopPropagation();">
-              <button type="button" class="btn-bri pick-mini-btn" onclick="openCandidateProfileSlide('${safeId}', 'next')">
-                Profil
-              </button>
-              <button type="button" class="btn-orange pick-mini-btn" onclick="openCandidateMessagesModal('${safeId}')">
-                Pesan (${msgCount})
-              </button>
-              <button type="button" class="btn-outline pick-mini-btn hasil-admin-actions" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${safeId}', false, '')">
-                +1
-              </button>
+                <div class="pick-realtime-bar-wrap">
+                  <div class="pick-realtime-numbers">
+                    <span class="pick-realtime-votes">${votes} Suara</span>
+                    <span class="pick-realtime-pct">${pct}%</span>
+                  </div>
+                  <div class="progress-track" style="height: 8px;">
+                    <div class="progress-fill" style="width: ${pct}%;"></div>
+                  </div>
+                </div>
+
+                <div class="pick-mini-actions" onclick="event.stopPropagation();">
+                  <button type="button" class="btn-bri pick-mini-btn" onclick="openCandidateProfileSlide('${safeId}', 'next')">
+                    Profil
+                  </button>
+                  <button type="button" class="btn-orange pick-mini-btn" onclick="openCandidateMessagesModal('${safeId}')">
+                    Pesan (${msgCount})
+                  </button>
+                  <button type="button" class="btn-outline pick-mini-btn hasil-admin-actions" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${safeId}', false, '')">
+                    +1
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         `;
