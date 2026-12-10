@@ -564,73 +564,17 @@
       }
     }
 
-    @keyframes kahootDrumReveal {
-      0% {
-        opacity: 0.65;
-        transform: translateY(28px) scale(0.92);
-        filter: blur(8px) saturate(0.75);
-      }
-      50% {
-        opacity: 0.96;
-        transform: translateY(-5px) scale(1.02);
-        filter: blur(2px) saturate(1.05);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0px) saturate(1);
-      }
-    }
-
-    @keyframes suspensePulse {
-      0%, 100% {
-        transform: translateY(0) scale(0.99);
-        filter: blur(7px) brightness(0.88) saturate(0.8);
-      }
-      50% {
-        transform: translateY(-3px) scale(1.01);
-        filter: blur(5px) brightness(0.98) saturate(0.95);
-      }
-    }
-
     .podium-slot {
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      filter: none;
-      transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1), filter 0.65s ease;
+      animation: podiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .podium-slot.is-hidden-slot {
-      opacity: 0.55;
-      transform: translateY(14px) scale(0.96);
-      filter: blur(9px) grayscale(0.35) brightness(0.82);
-    }
-
-    .podium-slot.is-suspense {
-      opacity: 0.92;
-      transform: translateY(0) scale(1.01);
-      filter: blur(6px) grayscale(0.15) brightness(0.94);
-      animation: suspensePulse 0.95s ease-in-out infinite;
-    }
-
-    .podium-slot.is-revealed,
-    .podium-slot.is-persisted {
-      opacity: 1 !important;
-      transform: translateY(0) scale(1) !important;
-      filter: blur(0px) grayscale(0) brightness(1) !important;
-    }
-
-    .podium-slot.is-revealed {
-      animation: kahootDrumReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .podium-slot.slot-1.is-revealed .podium-pedestal {
-      box-shadow: 0 18px 38px rgba(243, 112, 33, 0.52), 0 0 26px rgba(255, 184, 0, 0.48);
-    }
+    .podium-slot.slot-1 { animation-delay: 0.25s; }
+    .podium-slot.slot-2 { animation-delay: 0.08s; }
+    .podium-slot.slot-3 { animation-delay: 0.16s; }
 
     .podium-contender {
       display: flex;
@@ -976,41 +920,13 @@
     }
 
     body.full-view-mode .ranking-list {
-      grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: 8px;
-      overflow-x: hidden;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
     }
 
     body.full-view-mode .rank-item {
-      min-width: 0;
-      padding: 8px 7px;
-      gap: 5px;
-    }
-
-    body.full-view-mode .rank-item .cand-avatar-rank-big,
-    body.full-view-mode .rank-item.rank-1 .cand-avatar-rank-big {
-      width: 48px;
-      height: 48px;
-      font-size: 0.95rem;
-      border-radius: 14px;
-    }
-
-    body.full-view-mode .rank-item .rank-name {
-      font-size: 0.82rem;
-    }
-
-    body.full-view-mode .rank-item .rank-role {
-      font-size: 0.68rem;
-    }
-
-    body.full-view-mode .rank-item .rank-votes,
-    body.full-view-mode .rank-item .rank-percent {
-      font-size: 0.76rem;
-    }
-
-    body.full-view-mode .rank-item .btn-sm {
-      padding: 4px 6px;
-      font-size: 0.65rem;
+      padding: 10px 12px;
+      gap: 7px;
     }
 
     /* Mahkota & ekspresi imut/lucu di Podium Pemenang */
@@ -1312,60 +1228,23 @@
 
     .ranking-list {
       display: grid;
-      grid-template-columns: repeat(6, minmax(150px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
       align-items: stretch;
-      overflow-x: auto;
-      padding-bottom: 4px;
     }
 
     .rank-item {
       background: var(--bg-tint);
       border: 1px solid var(--border-soft);
-      border-radius: 18px;
-      padding: 12px 10px;
+      border-radius: 20px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      gap: 8px;
-      min-width: 145px;
+      gap: 12px;
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-    }
-
-    .rank-item .cand-avatar-rank-big {
-      width: 68px;
-      height: 68px;
-      border-radius: 18px;
-      font-size: 1.25rem;
-    }
-
-    .rank-item.rank-1 .cand-avatar-rank-big {
-      width: 74px;
-      height: 74px;
-    }
-
-    .rank-item .rank-name {
-      font-size: 0.96rem;
-      line-height: 1.25;
-    }
-
-    .rank-item .rank-role {
-      font-size: 0.74rem;
-    }
-
-    .rank-item .rank-votes {
-      font-size: 0.96rem;
-    }
-
-    .rank-item .rank-percent {
-      font-size: 0.84rem;
-    }
-
-    .rank-item .btn-sm {
-      padding: 5px 8px;
-      font-size: 0.7rem;
     }
 
     .rank-item:hover {
@@ -1865,7 +1744,6 @@
         <span id="connection-status-pill" class="status-pill">Menghubungkan Online...</span>
       </div>
       <div class="header-right-actions">
-        <button type="button" id="audio-toggle-btn" class="btn-outline btn-sm" onclick="toggleAudioEngine()">Suara: ON</button>
         <button type="button" id="fullview-toggle-btn" class="btn-bri btn-sm" onclick="toggleFullView()">Full View</button>
         <span class="header-desktop-tools">
           <button type="button" id="theme-toggle-btn" class="btn-outline btn-sm" onclick="toggleTheme()">Mode Gelap</button>
@@ -2061,12 +1939,11 @@
       <div class="card anim-enter" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Polling Selesai • Podium Peringkat #3 &rarr; #2 &rarr; #1</h2>
-            <p class="card-subtitle">Pengumuman bertahap lambat ala Kahoot: mulai dari Peringkat #3, lalu #2, lalu Juara #1!</p>
+            <h2 class="card-title">Polling Selesai • Podium Peringkat #1, #2 &amp; #3</h2>
+            <p class="card-subtitle">Pengumuman peringkat teratas dalam bagan podium interaktif ala Kahoot</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" id="podium-music-btn" class="btn-outline btn-sm" onclick="toggleAudioEngine()">Musik: ON</button>
-            <button type="button" class="btn-bri btn-sm" onclick="replayPodiumAnimation()">Putar Ulang (#3 &rarr; #2 &rarr; #1)</button>
+            <button type="button" class="btn-bri btn-sm" onclick="replayPodiumAnimation()">Putar Ulang Podium</button>
             <button type="button" class="btn-outline btn-sm" onclick="switchTab('hasil')">Kembali ke Hasil</button>
           </div>
         </div>
@@ -2204,9 +2081,7 @@
       { id: "cand_1", name: "Andi Pratama", unit: "Operasional", photo: "", votes: 0, updatedAt: 1 },
       { id: "cand_2", name: "Siti Rahmawati", unit: "Layanan Nasabah", photo: "", votes: 0, updatedAt: 2 },
       { id: "cand_3", name: "Budi Santoso", unit: "IT & Digital", photo: "", votes: 0, updatedAt: 3 },
-      { id: "cand_4", name: "Dewi Lestari", unit: "Pemasaran", photo: "", votes: 0, updatedAt: 4 },
-      { id: "cand_5", name: "Rizky Kurniawan", unit: "Kredit & Mikro", photo: "", votes: 0, updatedAt: 5 },
-      { id: "cand_6", name: "Nadia Putri", unit: "Bisnis & Dana", photo: "", votes: 0, updatedAt: 6 }
+      { id: "cand_4", name: "Dewi Lestari", unit: "Pemasaran", photo: "", votes: 0, updatedAt: 4 }
     ];
 
     let candidates = [];
@@ -3233,446 +3108,10 @@
       }
     });
 
-    /* =====================================================================
-       WEB AUDIO ENGINE: MUSIK MENUNGGU POLLING + PODIUM KAHOOT (#3 -> #2 -> #1)
-       ===================================================================== */
-    const AUDIO_PREF_KEY = "bri_evoting_audio_enabled_v1";
-    let audioEnabled = localStorage.getItem(AUDIO_PREF_KEY) !== "false";
-    let audioCtx = null;
-    let musicLoopTimer = null;
-    let musicStepIndex = 0;
-    let currentMusicMode = "none"; // "waiting" | "podium" | "none"
-    let podiumRevealTimers = [];
-    let podiumRevealToken = 0;
-
-    function ensureAudioContext() {
-      if (!audioEnabled) return null;
-      const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-      if (!AudioContextClass) return null;
-      if (!audioCtx) {
-        audioCtx = new AudioContextClass();
-      }
-      if (audioCtx.state === "suspended") {
-        audioCtx.resume().catch(() => {});
-      }
-      return audioCtx;
-    }
-
-    function syncAudioButtons() {
-      const topBtn = document.getElementById("audio-toggle-btn");
-      const podBtn = document.getElementById("podium-music-btn");
-      if (topBtn) topBtn.textContent = audioEnabled ? "Suara: ON" : "Suara: OFF";
-      if (podBtn) podBtn.textContent = audioEnabled ? "Musik: ON" : "Musik: OFF";
-    }
-
-    function toggleAudioEngine() {
-      audioEnabled = !audioEnabled;
-      localStorage.setItem(AUDIO_PREF_KEY, String(audioEnabled));
-      syncAudioButtons();
-      if (!audioEnabled) {
-        stopMusicLoop();
-        showToast("Suara & musik latar dimatikan.");
-      } else {
-        ensureAudioContext();
-        const activeMode = getDesiredMusicModeForCurrentState();
-        startMusicMode(activeMode);
-        showToast("Suara & musik ceria diaktifkan!");
-      }
-    }
-
-    function playTone(freq, duration = 0.24, type = "sine", gainPeak = 0.065, delaySec = 0, slideToFreq = null, filterCutoff = 2400) {
-      const ctx = ensureAudioContext();
-      if (!ctx || !audioEnabled || !freq) return;
-
-      const startTime = ctx.currentTime + delaySec;
-      const osc = ctx.createOscillator();
-      const filter = ctx.createBiquadFilter();
-      const gain = ctx.createGain();
-
-      osc.type = type;
-      osc.frequency.setValueAtTime(freq, startTime);
-      if (slideToFreq) {
-        osc.frequency.exponentialRampToValueAtTime(slideToFreq, startTime + duration);
-      }
-
-      filter.type = "lowpass";
-      filter.frequency.setValueAtTime(filterCutoff, startTime);
-
-      const attack = Math.min(0.045, duration * 0.25);
-      gain.gain.setValueAtTime(0.0001, startTime);
-      gain.gain.linearRampToValueAtTime(gainPeak, startTime + attack);
-      gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(ctx.destination);
-
-      osc.start(startTime);
-      osc.stop(startTime + duration + 0.03);
-    }
-
-    function playWarmChord(freqs, duration = 0.75, gainPeak = 0.032, delaySec = 0) {
-      freqs.forEach((f, idx) => {
-        playTone(f, duration, "sine", gainPeak, delaySec + idx * 0.02, null, 1500);
-      });
-    }
-
-    function playSoftPop(pitch = 620) {
-      playTone(pitch, 0.09, "sine", 0.045, 0, pitch * 1.15, 1800);
-    }
-
-    function playDrumHit(velocity = 1.0, pitchBoost = 0) {
-      const ctx = ensureAudioContext();
-      if (!ctx || !audioEnabled) return;
-
-      const now = ctx.currentTime;
-
-      // 1. Snare drum (white noise burst melalui bandpass filter + body tone)
-      const bufferSize = Math.floor(ctx.sampleRate * 0.16);
-      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
-      const output = noiseBuffer.getChannelData(0);
-      for (let i = 0; i < bufferSize; i++) {
-        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.045));
-      }
-
-      const whiteNoise = ctx.createBufferSource();
-      whiteNoise.buffer = noiseBuffer;
-
-      const snareFilter = ctx.createBiquadFilter();
-      snareFilter.type = "bandpass";
-      snareFilter.frequency.setValueAtTime(1650 + pitchBoost * 180, now);
-      snareFilter.Q.setValueAtTime(1.4, now);
-
-      const snareGain = ctx.createGain();
-      snareGain.gain.setValueAtTime(0.11 * velocity, now);
-      snareGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.15);
-
-      whiteNoise.connect(snareFilter);
-      snareFilter.connect(snareGain);
-      snareGain.connect(ctx.destination);
-      whiteNoise.start(now);
-      whiteNoise.stop(now + 0.16);
-
-      // 2. Kick / Tom drum low-end punch
-      const tomOsc = ctx.createOscillator();
-      const tomGain = ctx.createGain();
-      const startFreq = 135 + pitchBoost * 16;
-      const endFreq = 52;
-      tomOsc.type = "sine";
-      tomOsc.frequency.setValueAtTime(startFreq, now);
-      tomOsc.frequency.exponentialRampToValueAtTime(endFreq, now + 0.18);
-
-      tomGain.gain.setValueAtTime(0.14 * velocity, now);
-      tomGain.gain.exponentialRampToValueAtTime(0.0008, now + 0.19);
-
-      tomOsc.connect(tomGain);
-      tomGain.connect(ctx.destination);
-      tomOsc.start(now);
-      tomOsc.stop(now + 0.20);
-    }
-
-    function playDrumRollBeat(step = 0) {
-      playDrumHit(0.95, step % 3);
-      setTimeout(() => {
-        if (audioEnabled) playDrumHit(1.05, (step + 1) % 3);
-      }, 110);
-    }
-
-    function playRankRevealFanfare(rank) {
-      // Musik saat menampilkan pemenang: murni ketukan drum beruntun (tanpa melodi synth)
-      if (rank === 3) {
-        playDrumHit(1.0, 0);
-        setTimeout(() => audioEnabled && playDrumHit(1.05, 1), 150);
-        setTimeout(() => audioEnabled && playDrumHit(1.25, 2), 300);
-      } else if (rank === 2) {
-        playDrumHit(1.05, 1);
-        setTimeout(() => audioEnabled && playDrumHit(1.15, 2), 140);
-        setTimeout(() => audioEnabled && playDrumHit(1.35, 3), 280);
-      } else if (rank === 1) {
-        playDrumHit(1.1, 1);
-        setTimeout(() => audioEnabled && playDrumHit(1.15, 2), 130);
-        setTimeout(() => audioEnabled && playDrumHit(1.25, 3), 260);
-        setTimeout(() => audioEnabled && playDrumHit(1.45, 4), 400);
-      }
-    }
-
-    const WAITING_POLLING_MELODY = [
-      { mel: 523.25, harm: 659.25, bass: 130.81, dur: 0.38, chord: [261.63, 329.63, 392.00, 493.88] },
-      { mel: 783.99, harm: 987.77, bass: 0,      dur: 0.36 },
-      { mel: 659.25, harm: 783.99, bass: 164.81, dur: 0.38 },
-      { mel: 587.33, harm: 783.99, bass: 146.83, dur: 0.42 },
-      { mel: 698.46, harm: 880.00, bass: 174.61, dur: 0.38, chord: [349.23, 440.00, 523.25, 659.25] },
-      { mel: 880.00, harm: 1046.50,bass: 0,      dur: 0.36 },
-      { mel: 783.99, harm: 987.77, bass: 196.00, dur: 0.38 },
-      { mel: 659.25, harm: 880.00, bass: 164.81, dur: 0.44 },
-      { mel: 587.33, harm: 880.00, bass: 146.83, dur: 0.38, chord: [293.66, 349.23, 440.00, 523.25] },
-      { mel: 659.25, harm: 880.00, bass: 0,      dur: 0.36 },
-      { mel: 783.99, harm: 987.77, bass: 196.00, dur: 0.38 },
-      { mel: 698.46, harm: 880.00, bass: 174.61, dur: 0.42 },
-      { mel: 659.25, harm: 783.99, bass: 196.00, dur: 0.38, chord: [261.63, 329.63, 392.00, 493.88] },
-      { mel: 587.33, harm: 783.99, bass: 146.83, dur: 0.36 },
-      { mel: 523.25, harm: 659.25, bass: 130.81, dur: 0.52 }
-    ];
-
-    const PODIUM_DRUM_PATTERN = [
-      { vel: 0.90, pitch: 0, accent: false },
-      { vel: 0.72, pitch: 1, accent: false },
-      { vel: 1.05, pitch: 2, accent: true  },
-      { vel: 0.75, pitch: 1, accent: false },
-      { vel: 0.95, pitch: 2, accent: false },
-      { vel: 0.80, pitch: 3, accent: false },
-      { vel: 1.15, pitch: 4, accent: true  },
-      { vel: 0.78, pitch: 1, accent: false }
-    ];
-
-    function stopMusicLoop() {
-      clearInterval(musicLoopTimer);
-      musicLoopTimer = null;
-      currentMusicMode = "none";
-    }
-
-    function startMusicMode(mode) {
-      if (!audioEnabled || mode === "none") {
-        stopMusicLoop();
-        return;
-      }
-      if (currentMusicMode === mode && musicLoopTimer) return;
-
-      stopMusicLoop();
-      currentMusicMode = mode;
-      musicStepIndex = 0;
-
-      if (mode === "podium") {
-        const tickDrum = () => {
-          if (!audioEnabled) {
-            stopMusicLoop();
-            return;
-          }
-          const beat = PODIUM_DRUM_PATTERN[musicStepIndex % PODIUM_DRUM_PATTERN.length];
-          playDrumHit(beat.vel, beat.pitch);
-          if (beat.accent) {
-            setTimeout(() => {
-              if (audioEnabled && currentMusicMode === "podium") {
-                playDrumHit(beat.vel * 0.88, beat.pitch + 1);
-              }
-            }, 125);
-          }
-          musicStepIndex++;
-        };
-        tickDrum();
-        musicLoopTimer = setInterval(tickDrum, 280);
-        return;
-      }
-
-      const stepMs = 360;
-      const tickNote = () => {
-        if (!audioEnabled) {
-          stopMusicLoop();
-          return;
-        }
-        const item = WAITING_POLLING_MELODY[musicStepIndex % WAITING_POLLING_MELODY.length];
-        playTone(item.mel, item.dur, "sine", 0.048, 0, null, 2100);
-        if (item.harm) {
-          playTone(item.harm, item.dur * 0.95, "sine", 0.022, 0.025, null, 1800);
-        }
-        if (item.chord) {
-          playWarmChord(item.chord, item.dur * 1.9, 0.018, 0);
-        }
-        if (item.bass) {
-          playTone(item.bass, item.dur * 1.35, "sine", 0.04, 0, null, 520);
-        }
-        musicStepIndex++;
-      };
-
-      tickNote();
-      musicLoopTimer = setInterval(tickNote, stepMs);
-    }
-
-    function getDesiredMusicModeForCurrentState() {
-      const selesaiSec = document.getElementById("section-selesai");
-      if (selesaiSec && !selesaiSec.classList.contains("hidden")) {
-        return "podium";
-      }
-      return "waiting";
-    }
-
-    const _origSwitchTab = switchTab;
-    switchTab = function(tabName) {
-      _origSwitchTab(tabName);
-      playSoftPop(tabName === "hasil" ? 680 : 560);
-      if (tabName === "selesai") {
-        startMusicMode("podium");
-      } else {
-        startMusicMode("waiting");
-      }
-    };
-
-    function clearPodiumRevealTimers() {
-      podiumRevealTimers.forEach(t => clearTimeout(t));
-      podiumRevealTimers = [];
-    }
-
-    function runKahootSequentialPodiumReveal() {
-      clearPodiumRevealTimers();
-      podiumRevealToken += 1;
-      const token = podiumRevealToken;
-
-      const slotsByRank = {
-        3: document.querySelector("#podium-container .podium-slot.slot-3"),
-        2: document.querySelector("#podium-container .podium-slot.slot-2"),
-        1: document.querySelector("#podium-container .podium-slot.slot-1")
-      };
-
-      // Urutan wajib: Peringkat #3 -> #2 -> #1
-      const revealSequence = [3, 2, 1].filter(r => Boolean(slotsByRank[r]));
-
-      Object.values(slotsByRank).forEach(el => {
-        if (!el) return;
-        el.classList.remove("is-revealed", "is-suspense", "is-persisted");
-        el.classList.add("is-hidden-slot");
-      });
-
-      if (revealSequence.length === 0) return;
-
-      let elapsedMs = 850;
-
-      revealSequence.forEach((rank, idx) => {
-        const slotEl = slotsByRank[rank];
-        const suspenseStart = Math.max(0, elapsedMs - 950);
-
-        podiumRevealTimers.push(setTimeout(() => {
-          if (token !== podiumRevealToken || !slotEl) return;
-          // Pastikan pemenang yang sudah muncul sebelumnya tetap tampil utuh
-          Object.entries(slotsByRank).forEach(([rKey, prevEl]) => {
-            if (!prevEl) return;
-            if (Number(rKey) > rank && prevEl.classList.contains("is-persisted")) {
-              prevEl.classList.remove("is-hidden-slot", "is-suspense");
-              prevEl.classList.add("is-revealed", "is-persisted");
-            }
-          });
-          slotEl.classList.remove("is-hidden-slot");
-          slotEl.classList.add("is-suspense");
-          playDrumRollBeat(rank);
-        }, suspenseStart));
-
-        podiumRevealTimers.push(setTimeout(() => {
-          if (token !== podiumRevealToken || !slotEl) return;
-          slotEl.classList.remove("is-suspense", "is-hidden-slot");
-          slotEl.classList.add("is-revealed", "is-persisted");
-          playRankRevealFanfare(rank);
-          spawnFireworksAndConfetti();
-
-          if (rank === 1 || idx === revealSequence.length - 1) {
-            startMusicMode("podium");
-          }
-        }, elapsedMs));
-
-        elapsedMs += rank === 1 ? 2300 : 2100;
-      });
-    }
-
-    renderPodiumStage = function() {
-      const container = document.getElementById("podium-container");
-      if (!container) return;
-      const sorted = getSortedCandidates();
-      const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
-
-      if (sorted.length === 0) {
-        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Belum ada kandidat untuk ditampilkan di podium.</div>`;
-        return;
-      }
-
-      const first = sorted[0] || null;
-      const second = sorted[1] || null;
-      const third = sorted[2] || null;
-
-      // Susunan podium: Juara #2 (kiri), Juara #1 (tengah), Juara #3 (kanan), diumumkan berurutan #3 -> #2 -> #1 dan tetap tampil
-      const slots = [
-        { rank: 2, slotClass: "slot-2", medal: "Peringkat #2", cand: second },
-        { rank: 1, slotClass: "slot-1", medal: "Juara #1 • Podium Utama", cand: first },
-        { rank: 3, slotClass: "slot-3", medal: "Peringkat #3", cand: third }
-      ].filter(item => Boolean(item.cand));
-
-      const crownSvg = `
-        <svg class="podium-crown-svg" viewBox="0 0 64 44" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Mahkota Juara">
-          <path d="M6 36L11 12L23 24L32 7L41 24L53 12L58 36H6Z" fill="#FFB800" stroke="#D95B10" stroke-width="3" stroke-linejoin="round"/>
-          <circle cx="11" cy="10" r="4" fill="#FF6B9D"/>
-          <circle cx="32" cy="5" r="4.5" fill="#00B4F0"/>
-          <circle cx="53" cy="10" r="4" fill="#FF6B9D"/>
-          <rect x="8" y="35" width="48" height="6" rx="3" fill="#F37021"/>
-        </svg>
-      `;
-
-      container.innerHTML = slots.map(item => {
-        const votes = Number(item.cand.votes) || 0;
-        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
-        const msgCount = getMessagesForCandidate(item.cand.id).length;
-        const isWinner = item.rank === 1;
-        const cuteEmoji = item.rank === 1 ? "(*^w^*)" : (item.rank === 2 ? "(≧◡≦)" : "(^‿^)");
-
-        return `
-          <div class="podium-slot ${item.slotClass} is-hidden-slot">
-            <div class="podium-contender">
-              ${isWinner ? `<div class="podium-crown-wrap">${crownSvg}</div>` : ""}
-              <span class="podium-medal">${item.medal}</span>
-              <div class="podium-avatar-cute-frame">
-                ${getAvatarHtml(item.cand, "cand-avatar-rank-big podium-photo-motion")}
-                ${isWinner ? `<span class="podium-cheek left"></span><span class="podium-cheek right"></span>` : ""}
-              </div>
-              <span class="podium-cute-badge">${cuteEmoji} ${isWinner ? "Gemoy Juara!" : "Keren Banget!"}</span>
-              <div class="podium-name">${escapeHtml(item.cand.name)}</div>
-              <div class="rank-role">${escapeHtml(item.cand.unit || "Kandidat CAK")}</div>
-              <div class="podium-score-pill">${votes} Suara • ${pct}%</div>
-              <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${escapeHtml(item.cand.id)}')">
-                Baca Pesan Pemilih (${msgCount})
-              </button>
-            </div>
-            <div class="podium-pedestal">
-              <span class="podium-rank-big">#${item.rank}</span>
-              <span style="font-size: 0.78rem; opacity: 0.92;">${votes} Suara</span>
-            </div>
-          </div>
-        `;
-      }).join("");
-
-      runKahootSequentialPodiumReveal();
-    };
-
-    replayPodiumAnimation = function() {
-      startMusicMode("podium");
-      renderPodiumStage();
-      showToast("Memutar ulang pengumuman #3 -> #2 -> #1 dengan irama drum!");
-    };
-
-    finishPollingPodium = function() {
-      if (document.body.classList.contains("voter-mobile-mode")) {
-        switchTab("hasil");
-        return;
-      }
-      switchTab("selesai");
-      startMusicMode("podium");
-      renderPodiumStage();
-      showToast("Polling selesai! Mengumumkan #3 -> #2 -> #1 dengan irama drum...");
-    };
-
-    ["click", "keydown", "touchstart"].forEach(evtName => {
-      document.addEventListener(evtName, () => {
-        if (!audioEnabled) return;
-        ensureAudioContext();
-        if (!musicLoopTimer) {
-          startMusicMode(getDesiredMusicModeForCurrentState());
-        }
-      }, { passive: true });
-    });
-
-    syncAudioButtons();
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     checkUrlParams();
     updateQrAndLinks();
     startRealtimeLoop();
-    if (audioEnabled) {
-      startMusicMode(getDesiredMusicModeForCurrentState());
-    }
   </script>
 </body>
 </html>
