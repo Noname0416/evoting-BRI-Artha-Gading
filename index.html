@@ -1,0 +1,1427 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Voting &amp; Polling Kandidat • Scan QR Real-Time</title>
+  <style>
+    :root {
+      --bg-page: #edf5fc;
+      --bg-surface: #ffffff;
+      --bg-subtle: #dfeefb;
+      --border: #b8d6f0;
+      --border-strong: #8cc0ea;
+      --text-primary: #0a2540;
+      --text-secondary: #2b4c6f;
+      --text-muted: #52769c;
+      --navy-dark: #092c5c;
+      --navy-mid: #0e4a8a;
+      --sky-bright: #1d8cf8;
+      --sky-light: #e3f2fd;
+      --sky-ice: #f2f8ff;
+      --success: #0e7490;
+      --success-soft: #ecfeff;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --radius-lg: 18px;
+      --radius-md: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 4px 14px rgba(9, 44, 92, 0.08);
+      --shadow-md: 0 14px 32px -10px rgba(9, 44, 92, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background-color: var(--bg-page);
+      background-image:
+        radial-gradient(circle at 90% 8%, rgba(29, 140, 248, 0.15) 0, transparent 380px),
+        radial-gradient(circle at 8% 92%, rgba(9, 44, 92, 0.12) 0, transparent 380px);
+      color: var(--text-primary);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .top-band {
+      height: 5px;
+      width: 100%;
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-mid) 52%, var(--sky-bright) 100%);
+    }
+
+    header {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .header-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--navy-dark);
+      background: var(--sky-light);
+      border: 1px solid var(--border-strong);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sky-bright);
+      box-shadow: 0 0 0 3px rgba(29, 140, 248, 0.25);
+    }
+
+    .brand-title {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .status-pill {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--sky-ice);
+      color: var(--navy-mid);
+    }
+
+    .status-pill.is-online {
+      background: var(--success-soft);
+      border-color: #67e8f9;
+      color: var(--success);
+    }
+
+    .nav-bar {
+      background: var(--bg-subtle);
+      border-top: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      color: var(--text-secondary);
+      border: none;
+      border-bottom: 3px solid transparent;
+      border-radius: 0;
+      padding: 10px 18px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.16s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--navy-dark);
+      background: rgba(255, 255, 255, 0.65);
+    }
+
+    .nav-btn.active {
+      color: var(--navy-dark);
+      background: var(--bg-surface);
+      border-bottom-color: var(--sky-bright);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1260px;
+      margin: 0 auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      flex: 1;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy-mid);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .card-subtitle {
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      cursor: pointer;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-sky {
+      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--sky-bright) 100%);
+      color: #ffffff;
+    }
+
+    .btn-sky:hover:not(:disabled) {
+      filter: brightness(1.06);
+    }
+
+    .btn-outline {
+      background: var(--sky-ice);
+      color: var(--navy-dark);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover:not(:disabled) {
+      background: var(--sky-light);
+      border-color: var(--sky-bright);
+    }
+
+    .btn-danger-soft {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: #fecaca;
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.78rem;
+    }
+
+    /* Ringkasan Statistik Cepat */
+    .stats-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 640px) {
+      .stats-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--sky-ice);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .stat-label {
+      font-size: 0.73rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Grid Utama Papan Peringkat & QR */
+    .board-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 880px) {
+      .board-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .ranking-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    @keyframes popUpdate {
+      0% { box-shadow: 0 0 0 0 rgba(29, 140, 248, 0.45); }
+      100% { box-shadow: 0 0 0 10px rgba(29, 140, 248, 0); }
+    }
+
+    .rank-item {
+      background: var(--sky-ice);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .rank-item:hover {
+      border-color: var(--sky-bright);
+      background: #ffffff;
+    }
+
+    .rank-item.just-updated {
+      animation: popUpdate 0.85s ease;
+      border-color: var(--sky-bright);
+    }
+
+    .rank-item.rank-1 {
+      background: linear-gradient(120deg, #dbeeff 0%, #f5faff 70%, #ffffff 100%);
+      border-color: var(--sky-bright);
+      border-left: 5px solid var(--navy-dark);
+    }
+
+    .rank-item.rank-2 {
+      background: linear-gradient(120deg, #e8f3fc 0%, #ffffff 100%);
+      border-left: 5px solid var(--navy-mid);
+    }
+
+    .rank-item.rank-3 {
+      border-left: 5px solid var(--sky-bright);
+    }
+
+    .rank-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .rank-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .rank-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--sky-light);
+      color: var(--navy-dark);
+      border: 1px solid var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .rank-1 .rank-badge {
+      background: var(--navy-dark);
+      color: #ffffff;
+      border-color: var(--navy-dark);
+    }
+
+    .rank-2 .rank-badge {
+      background: var(--navy-mid);
+      color: #ffffff;
+      border-color: var(--navy-mid);
+    }
+
+    .rank-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      word-break: break-word;
+    }
+
+    .rank-role {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .rank-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .rank-score-box {
+      text-align: right;
+    }
+
+    .rank-votes {
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--navy-mid);
+    }
+
+    .rank-1 .rank-votes {
+      color: var(--navy-dark);
+    }
+
+    .rank-percent {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--sky-bright);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      background: #cfe4f7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--navy-mid) 0%, var(--sky-bright) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .rank-1 .progress-fill {
+      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--sky-bright) 100%);
+    }
+
+    /* Kotak QR Scan */
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .qr-box {
+      background: #ffffff;
+      border: 2px dashed var(--sky-bright);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 0 6px var(--sky-ice);
+    }
+
+    .qr-box img {
+      width: 220px;
+      height: 220px;
+      display: block;
+    }
+
+    .vote-url-box {
+      width: 100%;
+      background: var(--sky-ice);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      font-size: 0.76rem;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    /* Halaman Pilih Kandidat */
+    .vote-shell {
+      max-width: 660px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .filter-bar {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .filter-bar {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .candidate-pick-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 8px;
+    }
+
+    .candidate-pick-btn {
+      width: 100%;
+      justify-content: space-between;
+      text-align: left;
+      padding: 14px 16px;
+      background: var(--sky-ice);
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--navy-dark);
+    }
+
+    .candidate-pick-btn:hover:not(:disabled) {
+      border-color: var(--sky-bright);
+      background: var(--sky-light);
+    }
+
+    .candidate-pick-btn.selected {
+      border-color: var(--navy-dark);
+      background: #d7ecff;
+      box-shadow: 0 0 0 3px rgba(29, 140, 248, 0.22);
+    }
+
+    .pick-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pick-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .pick-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .pick-radio {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--navy-mid);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      background: #ffffff;
+      font-size: 0.82rem;
+    }
+
+    .candidate-pick-btn.selected .pick-radio {
+      border-color: var(--navy-dark);
+      background: var(--navy-dark);
+      color: #ffffff;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    label {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--navy-dark);
+    }
+
+    input[type="text"],
+    select {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+      background: #ffffff;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 9px 12px;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--sky-bright);
+      box-shadow: 0 0 0 3px rgba(29, 140, 248, 0.2);
+    }
+
+    .inline-form {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr auto;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 640px) {
+      .inline-form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .manage-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--sky-ice);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 8px;
+    }
+
+    .alert-box {
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-strong);
+      background: var(--sky-light);
+      color: var(--navy-dark);
+    }
+
+    .alert-box.is-success {
+      border-color: #67e8f9;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+      background: var(--sky-ice);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--navy-dark);
+      border-left: 4px solid var(--sky-bright);
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.83rem;
+      font-weight: 600;
+      box-shadow: 0 12px 26px rgba(9, 44, 92, 0.28);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    footer {
+      background: var(--bg-surface);
+      border-top: 1px solid var(--border);
+      padding: 12px 20px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="top-band"></div>
+    <div class="header-inner">
+      <div class="brand-group">
+        <span class="brand-badge"><span class="brand-dot"></span> E-VOTING KANTOR</span>
+        <span class="brand-title">Pemilihan Kandidat &amp; Polling Real-Time</span>
+        <span id="connection-status-pill" class="status-pill">Mode Lokal (Demo)</span>
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <span class="status-pill" id="total-votes-pill">Total Suara: 0</span>
+        <button type="button" class="btn-outline btn-sm" onclick="copyVoteLink()">Salin Link Voting</button>
+      </div>
+    </div>
+
+    <nav class="nav-bar" aria-label="Navigasi Aplikasi">
+      <div class="nav-inner">
+        <button type="button" id="tab-btn-hasil" class="nav-btn active" onclick="switchTab('hasil')">
+          Papan Peringkat (Terbanyak)
+        </button>
+        <button type="button" id="tab-btn-vote" class="nav-btn" onclick="switchTab('vote')">
+          Halaman Pilih Kandidat (Scan)
+        </button>
+        <button type="button" id="tab-btn-kelola" class="nav-btn" onclick="switchTab('kelola')">
+          Kelola Kandidat &amp; Online
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- TAB 1: PAPAN PERINGKAT REAL-TIME + QR CODE -->
+    <section id="section-hasil" class="board-grid">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Urutan Perolehan Suara Terbanyak</h2>
+            <p class="card-subtitle">Otomatis tersusun dari suara tertinggi ke terendah secara langsung</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
+            <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box">
+            <div class="stat-label">Peringkat #1</div>
+            <div class="stat-value" id="stat-leader-name">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Suara Tertinggi</div>
+            <div class="stat-value" id="stat-leader-votes">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Kandidat</div>
+            <div class="stat-value" id="stat-cand-count">0</div>
+          </div>
+        </div>
+
+        <div id="ranking-container" class="ranking-list"></div>
+      </div>
+
+      <div class="card qr-panel">
+        <div>
+          <h2 class="card-title">Scan QR untuk Memilih</h2>
+          <p class="card-subtitle">Arahkan kamera HP ke QR Code ini untuk membuka halaman pencalonan</p>
+        </div>
+
+        <div class="qr-box">
+          <img id="qr-image" alt="QR Code Halaman Voting" src="" />
+        </div>
+
+        <div class="vote-url-box" id="vote-url-display"></div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+          <button type="button" class="btn-primary btn-sm" onclick="copyVoteLink()">Salin Link Scan</button>
+          <button type="button" class="btn-sky btn-sm" onclick="switchTab('vote')">Buka Form Pilih</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: HALAMAN PILIH KANDIDAT (TUJUAN SCAN QR) -->
+    <section id="section-vote" class="vote-shell hidden">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pilih Nama yang Anda Calonkan</h2>
+            <p class="card-subtitle">Cari atau pilih satu kandidat di bawah ini lalu tekan <strong>Kirim Pilihan</strong></p>
+          </div>
+        </div>
+
+        <div id="already-voted-banner" class="alert-box is-success hidden">
+          Anda sudah mengirimkan pilihan dari perangkat ini. Terima kasih atas partisipasinya!
+          <div style="margin-top: 8px;">
+            <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang (Untuk Uji Coba)</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="voter-name-input">Nama Pemilih (Opsional)</label>
+          <input type="text" id="voter-name-input" placeholder="Tulis nama Anda atau kosongkan..." autocomplete="off" />
+        </div>
+
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="search-candidate-input"
+            placeholder="Cari nama kandidat..."
+            oninput="renderCandidatePickList()"
+          />
+          <select id="filter-unit-select" onchange="renderCandidatePickList()">
+            <option value="ALL">Semua Unit / Jabatan</option>
+          </select>
+        </div>
+
+        <label>Daftar Kandidat:</label>
+        <div id="candidate-pick-container" class="candidate-pick-list"></div>
+
+        <div style="margin-top: 18px; display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="button" id="btn-submit-vote" class="btn-sky" style="flex: 1; padding: 12px 18px; font-size: 0.95rem;" onclick="submitVote()">
+            Kirim Pilihan
+          </button>
+          <button type="button" class="btn-outline" onclick="switchTab('hasil')">
+            Lihat Hasil Polling
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: KELOLA KANDIDAT & KONEKSI ONLINE FIREBASE -->
+    <section id="section-kelola" class="hidden" style="display: flex; flex-direction: column; gap: 20px;">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Daftar Kandidat yang Dicalonkan</h2>
+            <p class="card-subtitle">Tambahkan nama rekan kerja atau uji penambahan suara langsung</p>
+          </div>
+        </div>
+
+        <form class="inline-form" onsubmit="addCandidate(event)">
+          <input type="text" id="new-cand-name" placeholder="Nama lengkap kandidat..." required />
+          <input type="text" id="new-cand-unit" placeholder="Jabatan / Unit (opsional)..." />
+          <button type="submit" class="btn-primary">Tambah Kandidat</button>
+        </form>
+
+        <div id="manage-candidates-list"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Hubungkan ke Database Online Gratis (Firebase Realtime Database)</h2>
+            <p class="card-subtitle">Agar hasil scan dari semua HP peserta masuk ke papan peringkat secara real-time</p>
+          </div>
+        </div>
+
+        <div class="alert-box">
+          <strong>Cara Cepat Aktifkan Online Gratis (2 Menit):</strong><br />
+          1. Buka <strong>console.firebase.google.com</strong> &rarr; Buat Project baru (Gratis).<br />
+          2. Masuk ke menu <strong>Build &rarr; Realtime Database &rarr; Create Database</strong> (pilih mode <em>Test Mode</em>).<br />
+          3. Salin <strong>URL Database</strong> Anda (contoh: <code>https://nama-project-default-rtdb.asia-southeast1.firebasedatabase.app</code>) lalu tempel di bawah ini.
+        </div>
+
+        <div class="form-group">
+          <label for="firebase-db-url">URL Firebase Realtime Database</label>
+          <input type="text" id="firebase-db-url" placeholder="https://contoh-project-default-rtdb.firebaseio.com" />
+        </div>
+
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn-primary" onclick="saveFirebaseUrl()">Simpan &amp; Aktifkan Online</button>
+          <button type="button" class="btn-outline" onclick="clearFirebaseUrl()">Gunakan Mode Lokal</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Aplikasi Polling &amp; Pencalonan Kandidat Real-Time &bull; Scan QR &amp; Urutkan Suara Terbanyak
+  </footer>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const LOCAL_STORAGE_KEY = "kantor_qr_polling_v1";
+    const VOTED_DEVICE_KEY = "kantor_qr_voted_flag_v1";
+    const FIREBASE_URL_KEY = "kantor_qr_firebase_url_v1";
+
+    const DEFAULT_CANDIDATES = [
+      { id: "cand_1", name: "Andi Pratama", unit: "Operasional", votes: 0, updatedAt: 1 },
+      { id: "cand_2", name: "Siti Rahmawati", unit: "Layanan Nasabah", votes: 0, updatedAt: 2 },
+      { id: "cand_3", name: "Budi Santoso", unit: "IT & Digital", votes: 0, updatedAt: 3 },
+      { id: "cand_4", name: "Dewi Lestari", unit: "Pemasaran", votes: 0, updatedAt: 4 }
+    ];
+
+    let candidates = [];
+    let selectedCandidateId = null;
+    let firebaseDbUrl = localStorage.getItem(FIREBASE_URL_KEY) || "";
+    let pollingTimer = null;
+    let lastUpdatedCandidateId = null;
+
+    function getVotePageUrl() {
+      const url = new URL(window.location.href);
+      url.searchParams.set("mode", "vote");
+      if (firebaseDbUrl) {
+        url.searchParams.set("db", firebaseDbUrl);
+      }
+      return url.toString();
+    }
+
+    function updateQrAndLinks() {
+      const voteUrl = getVotePageUrl();
+      const qrImg = document.getElementById("qr-image");
+      const urlDisplay = document.getElementById("vote-url-display");
+
+      if (urlDisplay) urlDisplay.textContent = voteUrl;
+      if (qrImg) {
+        const encoded = encodeURIComponent(voteUrl);
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encoded}`;
+      }
+    }
+
+    function checkUrlParams() {
+      const params = new URLSearchParams(window.location.search);
+      const dbFromUrl = params.get("db");
+      const modeFromUrl = params.get("mode");
+
+      if (dbFromUrl && dbFromUrl.startsWith("https://")) {
+        firebaseDbUrl = dbFromUrl.replace(/\/+$/, "");
+        localStorage.setItem(FIREBASE_URL_KEY, firebaseDbUrl);
+      }
+
+      document.getElementById("firebase-db-url").value = firebaseDbUrl;
+
+      if (modeFromUrl === "vote") {
+        switchTab("vote");
+      } else {
+        switchTab("hasil");
+      }
+    }
+
+    function loadLocalData() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (!raw) {
+          candidates = JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+          saveLocalData();
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        candidates = Array.isArray(parsed) ? parsed : JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+      } catch (e) {
+        candidates = JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+      }
+    }
+
+    function saveLocalData() {
+      localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(candidates));
+    }
+
+    async function syncFromOnline() {
+      if (!firebaseDbUrl) {
+        loadLocalData();
+        renderAll();
+        return;
+      }
+
+      try {
+        const res = await fetch(`${firebaseDbUrl}/polling_candidates.json`);
+        if (!res.ok) throw new Error("Gagal mengambil data online");
+        const data = await res.json();
+
+        if (!data) {
+          await pushCandidatesToOnline(DEFAULT_CANDIDATES);
+          candidates = JSON.parse(JSON.stringify(DEFAULT_CANDIDATES));
+        } else {
+          candidates = Object.values(data);
+        }
+        updateConnectionBadge(true);
+        renderAll();
+      } catch (err) {
+        updateConnectionBadge(false);
+      }
+    }
+
+    async function pushCandidatesToOnline(list) {
+      if (!firebaseDbUrl) return;
+      const payload = {};
+      list.forEach(item => {
+        payload[item.id] = item;
+      });
+      await fetch(`${firebaseDbUrl}/polling_candidates.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+    }
+
+    function updateConnectionBadge(isOnline) {
+      const pill = document.getElementById("connection-status-pill");
+      if (!pill) return;
+      if (firebaseDbUrl && isOnline) {
+        pill.textContent = "Online Real-Time Aktif";
+        pill.classList.add("is-online");
+      } else if (firebaseDbUrl && !isOnline) {
+        pill.textContent = "Menghubungkan Online...";
+        pill.classList.remove("is-online");
+      } else {
+        pill.textContent = "Mode Lokal (Demo)";
+        pill.classList.remove("is-online");
+      }
+    }
+
+    function startRealtimeLoop() {
+      clearInterval(pollingTimer);
+      updateConnectionBadge(Boolean(firebaseDbUrl));
+      syncFromOnline();
+      if (firebaseDbUrl) {
+        pollingTimer = setInterval(syncFromOnline, 2500);
+      }
+    }
+
+    function getSortedCandidates() {
+      return [...candidates].sort((a, b) => {
+        const diff = (Number(b.votes) || 0) - (Number(a.votes) || 0);
+        if (diff !== 0) return diff;
+        return (Number(a.updatedAt) || 0) - (Number(b.updatedAt) || 0);
+      });
+    }
+
+    function switchTab(tabName) {
+      const tabs = ["hasil", "vote", "kelola"];
+      tabs.forEach(t => {
+        document.getElementById(`section-${t}`).classList.toggle("hidden", t !== tabName);
+        document.getElementById(`tab-btn-${t}`).classList.toggle("active", t === tabName);
+      });
+    }
+
+    function selectCandidate(id) {
+      selectedCandidateId = id;
+      renderCandidatePickList();
+    }
+
+    async function addVoteToCandidate(candidateId, markDeviceVoted = false) {
+      lastUpdatedCandidateId = candidateId;
+      if (firebaseDbUrl) {
+        const targetRes = await fetch(`${firebaseDbUrl}/polling_candidates/${candidateId}.json`);
+        const currentCand = await targetRes.json();
+        if (!currentCand) throw new Error("Kandidat tidak ditemukan");
+
+        const nextVotes = (Number(currentCand.votes) || 0) + 1;
+        await fetch(`${firebaseDbUrl}/polling_candidates/${candidateId}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            votes: nextVotes,
+            updatedAt: Date.now()
+          })
+        });
+        await syncFromOnline();
+      } else {
+        const target = candidates.find(c => c.id === candidateId);
+        if (target) {
+          target.votes = (Number(target.votes) || 0) + 1;
+          target.updatedAt = Date.now();
+          saveLocalData();
+        }
+        renderAll();
+      }
+
+      if (markDeviceVoted) {
+        localStorage.setItem(VOTED_DEVICE_KEY, "1");
+      }
+
+      setTimeout(() => {
+        lastUpdatedCandidateId = null;
+      }, 950);
+    }
+
+    async function submitVote() {
+      if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
+        showToast("Perangkat ini sudah melakukan voting.");
+        return;
+      }
+
+      if (!selectedCandidateId) {
+        showToast("Silakan pilih salah satu nama kandidat terlebih dahulu.");
+        return;
+      }
+
+      const btn = document.getElementById("btn-submit-vote");
+      btn.disabled = true;
+      btn.textContent = "Mengirim Pilihan...";
+
+      try {
+        await addVoteToCandidate(selectedCandidateId, true);
+        selectedCandidateId = null;
+        renderVoteState();
+        showToast("Pilihan Anda berhasil masuk & papan peringkat diperbarui!");
+        switchTab("hasil");
+      } catch (err) {
+        showToast("Gagal mengirim suara. Periksa koneksi internet Anda.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Kirim Pilihan";
+      }
+    }
+
+    function allowRevoteOnDevice() {
+      localStorage.removeItem(VOTED_DEVICE_KEY);
+      renderVoteState();
+      showToast("Form pemilihan dibuka kembali untuk perangkat ini.");
+    }
+
+    async function addCandidate(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("new-cand-name");
+      const unitInput = document.getElementById("new-cand-unit");
+      const name = nameInput.value.trim();
+      const unit = unitInput.value.trim() || "Pegawai";
+      if (!name) return;
+
+      const newItem = {
+        id: `cand_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        name,
+        unit,
+        votes: 0,
+        updatedAt: Date.now()
+      };
+
+      candidates.push(newItem);
+      nameInput.value = "";
+      unitInput.value = "";
+
+      if (firebaseDbUrl) {
+        await fetch(`${firebaseDbUrl}/polling_candidates/${newItem.id}.json`, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newItem)
+        });
+        await syncFromOnline();
+      } else {
+        saveLocalData();
+        renderAll();
+      }
+      showToast(`"${name}" ditambahkan ke daftar kandidat.`);
+    }
+
+    async function deleteCandidate(id) {
+      candidates = candidates.filter(c => c.id !== id);
+      if (selectedCandidateId === id) selectedCandidateId = null;
+      if (firebaseDbUrl) {
+        await fetch(`${firebaseDbUrl}/polling_candidates/${id}.json`, { method: "DELETE" });
+        await syncFromOnline();
+      } else {
+        saveLocalData();
+        renderAll();
+      }
+      showToast("Kandidat dihapus.");
+    }
+
+    async function resetAllVotes() {
+      candidates = candidates.map((c, idx) => ({
+        ...c,
+        votes: 0,
+        updatedAt: idx + 1
+      }));
+      localStorage.removeItem(VOTED_DEVICE_KEY);
+
+      if (firebaseDbUrl) {
+        await pushCandidatesToOnline(candidates);
+        await syncFromOnline();
+      } else {
+        saveLocalData();
+        renderAll();
+      }
+      showToast("Semua perolehan suara direset ke 0.");
+    }
+
+    async function saveFirebaseUrl() {
+      const rawUrl = document.getElementById("firebase-db-url").value.trim().replace(/\/+$/, "");
+      if (!rawUrl || !rawUrl.startsWith("https://")) {
+        showToast("Masukkan URL Firebase yang valid (diawali https://).");
+        return;
+      }
+      firebaseDbUrl = rawUrl;
+      localStorage.setItem(FIREBASE_URL_KEY, firebaseDbUrl);
+      updateQrAndLinks();
+      startRealtimeLoop();
+      showToast("Mode Online Firebase diaktifkan! QR Code otomatis diperbarui.");
+    }
+
+    function clearFirebaseUrl() {
+      firebaseDbUrl = "";
+      localStorage.removeItem(FIREBASE_URL_KEY);
+      document.getElementById("firebase-db-url").value = "";
+      updateQrAndLinks();
+      startRealtimeLoop();
+      showToast("Beralih ke Mode Lokal.");
+    }
+
+    function copyVoteLink() {
+      const link = getVotePageUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(() => showToast("Link halaman voting disalin!"));
+      } else {
+        showToast(link);
+      }
+    }
+
+    function exportRankingCSV() {
+      const sorted = getSortedCandidates();
+      if (sorted.length === 0) return;
+
+      const totalVotes = sorted.reduce((acc, c) => acc + (Number(c.votes) || 0), 0);
+      const rows = [["Peringkat", "Nama Kandidat", "Unit / Jabatan", "Jumlah Suara", "Persentase"]];
+
+      sorted.forEach((c, idx) => {
+        const votes = Number(c.votes) || 0;
+        const pct = totalVotes > 0 ? ((votes / totalVotes) * 100).toFixed(1) + "%" : "0%";
+        rows.push([
+          String(idx + 1),
+          `"${c.name.replace(/"/g, '""')}"`,
+          `"${(c.unit || "").replace(/"/g, '""')}"`,
+          String(votes),
+          pct
+        ]);
+      });
+
+      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hasil-polling-kandidat.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast("File CSV peringkat diunduh.");
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderUnitFilterOptions() {
+      const select = document.getElementById("filter-unit-select");
+      if (!select) return;
+      const currentVal = select.value;
+      const units = Array.from(new Set(candidates.map(c => (c.unit || "Pegawai").trim()).filter(Boolean)));
+      select.innerHTML = `<option value="ALL">Semua Unit / Jabatan</option>` +
+        units.map(u => `<option value="${escapeHtml(u)}">${escapeHtml(u)}</option>`).join("");
+      if (units.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function renderRankingBoard() {
+      const container = document.getElementById("ranking-container");
+      const sorted = getSortedCandidates();
+      const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
+
+      document.getElementById("total-votes-pill").textContent = `Total Suara: ${totalVotes}`;
+      document.getElementById("stat-cand-count").textContent = `${sorted.length} Orang`;
+
+      if (sorted.length > 0 && totalVotes > 0) {
+        document.getElementById("stat-leader-name").textContent = sorted[0].name;
+        document.getElementById("stat-leader-votes").textContent = `${Number(sorted[0].votes) || 0} Suara`;
+      } else {
+        document.getElementById("stat-leader-name").textContent = sorted[0] ? sorted[0].name : "-";
+        document.getElementById("stat-leader-votes").textContent = "0 Suara";
+      }
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="empty-state">Belum ada kandidat terdaftar. Tambahkan di tab <strong>Kelola Kandidat &amp; Online</strong>.</div>`;
+        return;
+      }
+
+      container.innerHTML = sorted.map((cand, index) => {
+        const rank = index + 1;
+        const votes = Number(cand.votes) || 0;
+        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+        const rankClass = rank <= 3 ? `rank-${rank}` : "";
+        const updatedClass = lastUpdatedCandidateId === cand.id ? "just-updated" : "";
+
+        return `
+          <div class="rank-item ${rankClass} ${updatedClass}">
+            <div class="rank-top">
+              <div class="rank-left">
+                <span class="rank-badge">#${rank}</span>
+                <div>
+                  <div class="rank-name">${escapeHtml(cand.name)}</div>
+                  <div class="rank-role">${escapeHtml(cand.unit || "Kandidat")}</div>
+                </div>
+              </div>
+              <div class="rank-right">
+                <button type="button" class="btn-outline btn-sm" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false)">+1</button>
+                <div class="rank-score-box">
+                  <div class="rank-votes">${votes} Suara</div>
+                  <div class="rank-percent">${pct}%</div>
+                </div>
+              </div>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width: ${pct}%;"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCandidatePickList() {
+      const container = document.getElementById("candidate-pick-container");
+      const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+      const q = (document.getElementById("search-candidate-input")?.value || "").trim().toLowerCase();
+      const unitFilter = document.getElementById("filter-unit-select")?.value || "ALL";
+
+      const filtered = candidates.filter(c => {
+        const matchesUnit = unitFilter === "ALL" || (c.unit || "Pegawai") === unitFilter;
+        const matchesQuery = !q ||
+          c.name.toLowerCase().includes(q) ||
+          (c.unit || "").toLowerCase().includes(q);
+        return matchesUnit && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">Kandidat tidak ditemukan sesuai filter/pencarian.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(cand => {
+        const isSelected = selectedCandidateId === cand.id;
+        return `
+          <button
+            type="button"
+            class="candidate-pick-btn ${isSelected ? "selected" : ""}"
+            ${alreadyVoted ? "disabled" : ""}
+            onclick="selectCandidate('${escapeHtml(cand.id)}')"
+          >
+            <span class="pick-info">
+              <span class="pick-name">${escapeHtml(cand.name)}</span>
+              <span class="pick-sub">${escapeHtml(cand.unit || "Kandidat")}</span>
+            </span>
+            <span class="pick-radio">${isSelected ? "✓" : ""}</span>
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderVoteState() {
+      const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+      document.getElementById("already-voted-banner").classList.toggle("hidden", !alreadyVoted);
+      document.getElementById("btn-submit-vote").disabled = alreadyVoted;
+      renderUnitFilterOptions();
+      renderCandidatePickList();
+    }
+
+    function renderManageList() {
+      const container = document.getElementById("manage-candidates-list");
+      if (candidates.length === 0) {
+        container.innerHTML = `<div class="empty-state">Belum ada kandidat.</div>`;
+        return;
+      }
+
+      container.innerHTML = candidates.map((cand, idx) => `
+        <div class="manage-row">
+          <div>
+            <strong>${idx + 1}. ${escapeHtml(cand.name)}</strong>
+            <span style="font-size: 0.78rem; color: var(--text-secondary); margin-left: 6px;">(${escapeHtml(cand.unit || "Kandidat")})</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 0.8rem; font-weight: 700; color: var(--navy-mid);">${Number(cand.votes) || 0} suara</span>
+            <button type="button" class="btn-outline btn-sm" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false)">+1 Suara</button>
+            <button type="button" class="btn-danger-soft btn-sm" onclick="deleteCandidate('${escapeHtml(cand.id)}')">Hapus</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderRankingBoard();
+      renderVoteState();
+      renderManageList();
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    checkUrlParams();
+    updateQrAndLinks();
+    startRealtimeLoop();
+  </script>
+</body>
+</html>
