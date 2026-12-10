@@ -387,14 +387,22 @@
     }
 
 
-    /* Mode HP Pemilih: hanya menu Pilih Kandidat & Cek Hasil Real-Time */
+    /* Mode HP Pemilih: hanya menu Pilih Kandidat & Cek Hasil Real-Time (tanpa Full View) */
     body.voter-mobile-mode .nav-btn[data-voter-hide="true"],
     body.voter-mobile-mode .header-desktop-tools,
-    body.voter-mobile-mode .hasil-admin-actions {
+    body.voter-mobile-mode .hasil-admin-actions,
+    body.voter-mobile-mode #fullview-toggle-btn {
       display: none !important;
     }
 
-    /* Mode Full View presentasi layar penuh */
+    /* Mode Full View presentasi layar penuh: Header Bank BRI tetap tampil, nav-bar & tombol ekstra disembunyikan */
+    body.full-view-mode header {
+      display: block !important;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
     body.full-view-mode header .nav-bar,
     body.full-view-mode .header-desktop-tools,
     body.full-view-mode .hasil-admin-actions,
@@ -427,12 +435,12 @@
     /* Bagan Podium Ala Kahoot (Juara 2 - Juara 1 - Juara 3) */
     @keyframes podiumRise {
       0% {
-        opacity: 0;
-        transform: translateY(42px) scale(0.95);
-      }
-      70% {
         opacity: 1;
-        transform: translateY(-6px) scale(1.01);
+        transform: translateY(24px) scale(0.97);
+      }
+      65% {
+        opacity: 1;
+        transform: translateY(-5px) scale(1.01);
       }
       100% {
         opacity: 1;
@@ -440,28 +448,123 @@
       }
     }
 
-    @keyframes confettiFloat {
+    @keyframes podiumPhotoDance {
+      0%, 100% {
+        transform: translateY(0px) rotate(-2deg) scale(1);
+      }
+      25% {
+        transform: translateY(-7px) rotate(2deg) scale(1.04);
+      }
+      50% {
+        transform: translateY(-2px) rotate(-1.5deg) scale(1.02);
+      }
+      75% {
+        transform: translateY(-8px) rotate(2.5deg) scale(1.05);
+      }
+    }
+
+    @keyframes fireworkBurst {
       0% {
-        transform: translateY(-12px) rotate(0deg);
+        transform: translate(-50%, -50%) scale(0.15);
+        opacity: 1;
+      }
+      65% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.85);
+        opacity: 0;
+      }
+    }
+
+    @keyframes sparkRay {
+      0% {
+        transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(0px) scale(0.4);
+        opacity: 1;
+      }
+      75% {
         opacity: 1;
       }
       100% {
-        transform: translateY(180px) rotate(320deg);
+        transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(-68px) scale(1.15);
         opacity: 0;
+      }
+    }
+
+    @keyframes confettiFloat {
+      0% {
+        transform: translateY(-16px) rotate(0deg);
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(230px) rotate(360deg);
+        opacity: 0.15;
+      }
+    }
+
+    @keyframes stageAuraShift {
+      0%, 100% {
+        filter: hue-rotate(0deg) brightness(1);
+      }
+      50% {
+        filter: hue-rotate(14deg) brightness(1.05);
       }
     }
 
     .podium-stage {
       position: relative;
       overflow: hidden;
+      min-height: 360px;
       background:
-        radial-gradient(circle at 50% 10%, rgba(0, 180, 240, 0.22), transparent 55%),
-        radial-gradient(circle at 20% 25%, rgba(243, 112, 33, 0.16), transparent 45%),
+        radial-gradient(circle at 50% 14%, rgba(255, 184, 0, 0.24), transparent 48%),
+        radial-gradient(circle at 22% 24%, rgba(243, 112, 33, 0.22), transparent 45%),
+        radial-gradient(circle at 78% 24%, rgba(0, 180, 240, 0.24), transparent 45%),
         var(--bg-tint);
       border: 1px solid var(--border-bri);
       border-radius: 24px;
-      padding: 28px 20px 24px;
+      padding: 32px 20px 26px;
       margin-top: 8px;
+      animation: stageAuraShift 5s ease-in-out infinite;
+    }
+
+    .podium-photo-motion {
+      opacity: 1 !important;
+      animation: podiumPhotoDance 2.6s ease-in-out infinite !important;
+      box-shadow: 0 12px 26px rgba(243, 112, 33, 0.35), 0 0 18px rgba(0, 180, 240, 0.28);
+    }
+
+    .firework-launcher {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .firework-ring {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      border: 3px solid var(--fw-color, #ff8c3b);
+      box-shadow: 0 0 16px var(--fw-color, #ff8c3b);
+      animation: fireworkBurst 1.65s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+      animation-delay: var(--fw-delay, 0s);
+    }
+
+    .firework-spark {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--fw-color, #ffb800);
+      box-shadow: 0 0 10px var(--fw-color, #ffb800);
+      animation: sparkRay 1.65s ease-out infinite;
+      animation-delay: var(--fw-delay, 0s);
     }
 
     .podium-grid {
@@ -1803,28 +1906,86 @@
       }
       switchTab("selesai");
       renderPodiumStage();
-      spawnPodiumConfetti();
+      spawnFireworksAndConfetti();
       showToast("Polling selesai! Menampilkan Podium Peringkat #1, #2 & #3.");
     }
 
     function replayPodiumAnimation() {
       renderPodiumStage();
-      spawnPodiumConfetti();
+      spawnFireworksAndConfetti();
     }
 
-    function spawnPodiumConfetti() {
+    let podiumConfettiInterval = null;
+
+    function spawnFireworksAndConfetti() {
       const stage = document.getElementById("podium-stage");
       if (!stage) return;
-      stage.querySelectorAll(".confetti-piece").forEach(el => el.remove());
-      const colors = ["#f37021", "#00b4f0", "#00529c", "#ffb800", "#2dd4bf"];
-      for (let i = 0; i < 24; i++) {
+
+      stage.querySelectorAll(".firework-launcher, .confetti-piece").forEach(el => el.remove());
+
+      const palette = ["#f37021", "#00b4f0", "#ffb800", "#2dd4bf", "#ff6b6b"];
+      const burstSpots = [
+        { top: "18%", left: "16%", delay: "0s", color: "#f37021" },
+        { top: "16%", left: "50%", delay: "0.45s", color: "#ffb800" },
+        { top: "20%", left: "84%", delay: "0.9s", color: "#00b4f0" },
+        { top: "36%", left: "32%", delay: "1.2s", color: "#2dd4bf" },
+        { top: "34%", left: "68%", delay: "0.7s", color: "#ff6b6b" }
+      ];
+
+      burstSpots.forEach(spot => {
+        const launcher = document.createElement("div");
+        launcher.className = "firework-launcher";
+        launcher.style.top = spot.top;
+        launcher.style.left = spot.left;
+        launcher.style.setProperty("--fw-color", spot.color);
+        launcher.style.setProperty("--fw-delay", spot.delay);
+
+        const ring = document.createElement("span");
+        ring.className = "firework-ring";
+        ring.style.setProperty("--fw-color", spot.color);
+        ring.style.setProperty("--fw-delay", spot.delay);
+        launcher.appendChild(ring);
+
+        for (let s = 0; s < 8; s++) {
+          const spark = document.createElement("span");
+          spark.className = "firework-spark";
+          spark.style.setProperty("--angle", `${s * 45}deg`);
+          spark.style.setProperty("--fw-color", palette[(s + 1) % palette.length]);
+          spark.style.setProperty("--fw-delay", spot.delay);
+          launcher.appendChild(spark);
+        }
+
+        stage.appendChild(launcher);
+      });
+
+      for (let i = 0; i < 28; i++) {
         const piece = document.createElement("span");
         piece.className = "confetti-piece";
         piece.style.left = `${Math.random() * 96 + 2}%`;
-        piece.style.background = colors[i % colors.length];
-        piece.style.animationDelay = `${(Math.random() * 0.45).toFixed(2)}s`;
+        piece.style.width = `${8 + (i % 6)}px`;
+        piece.style.height = `${8 + ((i + 2) % 6)}px`;
+        piece.style.background = palette[i % palette.length];
+        piece.style.animationDelay = `${(Math.random() * 1.4).toFixed(2)}s`;
         stage.appendChild(piece);
       }
+
+      clearInterval(podiumConfettiInterval);
+      podiumConfettiInterval = setInterval(() => {
+        const currentStage = document.getElementById("podium-stage");
+        const secSelesai = document.getElementById("section-selesai");
+        if (!currentStage || !secSelesai || secSelesai.classList.contains("hidden")) return;
+        currentStage.querySelectorAll(".confetti-piece").forEach(el => el.remove());
+        for (let k = 0; k < 24; k++) {
+          const piece = document.createElement("span");
+          piece.className = "confetti-piece";
+          piece.style.left = `${Math.random() * 96 + 2}%`;
+          piece.style.width = `${8 + (k % 5)}px`;
+          piece.style.height = `${8 + ((k + 2) % 5)}px`;
+          piece.style.background = palette[k % palette.length];
+          piece.style.animationDelay = `${(Math.random() * 0.9).toFixed(2)}s`;
+          currentStage.appendChild(piece);
+        }
+      }, 2400);
     }
 
     function renderPodiumStage() {
@@ -1857,7 +2018,7 @@
           <div class="podium-slot ${item.slotClass}">
             <div class="podium-contender">
               <span class="podium-medal">${item.medal}</span>
-              ${getAvatarHtml(item.cand, "cand-avatar-rank-big")}
+              ${getAvatarHtml(item.cand, "cand-avatar-rank-big podium-photo-motion")}
               <div class="podium-name">${escapeHtml(item.cand.name)}</div>
               <div class="rank-role">${escapeHtml(item.cand.unit || "Kandidat")}</div>
               <div class="podium-score-pill">${votes} Suara • ${pct}%</div>
@@ -1872,6 +2033,8 @@
           </div>
         `;
       }).join("");
+
+      spawnFireworksAndConfetti();
     }
 
     function checkUrlParams() {
