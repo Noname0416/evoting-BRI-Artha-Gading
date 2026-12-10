@@ -19,7 +19,7 @@
       --bg-card: #ffffff;
       --bg-tint: #f3f9ff;
       --bg-nav: #dcecfb;
-      --bg-nav-btn: rgba(255, 255, 255, 0.65);
+      --bg-nav-btn: rgba(255, 255, 255, 0.72);
       --border-soft: #c5ddf5;
       --border-bri: #84b9e8;
       --text-main: #06213f;
@@ -29,8 +29,8 @@
       --success-bg: #ecfdf5;
       --danger: #b91c1c;
       --danger-bg: #fef2f2;
-      --shadow-bri: 0 20px 44px -14px rgba(0, 51, 102, 0.25);
-      --shadow-card: 0 12px 28px -12px rgba(0, 82, 156, 0.16);
+      --shadow-bri: 0 20px 44px -14px rgba(0, 51, 102, 0.22);
+      --shadow-card: 0 12px 28px -12px rgba(0, 82, 156, 0.14);
       --backdrop-modal: rgba(2, 18, 38, 0.62);
     }
 
@@ -64,8 +64,8 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
       background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(circle at 88% 8%, rgba(0, 180, 240, 0.18) 0, transparent 430px),
-        radial-gradient(circle at 10% 88%, rgba(243, 112, 33, 0.14) 0, transparent 410px),
+        radial-gradient(circle at 88% 8%, rgba(0, 180, 240, 0.16) 0, transparent 430px),
+        radial-gradient(circle at 10% 88%, rgba(243, 112, 33, 0.12) 0, transparent 410px),
         linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-tint) 55%, var(--bg-canvas) 100%);
       color: var(--text-main);
       line-height: 1.5;
@@ -73,7 +73,7 @@
       display: flex;
       flex-direction: column;
       overflow-x: hidden;
-      transition: background-color 0.28s ease, color 0.28s ease;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
     @keyframes gradientFlow {
@@ -87,35 +87,30 @@
         box-shadow: 0 0 0 0 rgba(243, 112, 33, 0.48), 0 12px 26px rgba(0, 82, 156, 0.25);
       }
       50% {
-        box-shadow: 0 0 0 14px rgba(243, 112, 33, 0), 0 16px 34px rgba(0, 180, 240, 0.34);
+        box-shadow: 0 0 0 12px rgba(243, 112, 33, 0), 0 16px 34px rgba(0, 180, 240, 0.32);
       }
     }
 
     @keyframes scanSweep {
       0%, 100% { transform: translateY(6px); opacity: 0.55; }
-      50% { transform: translateY(202px); opacity: 1; }
-    }
-
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px) rotate(0deg); }
-      50% { transform: translateY(-6px) rotate(1.2deg); }
+      50% { transform: translateY(164px); opacity: 1; }
     }
 
     @keyframes fadeSlideUp {
       from {
         opacity: 0;
-        transform: translateY(16px) scale(0.99);
+        transform: translateY(12px);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translateY(0);
       }
     }
 
     @keyframes popIn {
       from {
         opacity: 0;
-        transform: translateY(18px) scale(0.92);
+        transform: translateY(14px) scale(0.95);
       }
       to {
         opacity: 1;
@@ -123,47 +118,8 @@
       }
     }
 
-    @keyframes slideInPanelRight {
-      from {
-        opacity: 0;
-        transform: translateX(64px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes slideInPanelLeft {
-      from {
-        opacity: 0;
-        transform: translateX(-64px);
-      }
-      to {
-        opacity: 1;
-        transform: translateX(0);
-      }
-    }
-
-    @keyframes voteBurst {
-      0% { transform: scale(1); }
-      35% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(243, 112, 33, 0.35); }
-      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 112, 33, 0); }
-    }
-
-    @keyframes shineBar {
-      0% { transform: translateX(-110%); }
-      100% { transform: translateX(240%); }
-    }
-
-    @keyframes crownBounce {
-      0%, 100% { transform: translateY(0) scale(1); }
-      50% { transform: translateY(-3px) scale(1.06); }
-    }
-
     .anim-enter {
-      opacity: 1;
-      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation: fadeSlideUp 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
     .bri-ribbon {
@@ -180,7 +136,26 @@
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 6px 24px rgba(0, 40, 85, 0.12);
+      box-shadow: 0 6px 24px rgba(0, 40, 85, 0.1);
+    }
+
+    .header-inner {
+      max-width: 1460px;
+      margin: 0 auto;
+      padding: 9px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
     }
 
     .bri-emblem {
@@ -191,11 +166,11 @@
       border-radius: 999px;
       background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 100%);
       color: #ffffff;
-      font-size: 0.76rem;
+      font-size: 0.74rem;
       font-weight: 800;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      box-shadow: 0 6px 16px rgba(0, 82, 156, 0.28);
+      box-shadow: 0 6px 16px rgba(0, 82, 156, 0.25);
     }
 
     .live-beacon {
@@ -207,18 +182,24 @@
       animation: pulseGlow 2s infinite;
     }
 
+    .brand-title {
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
     .status-pill {
-      font-size: 0.75rem;
+      font-size: 0.74rem;
       font-weight: 700;
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border-bri);
       background: var(--bg-tint);
-      color: var(--bri-azure);
+      color: var(--bri-royal);
     }
 
-    html:not([data-theme="dark"]) .status-pill {
-      color: var(--bri-royal);
+    html[data-theme="dark"] .status-pill {
+      color: var(--bri-cyan);
     }
 
     .status-pill.is-online {
@@ -227,17 +208,24 @@
       color: var(--success);
     }
 
+    .status-pill.is-sync {
+      background: #fff7ed;
+      border-color: #fdba74;
+      color: #c2410c;
+    }
+
+    .header-right-actions {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
     .nav-bar {
       background: var(--bg-nav);
       border-top: 1px solid var(--border-soft);
       position: relative;
-      z-index: 55;
-      pointer-events: auto;
-    }
-
-    .nav-bar button {
-      pointer-events: auto;
-      cursor: pointer;
+      z-index: 45;
     }
 
     .nav-inner {
@@ -248,8 +236,6 @@
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
-      position: relative;
-      z-index: 2;
     }
 
     .nav-btn {
@@ -258,8 +244,8 @@
       border: 1px solid transparent;
       border-bottom: none;
       border-radius: 14px 14px 0 0;
-      padding: 11px 20px;
-      font-size: 0.88rem;
+      padding: 10px 18px;
+      font-size: 0.86rem;
       font-weight: 800;
       cursor: pointer;
       display: inline-flex;
@@ -270,13 +256,13 @@
 
     .nav-btn:hover {
       color: var(--text-main);
-      transform: translateY(-2px);
+      transform: translateY(-1px);
     }
 
     .nav-btn.active {
       color: #ffffff;
       background: linear-gradient(135deg, var(--bri-royal) 0%, var(--bri-azure) 100%);
-      box-shadow: 0 -4px 16px rgba(0, 119, 200, 0.28);
+      box-shadow: 0 -4px 16px rgba(0, 119, 200, 0.24);
     }
 
     .nav-btn.nav-scan-highlight.active {
@@ -299,13 +285,8 @@
       border: 1px solid var(--border-soft);
       border-top: 4px solid var(--bri-royal);
       border-radius: 22px;
-      padding: 24px 26px;
+      padding: 22px 24px;
       box-shadow: var(--shadow-card);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
-    }
-
-    .card:hover {
-      box-shadow: var(--shadow-bri);
     }
 
     .card-header {
@@ -333,42 +314,38 @@
 
     button {
       font-family: inherit;
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       border-radius: 10px;
       border: 1px solid transparent;
       cursor: pointer;
-      padding: 9px 15px;
+      padding: 8px 14px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+      gap: 6px;
+      transition: transform 0.14s ease, box-shadow 0.16s ease, background-color 0.16s ease;
     }
 
     button:hover:not(:disabled) {
-      transform: translateY(-2px);
-    }
-
-    button:active:not(:disabled) {
-      transform: scale(0.98);
+      transform: translateY(-1px);
     }
 
     button:disabled {
-      opacity: 0.5;
+      opacity: 0.55;
       cursor: not-allowed;
     }
 
     .btn-bri {
       background: linear-gradient(135deg, var(--bri-deep) 0%, var(--bri-royal) 55%, var(--bri-azure) 100%);
       color: #ffffff;
-      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.28);
+      box-shadow: 0 6px 16px rgba(0, 82, 156, 0.24);
     }
 
     .btn-orange {
       background: linear-gradient(135deg, #d95b10 0%, var(--bri-orange) 100%);
       color: #ffffff;
-      box-shadow: 0 8px 20px rgba(243, 112, 33, 0.34);
+      box-shadow: 0 6px 18px rgba(243, 112, 33, 0.28);
     }
 
     .btn-outline {
@@ -377,30 +354,353 @@
       border-color: var(--border-bri);
     }
 
-    .btn-outline:hover:not(:disabled) {
-      border-color: var(--bri-cyan);
-    }
-
     .btn-danger-soft {
       background: var(--danger-bg);
       color: var(--danger);
-      border-color: rgba(248, 113, 113, 0.45);
+      border-color: rgba(185, 28, 28, 0.35);
     }
 
     .btn-sm {
-      padding: 6px 12px;
-      font-size: 0.78rem;
+      padding: 6px 11px;
+      font-size: 0.77rem;
     }
 
-    /* Mode Khusus Pemilih via Scan QR: Hanya Voting Saja Tanpa Menu / Fitur Lain */
+    .vote-merged-grid {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .vote-merged-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qr-compact-panel {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-top: 4px solid var(--bri-orange);
+      border-radius: 18px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .qr-caption-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .qr-compact-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid var(--bri-azure);
+      overflow: hidden;
+    }
+
+    .qr-compact-frame img {
+      width: 176px;
+      height: 176px;
+      display: block;
+      border-radius: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .laser-line {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--bri-orange), var(--bri-cyan), transparent);
+      z-index: 3;
+      pointer-events: none;
+      animation: scanSweep 2.5s ease-in-out infinite;
+    }
+
+    .qr-compact-url {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 0.69rem;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    .candidate-pick-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    @media (max-width: 1040px) {
+      .candidate-pick-grid-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 580px) {
+      .candidate-pick-grid-compact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .candidate-pick-card {
+      position: relative;
+      width: 100%;
+      background: var(--bg-tint);
+      border: 2px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 13px;
+      color: var(--text-main);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .candidate-pick-card:hover {
+      border-color: var(--bri-cyan);
+    }
+
+    .candidate-pick-card.selected {
+      border-color: var(--bri-orange);
+      box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.22);
+    }
+
+    .candidate-pick-card.is-rank-1 {
+      border-color: var(--bri-orange);
+      background: linear-gradient(155deg, rgba(243, 112, 33, 0.1) 0%, var(--bg-tint) 65%, rgba(0, 180, 240, 0.08) 100%);
+    }
+
+    .pick-rank-pill {
+      align-self: flex-start;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-bri);
+    }
+
+    .candidate-pick-card.is-rank-1 .pick-rank-pill {
+      background: linear-gradient(135deg, var(--bri-orange), #d95b10);
+      color: #ffffff;
+      border: none;
+    }
+
+    .pick-check-badge {
+      position: absolute;
+      top: 11px;
+      right: 11px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--bri-azure);
+      background: var(--bg-card);
+      color: #ffffff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .candidate-pick-card.selected .pick-check-badge {
+      background: var(--bri-orange);
+      border-color: var(--bri-orange);
+    }
+
+    .candidate-pick-card-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      padding-right: 26px;
+    }
+
+    .cand-avatar {
+      width: 60px;
+      height: 60px;
+      border-radius: 14px;
+      object-fit: cover;
+      object-position: top center;
+      border: 2px solid var(--bri-azure);
+      background: var(--bg-card);
+      color: var(--text-main);
+      font-weight: 800;
+      font-size: 1.1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .cand-avatar-pick {
+      width: 84px;
+      height: 84px;
+      border-radius: 16px;
+      font-size: 1.35rem;
+    }
+
+    .cand-avatar-rank-big {
+      width: 112px;
+      height: 112px;
+      border-radius: 22px;
+      font-size: 1.8rem;
+      border-width: 3px;
+    }
+
+    .slot-1 .cand-avatar-rank-big {
+      width: 132px;
+      height: 132px;
+      border-color: var(--bri-orange);
+    }
+
+    .candidate-pick-card-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pick-name {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .pick-sub {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .pick-realtime-bar-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .pick-realtime-numbers {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      font-weight: 800;
+    }
+
+    .pick-realtime-votes {
+      color: var(--bri-royal);
+    }
+
+    html[data-theme="dark"] .pick-realtime-votes {
+      color: var(--bri-cyan);
+    }
+
+    .pick-realtime-pct {
+      color: var(--bri-orange);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--border-soft);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--bri-royal) 0%, var(--bri-azure) 65%, var(--bri-cyan) 100%);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    .pick-mini-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+
+    .pick-mini-btn {
+      padding: 4px 9px;
+      font-size: 0.71rem;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 14px;
+      margin-bottom: 10px;
+    }
+
+    label {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    input[type="text"],
+    textarea {
+      width: 100%;
+      font-family: inherit;
+      font-size: 0.88rem;
+      color: var(--text-main);
+      background: var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    input[type="text"]:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--bri-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 180, 240, 0.2);
+    }
+
+    body:not(.voter-mobile-mode).hide-vote-form-desktop .voter-message-box,
+    body:not(.voter-mobile-mode).hide-vote-form-desktop #btn-submit-vote {
+      display: none !important;
+    }
+
     body.voter-mobile-mode .nav-bar,
-    body.voter-mobile-mode .nav-btn[data-voter-hide="true"],
     body.voter-mobile-mode .header-desktop-tools,
     body.voter-mobile-mode .hasil-admin-actions,
     body.voter-mobile-mode #fullview-toggle-btn,
     body.voter-mobile-mode .qr-compact-panel,
     body.voter-mobile-mode #music-toggle-btn,
-    body.voter-mobile-mode #already-voted-banner button,
     body.voter-mobile-mode .pick-mini-actions {
       display: none !important;
     }
@@ -409,61 +709,25 @@
       grid-template-columns: 1fr;
     }
 
-    body.voter-mobile-mode .candidate-pick-card {
-      cursor: pointer;
-    }
-
     body.voter-mobile-mode .voter-message-box {
-      margin-top: 12px !important;
-      margin-bottom: 10px !important;
+      display: flex !important;
+      flex-direction: column !important;
     }
 
-    body.voter-mobile-mode #voter-message-input {
-      min-height: 76px;
-      font-size: 0.95rem;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-bri);
+    body.voter-mobile-mode #btn-submit-vote {
+      display: inline-flex !important;
     }
 
-    .voter-mobile-footer-header {
-      display: none;
-    }
-
-    body.voter-mobile-mode .voter-mobile-footer-header {
-      display: block;
-      margin-top: 14px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      text-align: center;
-      font-size: 0.76rem;
-      font-weight: 800;
-      letter-spacing: 0.02em;
-      color: #ffffff;
-      background: linear-gradient(90deg, var(--bri-midnight) 0%, var(--bri-royal) 55%, var(--bri-azure) 100%);
-    }
-
-    body.full-view-mode header {
-      display: block !important;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-    }
-
-    body.full-view-mode header .nav-bar,
+    body.full-view-mode .nav-bar,
     body.full-view-mode .header-desktop-tools,
     body.full-view-mode .hasil-admin-actions,
     body.full-view-mode footer {
       display: none !important;
     }
 
-    body.full-view-mode .container {
-      max-width: 1440px;
-      padding-top: 18px;
-    }
-
     .fullview-exit-bar {
       display: none;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       padding: 10px 16px;
       border-radius: 14px;
       background: linear-gradient(135deg, var(--bri-midnight), var(--bri-royal));
@@ -476,188 +740,6 @@
 
     body.full-view-mode .fullview-exit-bar {
       display: flex;
-    }
-
-    @keyframes countdownPop {
-      0% {
-        opacity: 0;
-        transform: scale(0.45) rotate(-6deg);
-        filter: blur(6px);
-      }
-      22% {
-        opacity: 1;
-        transform: scale(1.14) rotate(2deg);
-        filter: blur(0px);
-      }
-      78% {
-        opacity: 1;
-        transform: scale(1) rotate(0deg);
-        filter: blur(0px);
-      }
-      100% {
-        opacity: 0;
-        transform: scale(1.38) rotate(5deg);
-        filter: blur(4px);
-      }
-    }
-
-    @keyframes ringPulseExpand {
-      0% {
-        transform: translate(-50%, -50%) scale(0.65);
-        opacity: 0.9;
-      }
-      100% {
-        transform: translate(-50%, -50%) scale(1.75);
-        opacity: 0;
-      }
-    }
-
-    .podium-countdown-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 12;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      background:
-        radial-gradient(circle at 50% 50%, rgba(243, 112, 33, 0.24), transparent 58%),
-        linear-gradient(135deg, rgba(0, 27, 56, 0.94), rgba(0, 51, 102, 0.92));
-      backdrop-filter: blur(6px);
-      border-radius: 24px;
-      padding: 20px;
-      text-align: center;
-    }
-
-    .podium-countdown-ring {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      border: 4px solid var(--bri-orange);
-      box-shadow: 0 0 28px rgba(243, 112, 33, 0.55);
-      pointer-events: none;
-      animation: ringPulseExpand 0.95s ease-out infinite;
-    }
-
-    .podium-countdown-number {
-      position: relative;
-      z-index: 2;
-      font-size: clamp(4.2rem, 11vw, 7.2rem);
-      font-weight: 900;
-      line-height: 1;
-      color: #ffffff;
-      text-shadow:
-        0 0 24px rgba(255, 184, 0, 0.75),
-        0 10px 28px rgba(0, 0, 0, 0.55);
-      animation: countdownPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .podium-countdown-label {
-      position: relative;
-      z-index: 2;
-      font-size: 0.9rem;
-      font-weight: 800;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: #ffd166;
-      background: rgba(0, 27, 56, 0.65);
-      border: 1px solid rgba(255, 209, 102, 0.45);
-      padding: 5px 14px;
-      border-radius: 999px;
-    }
-
-    .podium-grid.is-countdown-hidden {
-      opacity: 0;
-      visibility: hidden;
-      transition: opacity 0.25s ease;
-    }
-
-    .podium-grid.is-revealed {
-      opacity: 1;
-      visibility: visible;
-      transition: opacity 0.35s ease;
-    }
-
-    @keyframes podiumRise {
-      0% {
-        opacity: 1;
-        transform: translateY(24px) scale(0.97);
-      }
-      65% {
-        opacity: 1;
-        transform: translateY(-5px) scale(1.01);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-      }
-    }
-
-    @keyframes podiumPhotoDance {
-      0%, 100% {
-        transform: translateY(0px) rotate(-2deg) scale(1);
-      }
-      25% {
-        transform: translateY(-7px) rotate(2deg) scale(1.04);
-      }
-      50% {
-        transform: translateY(-2px) rotate(-1.5deg) scale(1.02);
-      }
-      75% {
-        transform: translateY(-8px) rotate(2.5deg) scale(1.05);
-      }
-    }
-
-    @keyframes fireworkBurst {
-      0% {
-        transform: translate(-50%, -50%) scale(0.15);
-        opacity: 1;
-      }
-      65% {
-        opacity: 0.95;
-      }
-      100% {
-        transform: translate(-50%, -50%) scale(1.85);
-        opacity: 0;
-      }
-    }
-
-    @keyframes sparkRay {
-      0% {
-        transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(0px) scale(0.4);
-        opacity: 1;
-      }
-      75% {
-        opacity: 1;
-      }
-      100% {
-        transform: translate(-50%, -50%) rotate(var(--angle, 0deg)) translateY(-68px) scale(1.15);
-        opacity: 0;
-      }
-    }
-
-    @keyframes confettiFloat {
-      0% {
-        transform: translateY(-16px) rotate(0deg);
-        opacity: 0.95;
-      }
-      100% {
-        transform: translateY(230px) rotate(360deg);
-        opacity: 0.15;
-      }
-    }
-
-    @keyframes stageAuraShift {
-      0%, 100% {
-        filter: hue-rotate(0deg) brightness(1);
-      }
-      50% {
-        filter: hue-rotate(14deg) brightness(1.05);
-      }
     }
 
     .podium-stats-strip {
@@ -691,60 +773,32 @@
       border-bottom-color: var(--bri-orange);
     }
 
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--text-main);
+      margin-top: 2px;
+    }
+
     .podium-stage {
       position: relative;
       overflow: hidden;
-      min-height: 360px;
+      min-height: 320px;
       background:
-        radial-gradient(circle at 50% 14%, rgba(255, 184, 0, 0.24), transparent 48%),
-        radial-gradient(circle at 22% 24%, rgba(243, 112, 33, 0.22), transparent 45%),
-        radial-gradient(circle at 78% 24%, rgba(0, 180, 240, 0.24), transparent 45%),
+        radial-gradient(circle at 50% 14%, rgba(255, 184, 0, 0.2), transparent 50%),
+        radial-gradient(circle at 22% 24%, rgba(243, 112, 33, 0.16), transparent 45%),
+        radial-gradient(circle at 78% 24%, rgba(0, 180, 240, 0.18), transparent 45%),
         var(--bg-tint);
       border: 1px solid var(--border-bri);
-      border-radius: 24px;
-      padding: 32px 20px 26px;
-      margin-top: 8px;
-      animation: stageAuraShift 5s ease-in-out infinite;
-    }
-
-    .podium-photo-motion {
-      opacity: 1 !important;
-      animation: podiumPhotoDance 2.6s ease-in-out infinite !important;
-      box-shadow: 0 12px 26px rgba(243, 112, 33, 0.35), 0 0 18px rgba(0, 180, 240, 0.28);
-    }
-
-    .firework-launcher {
-      position: absolute;
-      width: 14px;
-      height: 14px;
-      pointer-events: none;
-      z-index: 1;
-    }
-
-    .firework-ring {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 3px solid var(--fw-color, #ff8c3b);
-      box-shadow: 0 0 16px var(--fw-color, #ff8c3b);
-      animation: fireworkBurst 1.65s cubic-bezier(0.16, 1, 0.3, 1) infinite;
-      animation-delay: var(--fw-delay, 0s);
-    }
-
-    .firework-spark {
-      position: absolute;
-      left: 50%;
-      top: 50%;
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--fw-color, #ffb800);
-      box-shadow: 0 0 10px var(--fw-color, #ffb800);
-      animation: sparkRay 1.65s ease-out infinite;
-      animation-delay: var(--fw-delay, 0s);
+      border-radius: 22px;
+      padding: 24px 18px;
     }
 
     .podium-grid {
@@ -754,8 +808,6 @@
       align-items: end;
       max-width: 980px;
       margin: 0 auto;
-      position: relative;
-      z-index: 2;
     }
 
     @media (max-width: 720px) {
@@ -770,24 +822,11 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      animation: podiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .podium-slot.slot-1 { animation-delay: 0.25s; }
-    .podium-slot.slot-2 { animation-delay: 0.08s; }
-    .podium-slot.slot-3 { animation-delay: 0.16s; }
-
-    .podium-contender {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       gap: 8px;
-      margin-bottom: 12px;
-      width: 100%;
     }
 
     .podium-medal {
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
@@ -800,37 +839,30 @@
       background: linear-gradient(135deg, var(--bri-orange), #ff9f43);
       color: #ffffff;
       border: none;
-      font-size: 0.85rem;
     }
 
     .podium-name {
-      font-size: 1.08rem;
+      font-size: 1.05rem;
       font-weight: 800;
       color: var(--text-main);
-      cursor: pointer;
-    }
-
-    .podium-name:hover {
-      color: var(--bri-orange);
-      text-decoration: underline;
     }
 
     .slot-1 .podium-name {
-      font-size: 1.24rem;
+      font-size: 1.2rem;
     }
 
     .podium-score-pill {
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       font-weight: 800;
       padding: 4px 12px;
       border-radius: 999px;
       background: var(--bg-card);
       border: 1px solid var(--border-soft);
-      color: var(--bri-cyan);
+      color: var(--bri-royal);
     }
 
-    html:not([data-theme="dark"]) .podium-score-pill {
-      color: var(--bri-royal);
+    html[data-theme="dark"] .podium-score-pill {
+      color: var(--bri-cyan);
     }
 
     .podium-pedestal {
@@ -845,7 +877,6 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      box-shadow: 0 10px 20px rgba(0, 40, 85, 0.2);
     }
 
     .slot-1 .podium-pedestal {
@@ -864,1111 +895,13 @@
     }
 
     .podium-rank-big {
-      font-size: 1.25rem;
-      line-height: 1.05;
+      font-size: 1.2rem;
       font-weight: 900;
     }
 
     .podium-pedestal-votes {
       font-size: 0.72rem;
       opacity: 0.92;
-      line-height: 1.1;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      top: -10px;
-      width: 10px;
-      height: 10px;
-      border-radius: 2px;
-      pointer-events: none;
-      z-index: 1;
-      animation: confettiFloat 2.4s ease-out forwards;
-    }
-
-    .header-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 9px 18px;
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-
-    .brand-group {
-      display: flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      overflow: hidden;
-    }
-
-    .brand-title {
-      font-size: 0.98rem;
-      font-weight: 800;
-      color: var(--text-main);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .header-right-actions {
-      display: inline-flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .header-desktop-tools {
-      display: inline-flex;
-      flex-wrap: nowrap;
-      align-items: center;
-      gap: 6px;
-      flex-shrink: 0;
-    }
-
-    .bri-bottom-strip {
-      background: linear-gradient(90deg, var(--bri-midnight) 0%, var(--bri-royal) 55%, var(--bri-azure) 100%);
-      color: #ffffff;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      padding: 6px 18px;
-      margin-top: auto;
-    }
-
-    .bri-bottom-strip-inner {
-      max-width: 1360px;
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      font-size: 0.76rem;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-
-    .bri-sub-tag {
-      background: rgba(243, 112, 33, 0.92);
-      color: #ffffff;
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-    }
-
-    body.voter-mobile-mode .bri-bottom-strip {
-      display: none !important;
-    }
-
-    body.full-view-mode {
-      min-height: 100vh;
-      height: 100vh;
-      overflow-y: auto;
-    }
-
-    body.full-view-mode .bri-bottom-strip {
-      display: block !important;
-      padding: 4px 16px;
-    }
-
-    body.full-view-mode .bri-bottom-strip-inner {
-      font-size: 0.68rem;
-    }
-
-    body.full-view-mode .header-inner {
-      padding: 6px 16px;
-      gap: 6px;
-    }
-
-    body.full-view-mode .bri-emblem {
-      padding: 4px 9px;
-      font-size: 0.66rem;
-    }
-
-    body.full-view-mode .brand-title {
-      font-size: 0.86rem;
-    }
-
-    body.full-view-mode .status-pill {
-      font-size: 0.66rem;
-      padding: 2px 8px;
-    }
-
-    body.full-view-mode #fullview-toggle-btn {
-      padding: 3px 9px;
-      font-size: 0.68rem;
-    }
-
-    body.full-view-mode .container {
-      max-width: 1440px;
-      padding: 10px 16px 10px;
-      gap: 10px;
-      flex: 1 1 auto;
-    }
-
-    body.full-view-mode .fullview-exit-bar {
-      margin-bottom: 6px;
-      padding: 6px 12px;
-      font-size: 0.78rem;
-    }
-
-    body.full-view-mode .card {
-      padding: 14px 18px;
-      border-radius: 16px;
-    }
-
-    body.full-view-mode .card-header {
-      padding-bottom: 8px;
-      margin-bottom: 10px;
-    }
-
-    body.full-view-mode .podium-stage {
-      min-height: 250px;
-      padding: 14px 14px 12px;
-      margin-top: 2px;
-    }
-
-    body.full-view-mode .podium-grid {
-      gap: 12px;
-    }
-
-    body.full-view-mode .podium-contender {
-      gap: 4px;
-      margin-bottom: 6px;
-    }
-
-    body.full-view-mode .podium-crown-svg {
-      width: 36px;
-      height: 26px;
-    }
-
-    body.full-view-mode .podium-cute-badge {
-      padding: 2px 8px;
-      font-size: 0.65rem;
-    }
-
-    body.full-view-mode .cand-avatar-rank-big {
-      width: 96px;
-      height: 96px;
-      font-size: 1.55rem;
-    }
-
-    body.full-view-mode .slot-1 .cand-avatar-rank-big,
-    body.full-view-mode .rank-1 .cand-avatar-rank-big {
-      width: 122px;
-      height: 122px;
-      font-size: 1.9rem;
-    }
-
-    body.full-view-mode .podium-name {
-      font-size: 0.94rem;
-    }
-
-    body.full-view-mode .slot-1 .podium-name {
-      font-size: 1.05rem;
-    }
-
-    body.full-view-mode .podium-score-pill {
-      font-size: 0.75rem;
-      padding: 2px 9px;
-    }
-
-    body.full-view-mode .podium-pedestal {
-      width: 78%;
-      max-width: 165px;
-      padding: 6px 8px;
-    }
-
-    body.full-view-mode .slot-1 .podium-pedestal {
-      min-height: 54px;
-    }
-
-    body.full-view-mode .slot-2 .podium-pedestal {
-      min-height: 44px;
-    }
-
-    body.full-view-mode .slot-3 .podium-pedestal {
-      min-height: 36px;
-    }
-
-    body.full-view-mode .podium-rank-big {
-      font-size: 1.08rem;
-    }
-
-    @keyframes crownWiggle {
-      0%, 100% {
-        transform: translateY(0px) rotate(-6deg) scale(1);
-      }
-      50% {
-        transform: translateY(-6px) rotate(7deg) scale(1.12);
-      }
-    }
-
-    @keyframes cuteBounce {
-      0%, 100% {
-        transform: translateY(0px) scale(1);
-      }
-      50% {
-        transform: translateY(-5px) scale(1.04);
-      }
-    }
-
-    .podium-crown-wrap {
-      display: inline-flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      margin-bottom: -4px;
-      z-index: 3;
-    }
-
-    .podium-crown-svg {
-      width: 50px;
-      height: 36px;
-      animation: crownWiggle 1.8s ease-in-out infinite;
-      filter: drop-shadow(0 4px 8px rgba(243, 112, 33, 0.45));
-    }
-
-    .podium-cute-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
-      background: linear-gradient(135deg, #fff3e6, #ffe0f0);
-      color: #9a3412;
-      border: 1px solid #fdba74;
-      font-size: 0.72rem;
-      font-weight: 800;
-      animation: cuteBounce 2s ease-in-out infinite;
-    }
-
-    .podium-avatar-cute-frame {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .podium-cheek {
-      position: absolute;
-      bottom: 18px;
-      width: 12px;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 105, 135, 0.55);
-      pointer-events: none;
-    }
-
-    .podium-cheek.left { left: 10px; }
-    .podium-cheek.right { right: 10px; }
-
-    .cropper-stage {
-      position: relative;
-      width: 240px;
-      height: 240px;
-      margin: 0 auto;
-      border-radius: 24px;
-      overflow: hidden;
-      border: 3px solid var(--bri-cyan);
-      background: var(--bg-tint);
-      cursor: grab;
-      touch-action: none;
-      box-shadow: 0 14px 30px rgba(0, 82, 156, 0.25);
-    }
-
-    .cropper-stage:active {
-      cursor: grabbing;
-    }
-
-    .cropper-stage img {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform-origin: center center;
-      user-select: none;
-      -webkit-user-drag: none;
-      max-width: none;
-    }
-
-    .cropper-guide-grid {
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      border: 1px dashed rgba(255, 255, 255, 0.65);
-      border-radius: 21px;
-      box-shadow: inset 0 0 0 1px rgba(0, 180, 240, 0.35);
-    }
-
-    .cropper-controls {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      background: var(--bg-tint);
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-
-    .cropper-slider-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--text-sub);
-    }
-
-    .cropper-slider-row input[type="range"] {
-      flex: 1;
-      accent-color: var(--bri-orange);
-      cursor: pointer;
-    }
-
-    .music-pill-btn {
-      background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 100%);
-      color: #ffffff;
-      border: 1px solid var(--bri-cyan);
-    }
-
-    .music-pill-btn.is-playing {
-      background: linear-gradient(135deg, var(--bri-royal) 0%, var(--bri-orange) 100%);
-      border-color: #ffd166;
-      box-shadow: 0 0 14px rgba(243, 112, 33, 0.45);
-    }
-
-    .edit-form-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .cand-avatar {
-      width: 64px;
-      height: 64px;
-      border-radius: 16px;
-      object-fit: contain;
-      object-position: center;
-      padding: 2px;
-      border: 2.5px solid var(--bri-azure);
-      background: var(--bg-card);
-      color: var(--text-main);
-      font-weight: 800;
-      font-size: 1.15rem;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.2);
-      transition: transform 0.24s ease, box-shadow 0.24s ease;
-    }
-
-    .cand-avatar-clickable {
-      cursor: pointer;
-    }
-
-    .cand-avatar-clickable:hover {
-      transform: scale(1.07);
-      border-color: var(--bri-orange);
-      box-shadow: 0 12px 24px rgba(243, 112, 33, 0.35);
-    }
-
-    .cand-avatar-rank-big {
-      width: 118px;
-      height: 118px;
-      border-radius: 24px;
-      font-size: 1.95rem;
-      border-width: 3.5px;
-    }
-
-    .slot-1 .cand-avatar-rank-big,
-    .rank-1 .cand-avatar-rank-big {
-      width: 146px;
-      height: 146px;
-      border-radius: 28px;
-      font-size: 2.35rem;
-      border-color: var(--bri-orange);
-      box-shadow: 0 14px 30px rgba(243, 112, 33, 0.38);
-      animation: floatSlow 3.4s ease-in-out infinite;
-    }
-
-    .cand-avatar-pick {
-      width: 96px;
-      height: 96px;
-      border-radius: 24px;
-      font-size: 1.65rem;
-      border-width: 3.5px;
-      animation: floatSlow 3.6s ease-in-out infinite;
-    }
-
-    .laser-line {
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      height: 3.5px;
-      background: linear-gradient(90deg, transparent, var(--bri-orange), var(--bri-cyan), transparent);
-      box-shadow: 0 0 14px var(--bri-orange);
-      z-index: 3;
-      pointer-events: none;
-      animation: scanSweep 2.6s ease-in-out infinite;
-    }
-
-    .qr-caption-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
-      color: #ffffff;
-      font-size: 0.78rem;
-      font-weight: 800;
-      padding: 6px 15px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
-    }
-
-    .stat-label {
-      font-size: 0.73rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-muted);
-    }
-
-    .stat-value {
-      font-size: 1.24rem;
-      font-weight: 800;
-      color: var(--text-main);
-      margin-top: 3px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .progress-track {
-      position: relative;
-      width: 100%;
-      height: 12px;
-      background: var(--border-soft);
-      border-radius: 999px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      position: relative;
-      height: 100%;
-      background: linear-gradient(90deg, var(--bri-royal) 0%, var(--bri-azure) 65%, var(--bri-cyan) 100%);
-      border-radius: 999px;
-      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      overflow: hidden;
-    }
-
-    .progress-fill::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      width: 45%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-      animation: shineBar 2.5s infinite;
-    }
-
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: var(--backdrop-modal);
-      backdrop-filter: blur(6px);
-      z-index: 200;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-
-    .modal-backdrop.slide-backdrop {
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-    }
-
-    .modal-panel {
-      width: 100%;
-      max-width: 560px;
-      max-height: 85vh;
-      background: var(--bg-card);
-      border: 1px solid var(--border-bri);
-      border-top: 5px solid var(--bri-orange);
-      border-radius: 22px;
-      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .profile-slide-panel {
-      width: 100%;
-      max-width: 580px;
-      height: auto;
-      max-height: 92vh;
-      background: var(--bg-card);
-      border: 1px solid var(--border-bri);
-      border-top: 5px solid var(--bri-orange);
-      border-radius: 22px;
-      box-shadow: 0 26px 60px rgba(0, 20, 45, 0.45);
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    .profile-slide-panel.slide-anim-prev {
-      animation: slideInPanelLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-    }
-
-    @media (max-width: 600px) {
-      .profile-slide-panel {
-        max-width: 100vw;
-      }
-    }
-
-    .profile-hero-banner {
-      background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 60%, var(--bri-azure) 100%);
-      color: #ffffff;
-      padding: 22px 22px 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      position: relative;
-    }
-
-    .profile-slide-avatar {
-      width: 240px;
-      height: 240px;
-      border-radius: 28px;
-      object-fit: cover;
-      object-position: top center;
-      border: 4px solid #ffffff;
-      background: linear-gradient(135deg, var(--bri-orange), var(--bri-cyan));
-      color: #ffffff;
-      font-size: 3.4rem;
-      font-weight: 900;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    @media (max-width: 520px) {
-      .profile-slide-avatar {
-        width: 196px;
-        height: 196px;
-        border-radius: 24px;
-        font-size: 2.8rem;
-      }
-    }
-
-    .profile-metrics-row {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .profile-metric-card {
-      background: var(--bg-tint);
-      border: 1px solid var(--border-soft);
-      border-radius: 12px;
-      padding: 10px 8px;
-      text-align: center;
-    }
-
-    .profile-slide-footer {
-      padding: 14px 20px;
-      border-top: 1px solid var(--border-soft);
-      background: var(--bg-tint);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .modal-head {
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--border-soft);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      background: var(--bg-tint);
-    }
-
-    .modal-body {
-      padding: 18px 20px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 11px;
-      flex: 1;
-    }
-
-    .popup-msg-item {
-      background: var(--bg-tint);
-      border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--bri-orange);
-      border-radius: 12px;
-      padding: 12px 14px;
-      animation: fadeSlideUp 0.25s ease both;
-    }
-
-    .popup-msg-time {
-      font-size: 0.72rem;
-      font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 4px;
-    }
-
-    .popup-msg-text {
-      font-size: 0.9rem;
-      color: var(--text-main);
-      line-height: 1.48;
-    }
-
-    .vote-merged-shell {
-      max-width: 1460px;
-      margin: 0 auto;
-      width: 100%;
-    }
-
-    .vote-merged-grid {
-      display: grid;
-      grid-template-columns: 275px minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    @media (max-width: 680px) {
-      .vote-merged-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .qr-compact-panel {
-      background: var(--bg-tint);
-      border: 1px solid var(--border-bri);
-      border-top: 4px solid var(--bri-orange);
-      border-radius: 18px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      position: sticky;
-      top: 112px;
-    }
-
-    @media (max-width: 920px) {
-      .qr-compact-panel {
-        position: static;
-      }
-    }
-
-    .qr-compact-frame {
-      position: relative;
-      padding: 10px;
-      border-radius: 16px;
-      background: #ffffff;
-      border: 2px solid var(--bri-azure);
-      box-shadow: 0 10px 24px rgba(0, 82, 156, 0.2);
-      overflow: hidden;
-    }
-
-    .qr-compact-frame img {
-      width: 185px;
-      height: 185px;
-      display: block;
-      border-radius: 8px;
-      position: relative;
-      z-index: 2;
-    }
-
-    @keyframes scanSweepCompact {
-      0%, 100% { transform: translateY(4px); opacity: 0.55; }
-      50% { transform: translateY(166px); opacity: 1; }
-    }
-
-    .qr-compact-frame .laser-line {
-      animation: scanSweepCompact 2.4s ease-in-out infinite;
-    }
-
-    .qr-compact-url {
-      width: 100%;
-      background: var(--bg-card);
-      border: 1px solid var(--border-soft);
-      border-radius: 9px;
-      padding: 7px 8px;
-      font-size: 0.68rem;
-      color: var(--text-sub);
-      word-break: break-all;
-    }
-
-    .candidates-compact-panel {
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .candidate-pick-grid-compact {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-top: 8px;
-    }
-
-    @media (max-width: 1040px) {
-      .candidate-pick-grid-compact {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 560px) {
-      .candidate-pick-grid-compact {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .candidate-pick-grid-compact .candidate-pick-card {
-      padding: 14px 14px 13px;
-      gap: 10px;
-      border-radius: 16px;
-      flex-direction: row;
-      align-items: flex-start;
-      text-align: left;
-    }
-
-    .candidate-pick-card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      width: 100%;
-      padding-right: 28px;
-    }
-
-    .candidate-pick-card-body {
-      flex: 1;
-      min-width: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 5px;
-      text-align: left;
-    }
-
-    .candidate-pick-grid-compact .cand-avatar-pick {
-      width: 104px;
-      height: 104px;
-      border-radius: 16px;
-      font-size: 1.45rem;
-      object-fit: cover;
-      object-position: top center;
-      padding: 0;
-      background: var(--bg-card);
-    }
-
-    .candidate-pick-grid-compact .pick-name {
-      font-size: 1rem;
-      line-height: 1.22;
-      cursor: pointer;
-      word-break: break-word;
-    }
-
-    .candidate-pick-grid-compact .pick-name:hover {
-      color: var(--bri-orange);
-      text-decoration: underline;
-    }
-
-    .candidate-pick-grid-compact .pick-sub {
-      font-size: 0.74rem;
-      padding: 2px 10px;
-      text-align: left;
-    }
-
-    .candidate-pick-grid-compact .pick-mini-actions {
-      justify-content: flex-start;
-    }
-
-    .pick-rank-pill {
-      position: absolute;
-      top: 8px;
-      left: 8px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-size: 0.68rem;
-      font-weight: 800;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-bri);
-      z-index: 3;
-    }
-
-    .candidate-pick-card.is-rank-1 {
-      border-color: var(--bri-orange);
-      background: linear-gradient(155deg, rgba(243, 112, 33, 0.12) 0%, var(--bg-tint) 60%, rgba(0, 180, 240, 0.12) 100%);
-    }
-
-    .candidate-pick-card.is-rank-1 .pick-rank-pill {
-      background: linear-gradient(135deg, var(--bri-orange), #d95b10);
-      color: #ffffff;
-      border: none;
-    }
-
-    .candidate-pick-card.is-rank-2 .pick-rank-pill {
-      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
-      color: #ffffff;
-      border: none;
-    }
-
-    .candidate-pick-card.is-rank-3 .pick-rank-pill {
-      background: linear-gradient(135deg, var(--bri-azure), var(--bri-cyan));
-      color: #ffffff;
-      border: none;
-    }
-
-    .candidate-pick-card.just-updated {
-      animation: voteBurst 0.95s ease;
-    }
-
-    .pick-realtime-bar-wrap {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-      margin-top: 2px;
-    }
-
-    .pick-realtime-numbers {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      width: 100%;
-      font-size: 0.78rem;
-      font-weight: 800;
-    }
-
-    .pick-realtime-votes {
-      color: var(--bri-royal);
-    }
-
-    html[data-theme="dark"] .pick-realtime-votes {
-      color: var(--bri-cyan);
-    }
-
-    .pick-realtime-pct {
-      color: var(--bri-orange);
-    }
-
-    .pick-mini-actions {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      margin-top: 3px;
-      width: 100%;
-      flex-wrap: wrap;
-    }
-
-    .pick-mini-btn {
-      padding: 3px 9px;
-      font-size: 0.7rem;
-      border-radius: 8px;
-      font-weight: 700;
-    }
-
-    body.full-view-mode .vote-merged-shell {
-      max-width: 100%;
-    }
-
-    body.full-view-mode .vote-merged-grid {
-      grid-template-columns: 245px minmax(0, 1fr);
-      gap: 14px;
-    }
-
-    body.full-view-mode .qr-compact-panel {
-      padding: 10px 10px;
-      gap: 7px;
-      position: static;
-    }
-
-    body.full-view-mode .qr-compact-frame {
-      padding: 8px;
-    }
-
-    body.full-view-mode .qr-compact-frame img {
-      width: 146px;
-      height: 146px;
-    }
-
-    body.full-view-mode .qr-compact-url {
-      font-size: 0.62rem;
-      padding: 4px 6px;
-    }
-
-    body.full-view-mode .candidate-pick-grid-compact {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin-top: 4px;
-    }
-
-    body.full-view-mode .candidate-pick-grid-compact .candidate-pick-card {
-      padding: 9px 8px 9px;
-      gap: 4px;
-    }
-
-    body.full-view-mode .candidate-pick-grid-compact .cand-avatar-pick {
-      width: 74px;
-      height: 74px;
-      border-radius: 14px;
-      font-size: 1.1rem;
-      object-fit: contain;
-      padding: 2px;
-      background: var(--bg-card);
-    }
-
-    body.full-view-mode .candidate-pick-grid-compact .pick-name {
-      font-size: 0.88rem;
-    }
-
-    body.full-view-mode .candidate-pick-grid-compact .pick-sub {
-      font-size: 0.68rem;
-      padding: 1px 8px;
-    }
-
-    body.full-view-mode .candidates-compact-panel .form-group {
-      margin-top: 8px !important;
-      margin-bottom: 6px !important;
-    }
-
-    body.full-view-mode #voter-message-input {
-      min-height: 42px !important;
-      padding: 6px 10px !important;
-      font-size: 0.8rem !important;
-    }
-
-    .candidate-pick-card {
-      position: relative;
-      width: 100%;
-      flex-direction: column;
-      align-items: stretch;
-      text-align: left;
-      padding: 16px;
-      background: var(--bg-tint);
-      border: 2px solid var(--border-soft);
-      border-radius: 18px;
-      color: var(--text-main);
-      gap: 10px;
-    }
-
-    .candidate-pick-card:hover:not(:disabled) {
-      border-color: var(--bri-cyan);
-      transform: translateY(-3px);
-      box-shadow: 0 14px 26px rgba(0, 119, 200, 0.2);
-    }
-
-    .candidate-pick-card.selected {
-      border-color: var(--bri-orange);
-      box-shadow: 0 0 0 4px rgba(243, 112, 33, 0.25);
-    }
-
-    .pick-check-badge {
-      position: absolute;
-      top: 12px;
-      right: 12px;
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      border: 2px solid var(--bri-azure);
-      background: var(--bg-card);
-      color: #ffffff;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      transition: all 0.2s ease;
-    }
-
-    .candidate-pick-card.selected .pick-check-badge {
-      background: var(--bri-orange);
-      border-color: var(--bri-orange);
-      transform: scale(1.08);
-    }
-
-    .pick-name {
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .pick-sub {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--text-sub);
-      background: var(--bg-card);
-      padding: 3px 10px;
-      border-radius: 999px;
-      border: 1px solid var(--border-bri);
-      max-width: 100%;
-      text-align: center;
-      line-height: 1.25;
-      overflow-wrap: anywhere;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-top: 18px;
-      margin-bottom: 12px;
-    }
-
-    label {
-      font-size: 0.84rem;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    input[type="text"],
-    textarea {
-      width: 100%;
-      font-family: inherit;
-      font-size: 0.88rem;
-      color: var(--text-main);
-      background: var(--bg-tint);
-      border: 1px solid var(--border-bri);
-      border-radius: 10px;
-      padding: 10px 12px;
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 78px;
-    }
-
-    input[type="text"]:focus,
-    textarea:focus {
-      outline: none;
-      border-color: var(--bri-cyan);
-      box-shadow: 0 0 0 3px rgba(0, 180, 240, 0.22);
     }
 
     .inline-form-photo {
@@ -1998,7 +931,6 @@
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
-      text-align: center;
     }
 
     .manage-row {
@@ -2024,7 +956,7 @@
       padding: 12px 14px;
       border-radius: 10px;
       font-size: 0.83rem;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border: 1px solid var(--border-bri);
       background: var(--bg-tint);
       color: var(--text-main);
@@ -2046,6 +978,71 @@
       background: var(--bg-tint);
     }
 
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-modal);
+      backdrop-filter: blur(4px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 560px;
+      max-height: 86vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bri);
+      border-top: 5px solid var(--bri-orange);
+      border-radius: 22px;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.24s ease both;
+    }
+
+    .modal-head {
+      padding: 15px 20px;
+      border-bottom: 1px solid var(--border-soft);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-tint);
+    }
+
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .popup-msg-item {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--bri-orange);
+      border-radius: 12px;
+      padding: 11px 13px;
+    }
+
+    .popup-msg-time {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .popup-msg-text {
+      font-size: 0.88rem;
+      color: var(--text-main);
+    }
+
     .toast {
       position: fixed;
       bottom: 22px;
@@ -2057,11 +1054,11 @@
       border-radius: 10px;
       font-size: 0.84rem;
       font-weight: 700;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
       opacity: 0;
-      transform: translateY(12px);
+      transform: translateY(10px);
       pointer-events: none;
-      transition: opacity 0.22s ease, transform 0.22s ease;
+      transition: opacity 0.2s ease, transform 0.2s ease;
       z-index: 250;
     }
 
@@ -2077,37 +1074,12 @@
     footer {
       background: var(--bg-card);
       border-top: 1px solid var(--border-soft);
-      padding: 14px 20px;
+      padding: 13px 20px;
       text-align: center;
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-sub);
       margin-top: auto;
-    }
-
-    /* Aturan tampilan Web (desktop/layar utama) vs HP Peserta (voter-mobile-mode):
-       Bagian Pesan / Dukungan untuk Kandidat (Opsional) dan Tombol Submit disembunyikan
-       di tampilan Web pada kondisi awal (atau saat belum memilih kandidat / kembali ke menu awal),
-       tetapi tetap tampil di HP Peserta. */
-    body:not(.voter-mobile-mode).hide-vote-form-desktop .voter-message-box,
-    body:not(.voter-mobile-mode).hide-vote-form-desktop #btn-submit-vote {
-      display: none !important;
-    }
-
-    body.voter-mobile-mode .voter-message-box {
-      display: flex !important;
-      flex-direction: column !important;
-    }
-
-    body.voter-mobile-mode #btn-submit-vote {
-      display: inline-flex !important;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation: none !important;
-        transition: none !important;
-      }
     }
   </style>
 </head>
@@ -2117,12 +1089,12 @@
     <div class="bri-ribbon"></div>
     <div class="header-inner">
       <div class="brand-group">
-        <span class="bri-emblem"><span class="live-beacon"></span> BANK BRI • ARTHA GADING</span>
+        <span class="bri-emblem"><span class="live-beacon"></span> BANK BRI &bull; ARTHA GADING</span>
         <span class="brand-title">E-Voting &amp; Polling Kandidat Change Agent Koordinator (CAK)</span>
-        <span id="connection-status-pill" class="status-pill">Menghubungkan Online...</span>
+        <span id="connection-status-pill" class="status-pill">Menghubungkan...</span>
       </div>
       <div class="header-right-actions">
-        <button type="button" id="music-toggle-btn" class="music-pill-btn btn-sm" onclick="toggleBacksoundMusic()" title="Putar / Hentikan Musik Backsound Elegan">Musik: Off</button>
+        <button type="button" id="music-toggle-btn" class="btn-outline btn-sm" onclick="toggleBacksoundMusic()">Musik: Off</button>
         <button type="button" id="fullview-toggle-btn" class="btn-bri btn-sm" onclick="toggleFullView()">Full View</button>
         <span class="header-desktop-tools">
           <button type="button" id="theme-toggle-btn" class="btn-outline btn-sm" onclick="toggleTheme()">Mode Gelap</button>
@@ -2135,10 +1107,10 @@
         <button type="button" id="tab-btn-vote" class="nav-btn nav-scan-highlight active" onclick="switchTab('vote')">
           1. Pilih Kandidat &amp; Scan QR
         </button>
-        <button type="button" id="tab-btn-selesai" data-voter-hide="true" class="nav-btn" onclick="finishPollingPodium()">
+        <button type="button" id="tab-btn-selesai" class="nav-btn" onclick="finishPollingPodium()">
           2. Hasil Podium
         </button>
-        <button type="button" id="tab-btn-kelola" data-voter-hide="true" class="nav-btn" onclick="switchTab('kelola')">
+        <button type="button" id="tab-btn-kelola" class="nav-btn" onclick="switchTab('kelola')">
           3. Kelola Kandidat &amp; Foto
         </button>
       </div>
@@ -2147,35 +1119,31 @@
 
   <main class="container">
     <div id="fullview-exit-bar" class="fullview-exit-bar">
-      <div>
-        <strong>MODE FULL VIEW AKTIF</strong> • Tampilan presentasi layar penuh BRI Artha Gading
-      </div>
+      <div><strong>MODE FULL VIEW AKTIF</strong> &bull; Tampilan presentasi layar penuh BRI Artha Gading</div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
         <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
         <button type="button" class="btn-outline btn-sm" onclick="toggleFullView()">Keluar Full View</button>
       </div>
     </div>
 
-    <!-- MENU 1: SCAN QR CODE + PILIH KANDIDAT -->
-    <section id="section-vote" class="vote-merged-shell anim-enter">
+    <!-- MENU 1: PILIH KANDIDAT & SCAN QR -->
+    <section id="section-vote" class="anim-enter">
       <div class="card" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
           <div>
-            <h1 class="card-title" style="font-size: 1.16rem;">Pilih Kandidat &amp; Scan QR BRI</h1>
+            <h1 class="card-title">Pilih Kandidat &amp; Scan QR BRI</h1>
             <p class="card-subtitle">Ketuk kartu kandidat lalu klik Kirim Pilihan untuk memberikan suara Anda</p>
           </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
-            <span class="hasil-admin-actions" style="display: inline-flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
-              <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
-              <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
-            </span>
+          <div class="hasil-admin-actions" style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
+            <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
+            <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
           </div>
         </div>
 
         <div class="vote-merged-grid">
           <aside class="qr-compact-panel" aria-label="QR Code Voting">
-            <span class="qr-caption-pill" style="font-size: 0.72rem; padding: 5px 12px;">SCAN QR DARI KAMERA HP UNTUK MELAKUKAN VOTING</span>
+            <span class="qr-caption-pill">SCAN QR DARI KAMERA HP UNTUK VOTING</span>
             <div class="qr-compact-frame">
               <div class="laser-line"></div>
               <img id="qr-image" alt="QR Code Scan Voting BRI" src="" />
@@ -2184,21 +1152,22 @@
             <button type="button" class="btn-bri btn-sm" style="width: 100%;" onclick="copyVoteLink()">Salin Link Voting</button>
           </aside>
 
-          <div class="candidates-compact-panel">
+          <div>
             <div id="already-voted-banner" class="alert-box is-success hidden">
               Pilihan Anda dari perangkat ini sudah berhasil dikirim. Terima kasih atas partisipasinya!
               <div style="margin-top: 8px;">
-                <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang (Untuk Uji Coba)</button>
+                <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang</button>
               </div>
             </div>
 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
               <label style="margin: 0;">Ketuk Kartu Kandidat untuk Memilih:</label>
-              <span class="status-pill is-online" style="font-size: 0.7rem; padding: 3px 10px;">Live Update Otomatis</span>
+              <span id="live-sync-badge" class="status-pill is-online">Sinkronisasi Realtime Aktif</span>
             </div>
+
             <div id="candidate-pick-container" class="candidate-pick-grid-compact"></div>
 
-            <div class="form-group voter-message-box" style="margin-top: 12px; margin-bottom: 8px;">
+            <div class="form-group voter-message-box">
               <label for="voter-message-input">Pesan / Dukungan untuk Kandidat (Opsional)</label>
               <textarea id="voter-message-input" maxlength="240" placeholder="Tuliskan pesan, harapan, atau dukungan Anda untuk kandidat pilihan..."></textarea>
               <div style="font-size: 0.72rem; color: var(--text-muted); text-align: right;">Maksimal 240 karakter</div>
@@ -2208,10 +1177,6 @@
               <button type="button" id="btn-submit-vote" class="btn-orange" style="flex: 1; padding: 11px 16px; font-size: 0.94rem;" onclick="submitVote()">
                 Kirim Pilihan
               </button>
-            </div>
-
-            <div class="voter-mobile-footer-header" aria-label="Header Voting HP">
-              IT BO BRI ARTHA GADING &bull; E-Voting &amp; Polling Kandidat Real-Time
             </div>
           </div>
         </div>
@@ -2223,16 +1188,15 @@
       <div class="card anim-enter" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Hasil Podium • Peringkat #1, #2 &amp; #3</h2>
-            <p class="card-subtitle">Rekapitulasi suara dan pengumuman peringkat teratas dalam bagan podium interaktif</p>
+            <h2 class="card-title">Hasil Podium &bull; Peringkat #1, #2 &amp; #3</h2>
+            <p class="card-subtitle">Rekapitulasi suara dan pengumuman peringkat teratas dalam bagan podium</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-bri btn-sm" onclick="replayPodiumAnimation()">Putar Ulang Podium</button>
             <button type="button" class="btn-outline btn-sm" onclick="switchTab('vote')">Kembali ke Pilih Kandidat</button>
           </div>
         </div>
 
-        <div class="podium-stats-strip" aria-label="Ringkasan Hasil Polling">
+        <div class="podium-stats-strip">
           <div class="podium-stat-box">
             <div class="stat-label">Total Suara</div>
             <div class="stat-value" id="podium-total-votes">0 Suara</div>
@@ -2257,28 +1221,23 @@
       </div>
     </section>
 
-    <!-- MENU 3: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
-    <section id="section-kelola" class="hidden" style="display: flex; flex-direction: column; gap: 22px;">
+    <!-- MENU 3: KELOLA KANDIDAT & FOTO -->
+    <section id="section-kelola" class="hidden">
       <div class="card anim-enter">
         <div class="card-header">
           <div>
             <h2 class="card-title">Kelola Kandidat &amp; Foto Peserta</h2>
-            <p class="card-subtitle">Tambah, lihat slide profil, edit data/foto, atau hapus kandidat CAK</p>
+            <p class="card-subtitle">Tambah kandidat baru, lihat pesan dukungan, atau hapus kandidat</p>
           </div>
-          <button type="button" class="btn-orange btn-sm" onclick="focusNewCandidateForm()">+ Tambah Kandidat</button>
         </div>
 
         <form class="inline-form-photo" onsubmit="addCandidate(event)">
           <input type="text" id="new-cand-name" placeholder="Nama lengkap kandidat..." required />
           <input type="text" id="new-cand-unit" placeholder="Jabatan / Unit (opsional)..." />
-          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
-            <div id="new-cand-photo-preview" style="display: inline-flex; align-items: center;"></div>
-            <label class="file-upload-label" for="new-cand-photo-file" style="flex: 1; min-width: 150px;">
-              <span id="new-photo-label-text">Pilih Foto Kandidat (Opsional)</span>
-              <input type="file" id="new-cand-photo-file" accept="image/*" class="hidden" onchange="handleNewPhotoSelected(event)" />
-            </label>
-            <button type="button" id="btn-adjust-new-photo" class="btn-outline btn-sm hidden" onclick="openAdjusterForPendingNewPhoto()">Geser Foto</button>
-          </div>
+          <label class="file-upload-label" for="new-cand-photo-file">
+            <span id="new-photo-label-text">Pilih Foto Kandidat (Opsional)</span>
+            <input type="file" id="new-cand-photo-file" accept="image/*" class="hidden" onchange="handleNewPhotoSelected(event)" />
+          </label>
           <button type="submit" class="btn-bri">Tambah Kandidat</button>
         </form>
 
@@ -2288,25 +1247,64 @@
   </main>
 
   <footer>
-    IT BO BRI Artha Gading • E-Voting &amp; Polling Kandidat CAK
+    IT BO BRI Artha Gading &bull; E-Voting &amp; Polling
   </footer>
+
+  <!-- Modal Pesan Kandidat -->
+  <div id="messages-modal" class="modal-backdrop hidden" onclick="closeMessagesModalOnBackdrop(event)">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="msg-modal-title">
+      <div class="modal-head">
+        <div>
+          <h3 id="msg-modal-title" style="font-size: 1rem; font-weight: 800;">Pesan &amp; Dukungan</h3>
+          <div id="msg-modal-subtitle" style="font-size: 0.78rem; color: var(--text-sub);"></div>
+        </div>
+        <button type="button" class="btn-outline btn-sm" onclick="closeMessagesModal()">Tutup</button>
+      </div>
+      <div id="msg-modal-body" class="modal-body"></div>
+    </div>
+  </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
+    const FIREBASE_DB_URL = "https://polling-kandidat-cak-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const FIREBASE_NODE = "e_voting_cak_bri_ag_v1";
+    const LOCAL_STATE_KEY = "e_voting_cak_bri_ag_state_v1";
     const VOTED_DEVICE_KEY = "kantor_qr_voted_flag_v4";
+    const THEME_STORAGE_KEY = "e_voting_cak_theme_v1";
+
+    const DEFAULT_CANDIDATES = [
+      { id: "cand-1", name: "Kandidat 01", unit: "BO Artha Gading", photo: "" },
+      { id: "cand-2", name: "Kandidat 02", unit: "BO Artha Gading", photo: "" },
+      { id: "cand-3", name: "Kandidat 03", unit: "BO Artha Gading", photo: "" },
+      { id: "cand-4", name: "Kandidat 04", unit: "BO Artha Gading", photo: "" },
+      { id: "cand-5", name: "Kandidat 05", unit: "BO Artha Gading", photo: "" },
+      { id: "cand-6", name: "Kandidat 06", unit: "BO Artha Gading", photo: "" }
+    ];
+
+    let appState = {
+      candidates: JSON.parse(JSON.stringify(DEFAULT_CANDIDATES)),
+      votes: {},
+      messages: {},
+      updatedAt: Date.now()
+    };
+
     let selectedCandidateId = null;
+    let pendingNewPhotoData = "";
+    let pollTimer = null;
+    let audioCtx = null;
+    let musicInterval = null;
+    let isMusicPlaying = false;
 
     function isVoterLockMode() {
       return document.body.classList.contains("voter-mobile-mode");
     }
 
     function updateVoteFormVisibility() {
-      const isMobileVoter = isVoterLockMode();
       const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
       const hasSelected = Boolean(selectedCandidateId) && !alreadyVoted;
 
-      if (isMobileVoter) {
+      if (isVoterLockMode()) {
         document.body.classList.remove("hide-vote-form-desktop");
       } else if (hasSelected) {
         document.body.classList.remove("hide-vote-form-desktop");
@@ -2315,24 +1313,501 @@
       }
     }
 
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function getInitials(name) {
+      const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return "?";
+      if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(LOCAL_STATE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(LOCAL_STATE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.candidates) && parsed.candidates.length > 0) {
+            appState = {
+              candidates: parsed.candidates,
+              votes: parsed.votes && typeof parsed.votes === "object" ? parsed.votes : {},
+              messages: parsed.messages && typeof parsed.messages === "object" ? parsed.messages : {},
+              updatedAt: Number(parsed.updatedAt) || Date.now()
+            };
+          }
+        }
+      } catch (e) {}
+    }
+
+    function setConnectionBadge(mode, text) {
+      const pill = document.getElementById("connection-status-pill");
+      if (!pill) return;
+      pill.classList.remove("is-online", "is-sync");
+      if (mode === "online") pill.classList.add("is-online");
+      if (mode === "sync") pill.classList.add("is-sync");
+      pill.textContent = text;
+    }
+
+    function getFirebaseUrl() {
+      return `${FIREBASE_DB_URL}/${FIREBASE_NODE}.json`;
+    }
+
+    async function pushStateToFirebase() {
+      appState.updatedAt = Date.now();
+      saveLocalState();
+      setConnectionBadge("sync", "Menyimpan...");
+      try {
+        const resp = await fetch(getFirebaseUrl(), {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(appState)
+        });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        setConnectionBadge("online", "Online (Realtime)");
+      } catch (err) {
+        setConnectionBadge("sync", "Mode Lokal / Menyinkronkan");
+      }
+    }
+
+    async function pullStateFromFirebase() {
+      try {
+        const resp = await fetch(getFirebaseUrl(), { cache: "no-store" });
+        if (!resp.ok) throw new Error("HTTP " + resp.status);
+        const remote = await resp.json();
+        setConnectionBadge("online", "Online (Realtime)");
+
+        if (remote && Array.isArray(remote.candidates) && remote.candidates.length > 0) {
+          const remoteTime = Number(remote.updatedAt) || 0;
+          const localTime = Number(appState.updatedAt) || 0;
+          if (remoteTime >= localTime) {
+            appState = {
+              candidates: remote.candidates,
+              votes: remote.votes && typeof remote.votes === "object" ? remote.votes : {},
+              messages: remote.messages && typeof remote.messages === "object" ? remote.messages : {},
+              updatedAt: remoteTime || Date.now()
+            };
+            saveLocalState();
+            renderAll();
+          }
+        } else if (!remote) {
+          await pushStateToFirebase();
+        }
+      } catch (err) {
+        setConnectionBadge("sync", "Lokal Aktif");
+      }
+    }
+
+    function startRealtimeSync() {
+      pullStateFromFirebase();
+      clearInterval(pollTimer);
+      pollTimer = setInterval(pullStateFromFirebase, 3500);
+    }
+
+    function getVoteUrl() {
+      const base = window.location.href.split("#")[0];
+      const sep = base.includes("?") ? "&" : "?";
+      return `${base}${sep}mode=hp`;
+    }
+
+    function renderQrCode() {
+      const url = getVoteUrl();
+      const img = document.getElementById("qr-image");
+      const display = document.getElementById("vote-url-display");
+      if (display) display.textContent = url;
+      if (img) {
+        img.src = `https://api.qrserver.com/v1/create-qr-code/?size=220x220&margin=6&data=${encodeURIComponent(url)}`;
+      }
+    }
+
+    function copyVoteLink() {
+      const url = getVoteUrl();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url)
+          .then(() => showToast("Link voting berhasil disalin!"))
+          .catch(() => showToast(url));
+      } else {
+        showToast(url);
+      }
+    }
+
+    function getSortedCandidates() {
+      return [...appState.candidates].sort((a, b) => {
+        const va = Number(appState.votes[a.id]) || 0;
+        const vb = Number(appState.votes[b.id]) || 0;
+        if (vb !== va) return vb - va;
+        return a.name.localeCompare(b.name, "id");
+      });
+    }
+
+    function getTotalVotes() {
+      return appState.candidates.reduce((sum, c) => sum + (Number(appState.votes[c.id]) || 0), 0);
+    }
+
+    function renderCandidatePickGrid() {
+      const container = document.getElementById("candidate-pick-container");
+      const alreadyVotedBanner = document.getElementById("already-voted-banner");
+      const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+
+      if (alreadyVotedBanner) {
+        alreadyVotedBanner.classList.toggle("hidden", !alreadyVoted);
+      }
+
+      if (!container) return;
+      if (!appState.candidates.length) {
+        container.innerHTML = `<div class="empty-state">Belum ada kandidat. Tambahkan kandidat di menu Kelola Kandidat &amp; Foto.</div>`;
+        return;
+      }
+
+      const sorted = getSortedCandidates();
+      const totalVotes = getTotalVotes();
+
+      container.innerHTML = sorted.map((cand, idx) => {
+        const votes = Number(appState.votes[cand.id]) || 0;
+        const pct = totalVotes > 0 ? ((votes / totalVotes) * 100).toFixed(1) : "0.0";
+        const isSelected = selectedCandidateId === cand.id;
+        const rankClass = idx === 0 ? "is-rank-1" : "";
+        const msgCount = Array.isArray(appState.messages[cand.id]) ? appState.messages[cand.id].length : 0;
+
+        const avatarHtml = cand.photo
+          ? `<img class="cand-avatar cand-avatar-pick" src="${cand.photo}" alt="${escapeHtml(cand.name)}" />`
+          : `<div class="cand-avatar cand-avatar-pick">${escapeHtml(getInitials(cand.name))}</div>`;
+
+        return `
+          <div class="candidate-pick-card ${rankClass} ${isSelected ? "selected" : ""}" onclick="selectCandidate('${escapeHtml(cand.id)}')">
+            <span class="pick-rank-pill">#${idx + 1}</span>
+            <span class="pick-check-badge">${isSelected ? "✓" : ""}</span>
+            <div class="candidate-pick-card-top">
+              ${avatarHtml}
+              <div class="candidate-pick-card-body">
+                <div class="pick-name">${escapeHtml(cand.name)}</div>
+                <div class="pick-sub">${escapeHtml(cand.unit || "Kandidat CAK")}</div>
+              </div>
+            </div>
+            <div class="pick-realtime-bar-wrap">
+              <div class="pick-realtime-numbers">
+                <span class="pick-realtime-votes">${votes} Suara</span>
+                <span class="pick-realtime-pct">${pct}%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+            <div class="pick-mini-actions" onclick="event.stopPropagation()">
+              <button type="button" class="btn-outline pick-mini-btn" onclick="openMessagesModal('${escapeHtml(cand.id)}')">
+                Pesan (${msgCount})
+              </button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
     function selectCandidate(candidateId) {
-      updateVoteFormVisibility();
+      if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
+        showToast("Perangkat ini sudah mengirimkan suara.");
+        selectedCandidateId = null;
+        updateVoteFormVisibility();
+        return;
+      }
       selectedCandidateId = candidateId;
       updateVoteFormVisibility();
+      renderCandidatePickGrid();
+    }
+
+    async function submitVote() {
+      if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
+        showToast("Suara dari perangkat ini sudah tercatat.");
+        return;
+      }
+      if (!selectedCandidateId) {
+        showToast("Silakan pilih salah satu kandidat terlebih dahulu.");
+        return;
+      }
+
+      const cand = appState.candidates.find((c) => c.id === selectedCandidateId);
+      if (!cand) return;
+
+      const msgInput = document.getElementById("voter-message-input");
+      const msgText = msgInput ? msgInput.value.trim() : "";
+
+      appState.votes[cand.id] = (Number(appState.votes[cand.id]) || 0) + 1;
+      if (msgText) {
+        if (!Array.isArray(appState.messages[cand.id])) {
+          appState.messages[cand.id] = [];
+        }
+        appState.messages[cand.id].unshift({
+          text: msgText,
+          time: new Date().toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" })
+        });
+      }
+
+      localStorage.setItem(VOTED_DEVICE_KEY, "1");
+      if (msgInput) msgInput.value = "";
+      selectedCandidateId = null;
+      updateVoteFormVisibility();
+
+      renderAll();
+      await pushStateToFirebase();
+      showToast(`Suara untuk ${cand.name} berhasil dikirim!`);
     }
 
     function allowRevoteOnDevice() {
+      localStorage.removeItem(VOTED_DEVICE_KEY);
       selectedCandidateId = null;
       updateVoteFormVisibility();
-      localStorage.removeItem(VOTED_DEVICE_KEY);
-      updateVoteFormVisibility();
+      renderCandidatePickGrid();
+      showToast("Perangkat diizinkan memilih ulang.");
     }
 
-    function resetAllVotes() {
+    async function resetAllVotes() {
+      if (!confirm("Reset semua suara dan pesan dukungan ke 0?")) return;
+      appState.votes = {};
+      appState.messages = {};
       selectedCandidateId = null;
-      updateVoteFormVisibility();
       localStorage.removeItem(VOTED_DEVICE_KEY);
       updateVoteFormVisibility();
+      renderAll();
+      await pushStateToFirebase();
+      showToast("Semua suara telah direset.");
+    }
+
+    function renderPodium() {
+      const sorted = getSortedCandidates();
+      const totalVotes = getTotalVotes();
+      const leader = sorted[0];
+      const leaderVotes = leader ? (Number(appState.votes[leader.id]) || 0) : 0;
+
+      const elTotal = document.getElementById("podium-total-votes");
+      const elLeaderName = document.getElementById("podium-leader-name");
+      const elLeaderVotes = document.getElementById("podium-leader-votes");
+      const elCandCount = document.getElementById("podium-cand-count");
+      const container = document.getElementById("podium-container");
+
+      if (elTotal) elTotal.textContent = `${totalVotes} Suara`;
+      if (elLeaderName) elLeaderName.textContent = leader ? leader.name : "-";
+      if (elLeaderVotes) elLeaderVotes.textContent = `${leaderVotes} Suara`;
+      if (elCandCount) elCandCount.textContent = `${sorted.length} Orang`;
+
+      if (!container) return;
+      if (!sorted.length) {
+        container.innerHTML = `<div class="empty-state">Belum ada data kandidat untuk ditampilkan di podium.</div>`;
+        return;
+      }
+
+      const order = [1, 0, 2];
+      const slotsHtml = order.map((rankIdx) => {
+        const cand = sorted[rankIdx];
+        if (!cand) return "";
+        const votes = Number(appState.votes[cand.id]) || 0;
+        const pct = totalVotes > 0 ? ((votes / totalVotes) * 100).toFixed(1) : "0.0";
+        const rankNum = rankIdx + 1;
+        const slotClass = rankNum === 1 ? "slot-1" : rankNum === 2 ? "slot-2" : "slot-3";
+        const medal = rankNum === 1 ? "JUARA #1" : rankNum === 2 ? "PERINGKAT #2" : "PERINGKAT #3";
+
+        const avatarHtml = cand.photo
+          ? `<img class="cand-avatar cand-avatar-rank-big" src="${cand.photo}" alt="${escapeHtml(cand.name)}" />`
+          : `<div class="cand-avatar cand-avatar-rank-big">${escapeHtml(getInitials(cand.name))}</div>`;
+
+        return `
+          <div class="podium-slot ${slotClass}">
+            <div class="podium-medal">${medal}</div>
+            ${avatarHtml}
+            <div class="podium-name">${escapeHtml(cand.name)}</div>
+            <div class="podium-score-pill">${votes} Suara (${pct}%)</div>
+            <div class="podium-pedestal">
+              <div class="podium-rank-big">#${rankNum}</div>
+              <div class="podium-pedestal-votes">${votes} suara</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      container.innerHTML = slotsHtml;
+    }
+
+    function handleNewPhotoSelected(event) {
+      const file = event.target.files && event.target.files[0];
+      const labelEl = document.getElementById("new-photo-label-text");
+      if (!file) {
+        pendingNewPhotoData = "";
+        if (labelEl) labelEl.textContent = "Pilih Foto Kandidat (Opsional)";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement("canvas");
+          const size = 240;
+          canvas.width = size;
+          canvas.height = size;
+          const ctx = canvas.getContext("2d");
+          const scale = Math.max(size / img.width, size / img.height);
+          const w = img.width * scale;
+          const h = img.height * scale;
+          ctx.drawImage(img, (size - w) / 2, (size - h) / 2, w, h);
+          pendingNewPhotoData = canvas.toDataURL("image/jpeg", 0.85);
+          if (labelEl) labelEl.textContent = file.name;
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function addCandidate(event) {
+      event.preventDefault();
+      const nameInput = document.getElementById("new-cand-name");
+      const unitInput = document.getElementById("new-cand-unit");
+      const fileInput = document.getElementById("new-cand-photo-file");
+      const labelEl = document.getElementById("new-photo-label-text");
+
+      const name = nameInput ? nameInput.value.trim() : "";
+      const unit = unitInput ? unitInput.value.trim() : "";
+      if (!name) return;
+
+      const id = "cand-" + Date.now().toString(36);
+      appState.candidates.push({
+        id,
+        name,
+        unit: unit || "Kandidat CAK",
+        photo: pendingNewPhotoData || ""
+      });
+      appState.votes[id] = 0;
+      appState.messages[id] = [];
+
+      if (nameInput) nameInput.value = "";
+      if (unitInput) unitInput.value = "";
+      if (fileInput) fileInput.value = "";
+      if (labelEl) labelEl.textContent = "Pilih Foto Kandidat (Opsional)";
+      pendingNewPhotoData = "";
+
+      renderAll();
+      await pushStateToFirebase();
+      showToast(`Kandidat "${name}" ditambahkan.`);
+    }
+
+    async function deleteCandidate(id) {
+      if (!confirm("Hapus kandidat ini?")) return;
+      appState.candidates = appState.candidates.filter((c) => c.id !== id);
+      delete appState.votes[id];
+      delete appState.messages[id];
+      if (selectedCandidateId === id) {
+        selectedCandidateId = null;
+        updateVoteFormVisibility();
+      }
+      renderAll();
+      await pushStateToFirebase();
+      showToast("Kandidat dihapus.");
+    }
+
+    function renderManageList() {
+      const container = document.getElementById("manage-candidates-list");
+      if (!container) return;
+      if (!appState.candidates.length) {
+        container.innerHTML = `<div class="empty-state">Belum ada kandidat terdaftar.</div>`;
+        return;
+      }
+
+      container.innerHTML = appState.candidates.map((cand) => {
+        const votes = Number(appState.votes[cand.id]) || 0;
+        const msgCount = Array.isArray(appState.messages[cand.id]) ? appState.messages[cand.id].length : 0;
+        const avatarHtml = cand.photo
+          ? `<img class="cand-avatar" src="${cand.photo}" alt="${escapeHtml(cand.name)}" />`
+          : `<div class="cand-avatar">${escapeHtml(getInitials(cand.name))}</div>`;
+
+        return `
+          <div class="manage-row">
+            <div class="manage-left">
+              ${avatarHtml}
+              <div>
+                <div style="font-weight: 800; font-size: 0.96rem;">${escapeHtml(cand.name)}</div>
+                <div style="font-size: 0.78rem; color: var(--text-sub);">${escapeHtml(cand.unit || "Kandidat CAK")} &bull; ${votes} Suara &bull; ${msgCount} Pesan</div>
+              </div>
+            </div>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn-outline btn-sm" onclick="openMessagesModal('${escapeHtml(cand.id)}')">Lihat Pesan (${msgCount})</button>
+              <button type="button" class="btn-danger-soft btn-sm" onclick="deleteCandidate('${escapeHtml(cand.id)}')">Hapus</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openMessagesModal(candId) {
+      const cand = appState.candidates.find((c) => c.id === candId);
+      const modal = document.getElementById("messages-modal");
+      const title = document.getElementById("msg-modal-title");
+      const sub = document.getElementById("msg-modal-subtitle");
+      const body = document.getElementById("msg-modal-body");
+      if (!cand || !modal || !body) return;
+
+      const list = Array.isArray(appState.messages[candId]) ? appState.messages[candId] : [];
+      if (title) title.textContent = `Pesan untuk ${cand.name}`;
+      if (sub) sub.textContent = `${list.length} pesan dukungan diterima`;
+
+      if (!list.length) {
+        body.innerHTML = `<div class="empty-state">Belum ada pesan dukungan untuk kandidat ini.</div>`;
+      } else {
+        body.innerHTML = list.map((m) => `
+          <div class="popup-msg-item">
+            <div class="popup-msg-time">Waktu: ${escapeHtml(m.time || "-")}</div>
+            <div class="popup-msg-text">${escapeHtml(m.text || "")}</div>
+          </div>
+        `).join("");
+      }
+
+      modal.classList.remove("hidden");
+    }
+
+    function closeMessagesModal() {
+      document.getElementById("messages-modal")?.classList.add("hidden");
+    }
+
+    function closeMessagesModalOnBackdrop(event) {
+      if (event.target && event.target.id === "messages-modal") {
+        closeMessagesModal();
+      }
+    }
+
+    function exportRankingCSV() {
+      const sorted = getSortedCandidates();
+      const total = getTotalVotes();
+      const rows = [["Peringkat", "Nama Kandidat", "Unit/Jabatan", "Jumlah Suara", "Persentase"]];
+      sorted.forEach((c, i) => {
+        const v = Number(appState.votes[c.id]) || 0;
+        const p = total > 0 ? ((v / total) * 100).toFixed(1) + "%" : "0.0%";
+        rows.push([String(i + 1), c.name, c.unit || "", String(v), p]);
+      });
+      const csv = rows.map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "hasil-polling-cak-bri.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("File CSV berhasil diunduh.");
     }
 
     function switchTab(tabName) {
@@ -2353,29 +1828,108 @@
       if (tabName === "vote") {
         secVote?.classList.remove("hidden");
         btnVote?.classList.add("active");
-        // Saat kembali ke menu awal (Pilih Kandidat), reset pilihan jika belum memilih agar form tersembunyi di Web
         if (!isVoterLockMode()) {
           selectedCandidateId = null;
         }
         updateVoteFormVisibility();
+        renderCandidatePickGrid();
       } else if (tabName === "selesai") {
         secSelesai?.classList.remove("hidden");
         btnSelesai?.classList.add("active");
+        renderPodium();
       } else if (tabName === "kelola") {
         secKelola?.classList.remove("hidden");
         btnKelola?.classList.add("active");
+        renderManageList();
       }
     }
 
+    function finishPollingPodium() {
+      switchTab("selesai");
+    }
+
+    function toggleFullView() {
+      document.body.classList.toggle("full-view-mode");
+      const btn = document.getElementById("fullview-toggle-btn");
+      if (btn) {
+        btn.textContent = document.body.classList.contains("full-view-mode") ? "Keluar Full View" : "Full View";
+      }
+    }
+
+    function toggleTheme() {
+      const html = document.documentElement;
+      const isDark = html.getAttribute("data-theme") === "dark";
+      const next = isDark ? "light" : "dark";
+      html.setAttribute("data-theme", next);
+      try { localStorage.setItem(THEME_STORAGE_KEY, next); } catch (e) {}
+      const btn = document.getElementById("theme-toggle-btn");
+      if (btn) btn.textContent = next === "dark" ? "Mode Terang" : "Mode Gelap";
+    }
+
+    function toggleBacksoundMusic() {
+      const btn = document.getElementById("music-toggle-btn");
+      if (!isMusicPlaying) {
+        try {
+          const Ctx = window.AudioContext || window.webkitAudioContext;
+          audioCtx = audioCtx || new Ctx();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          const notes = [261.63, 329.63, 392.0, 523.25];
+          let step = 0;
+          musicInterval = setInterval(() => {
+            if (!audioCtx || !isMusicPlaying) return;
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = notes[step % notes.length];
+            gain.gain.setValueAtTime(0.03, audioCtx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start();
+            osc.stop(audioCtx.currentTime + 0.48);
+            step++;
+          }, 520);
+          isMusicPlaying = true;
+          if (btn) btn.textContent = "Musik: On";
+          showToast("Musik backsound aktif.");
+        } catch (e) {
+          showToast("Audio tidak didukung di browser ini.");
+        }
+      } else {
+        isMusicPlaying = false;
+        clearInterval(musicInterval);
+        if (btn) btn.textContent = "Musik: Off";
+        showToast("Musik backsound dimatikan.");
+      }
+    }
+
+    function renderAll() {
+      renderQrCode();
+      renderCandidatePickGrid();
+      renderPodium();
+      renderManageList();
+      updateVoteFormVisibility();
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === "dark") {
+          document.documentElement.setAttribute("data-theme", "dark");
+          const btn = document.getElementById("theme-toggle-btn");
+          if (btn) btn.textContent = "Mode Terang";
+        }
+      } catch (e) {}
+
       const params = new URLSearchParams(window.location.search);
       if (params.get("mode") === "hp" || params.get("voter") === "1") {
         document.body.classList.add("voter-mobile-mode");
       }
-      updateVoteFormVisibility();
-    });
 
-    updateVoteFormVisibility();
+      loadLocalState();
+      renderAll();
+      startRealtimeSync();
+    });
   </script>
 </body>
 </html>
