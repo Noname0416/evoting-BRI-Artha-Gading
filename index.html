@@ -76,7 +76,6 @@
       transition: background-color 0.28s ease, color 0.28s ease;
     }
 
-    /* Animasi Seru & Elegan */
     @keyframes gradientFlow {
       0% { background-position: 0% 50%; }
       50% { background-position: 100% 50%; }
@@ -124,6 +123,28 @@
       }
     }
 
+    @keyframes slideInPanelRight {
+      from {
+        opacity: 0;
+        transform: translateX(64px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
+    @keyframes slideInPanelLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-64px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+
     @keyframes voteBurst {
       0% { transform: scale(1); }
       35% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(243, 112, 33, 0.35); }
@@ -141,10 +162,10 @@
     }
 
     .anim-enter {
-      animation: fadeSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+      opacity: 1;
+      animation: fadeSlideUp 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    /* Pita BRI */
     .bri-ribbon {
       height: 6px;
       width: 100%;
@@ -161,8 +182,6 @@
       z-index: 50;
       box-shadow: 0 6px 24px rgba(0, 40, 85, 0.12);
     }
-
-
 
     .bri-emblem {
       display: inline-flex;
@@ -188,8 +207,6 @@
       animation: pulseGlow 2s infinite;
     }
 
-
-
     .status-pill {
       font-size: 0.75rem;
       font-weight: 700;
@@ -210,7 +227,6 @@
       color: var(--success);
     }
 
-    /* Navigasi Utama */
     .nav-bar {
       background: var(--bg-nav);
       border-top: 1px solid var(--border-soft);
@@ -261,12 +277,12 @@
 
     .container {
       width: 100%;
-      max-width: 1200px;
+      max-width: 1460px;
       margin: 0 auto;
-      padding: 24px 20px 34px;
+      padding: 18px 20px 28px;
       display: flex;
       flex-direction: column;
-      gap: 24px;
+      gap: 20px;
       flex: 1;
     }
 
@@ -368,7 +384,6 @@
       font-size: 0.78rem;
     }
 
-    /* Mode HP Pemilih: hanya menu Pilih Kandidat & Cek Hasil Real-Time (tanpa Full View) */
     body.voter-mobile-mode .nav-btn[data-voter-hide="true"],
     body.voter-mobile-mode .header-desktop-tools,
     body.voter-mobile-mode .hasil-admin-actions,
@@ -376,7 +391,6 @@
       display: none !important;
     }
 
-    /* Mode Full View presentasi layar penuh: Header Bank BRI tetap tampil, nav-bar & tombol ekstra disembunyikan */
     body.full-view-mode header {
       display: block !important;
       position: sticky;
@@ -413,7 +427,113 @@
       display: flex;
     }
 
-    /* Bagan Podium Ala Kahoot (Juara 2 - Juara 1 - Juara 3) */
+
+    /* Hitungan Mundur 3 - 2 - 1 Sebelum Hasil Podium */
+    @keyframes countdownPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.45) rotate(-6deg);
+        filter: blur(6px);
+      }
+      22% {
+        opacity: 1;
+        transform: scale(1.14) rotate(2deg);
+        filter: blur(0px);
+      }
+      78% {
+        opacity: 1;
+        transform: scale(1) rotate(0deg);
+        filter: blur(0px);
+      }
+      100% {
+        opacity: 0;
+        transform: scale(1.38) rotate(5deg);
+        filter: blur(4px);
+      }
+    }
+
+    @keyframes ringPulseExpand {
+      0% {
+        transform: translate(-50%, -50%) scale(0.65);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(-50%, -50%) scale(1.75);
+        opacity: 0;
+      }
+    }
+
+    .podium-countdown-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background:
+        radial-gradient(circle at 50% 50%, rgba(243, 112, 33, 0.24), transparent 58%),
+        linear-gradient(135deg, rgba(0, 27, 56, 0.94), rgba(0, 51, 102, 0.92));
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .podium-countdown-ring {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 4px solid var(--bri-orange);
+      box-shadow: 0 0 28px rgba(243, 112, 33, 0.55);
+      pointer-events: none;
+      animation: ringPulseExpand 0.95s ease-out infinite;
+    }
+
+    .podium-countdown-number {
+      position: relative;
+      z-index: 2;
+      font-size: clamp(4.2rem, 11vw, 7.2rem);
+      font-weight: 900;
+      line-height: 1;
+      color: #ffffff;
+      text-shadow:
+        0 0 24px rgba(255, 184, 0, 0.75),
+        0 10px 28px rgba(0, 0, 0, 0.55);
+      animation: countdownPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .podium-countdown-label {
+      position: relative;
+      z-index: 2;
+      font-size: 0.9rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #ffd166;
+      background: rgba(0, 27, 56, 0.65);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+
+    .podium-grid.is-countdown-hidden {
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease;
+    }
+
+    .podium-grid.is-revealed {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.35s ease;
+    }
+
+    /* Podium & Hasil Podium */
     @keyframes podiumRise {
       0% {
         opacity: 1;
@@ -490,6 +610,37 @@
       50% {
         filter: hue-rotate(14deg) brightness(1.05);
       }
+    }
+
+    .podium-stats-strip {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .podium-stats-strip {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 480px) {
+      .podium-stats-strip {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .podium-stat-box {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-bottom: 3px solid var(--bri-azure);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .podium-stat-box.is-leader {
+      border-bottom-color: var(--bri-orange);
     }
 
     .podium-stage {
@@ -608,6 +759,12 @@
       font-size: 1.08rem;
       font-weight: 800;
       color: var(--text-main);
+      cursor: pointer;
+    }
+
+    .podium-name:hover {
+      color: var(--bri-orange);
+      text-decoration: underline;
     }
 
     .slot-1 .podium-name {
@@ -629,38 +786,45 @@
     }
 
     .podium-pedestal {
-      width: 100%;
-      border-radius: 18px 18px 10px 10px;
-      padding: 16px 12px;
+      width: 82%;
+      max-width: 185px;
+      border-radius: 14px 14px 8px 8px;
+      padding: 8px 10px;
       color: #ffffff;
       font-weight: 800;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
-      box-shadow: 0 14px 26px rgba(0, 40, 85, 0.24);
+      gap: 2px;
+      box-shadow: 0 10px 20px rgba(0, 40, 85, 0.2);
     }
 
     .slot-1 .podium-pedestal {
-      min-height: 156px;
+      min-height: 68px;
       background: linear-gradient(180deg, var(--bri-orange) 0%, #c84b08 100%);
     }
 
     .slot-2 .podium-pedestal {
-      min-height: 122px;
+      min-height: 54px;
       background: linear-gradient(180deg, var(--bri-azure) 0%, var(--bri-deep) 100%);
     }
 
     .slot-3 .podium-pedestal {
-      min-height: 98px;
+      min-height: 44px;
       background: linear-gradient(180deg, var(--bri-royal) 0%, var(--bri-midnight) 100%);
     }
 
     .podium-rank-big {
-      font-size: 2rem;
-      line-height: 1;
+      font-size: 1.25rem;
+      line-height: 1.05;
       font-weight: 900;
+    }
+
+    .podium-pedestal-votes {
+      font-size: 0.72rem;
+      opacity: 0.92;
+      line-height: 1.1;
     }
 
     .confetti-piece {
@@ -673,7 +837,6 @@
       z-index: 1;
       animation: confettiFloat 2.4s ease-out forwards;
     }
-
 
     .header-inner {
       max-width: 1360px;
@@ -720,7 +883,6 @@
       flex-shrink: 0;
     }
 
-    /* Strip bawah: tetap di bawah dan ikut tampil saat Full View */
     .bri-bottom-strip {
       background: linear-gradient(90deg, var(--bri-midnight) 0%, var(--bri-royal) 55%, var(--bri-azure) 100%);
       color: #ffffff;
@@ -755,25 +917,10 @@
       display: none !important;
     }
 
-    /* Full View: satu layar penuh muat nyaman tanpa scroll berlebih */
     body.full-view-mode {
       min-height: 100vh;
       height: 100vh;
       overflow-y: auto;
-    }
-
-    body.full-view-mode header {
-      display: block !important;
-      position: sticky;
-      top: 0;
-      z-index: 60;
-    }
-
-    body.full-view-mode header .nav-bar,
-    body.full-view-mode .header-desktop-tools,
-    body.full-view-mode .hasil-admin-actions,
-    body.full-view-mode footer {
-      display: none !important;
     }
 
     body.full-view-mode .bri-bottom-strip {
@@ -832,19 +979,6 @@
       margin-bottom: 10px;
     }
 
-    body.full-view-mode .stats-strip {
-      gap: 10px;
-      margin-bottom: 10px;
-    }
-
-    body.full-view-mode .stat-box {
-      padding: 8px 12px;
-    }
-
-    body.full-view-mode .stat-value {
-      font-size: 1rem;
-    }
-
     body.full-view-mode .podium-stage {
       min-height: 250px;
       padding: 14px 14px 12px;
@@ -871,9 +1005,16 @@
     }
 
     body.full-view-mode .cand-avatar-rank-big {
-      width: 62px;
-      height: 62px;
-      font-size: 1.15rem;
+      width: 96px;
+      height: 96px;
+      font-size: 1.55rem;
+    }
+
+    body.full-view-mode .slot-1 .cand-avatar-rank-big,
+    body.full-view-mode .rank-1 .cand-avatar-rank-big {
+      width: 122px;
+      height: 122px;
+      font-size: 1.9rem;
     }
 
     body.full-view-mode .podium-name {
@@ -889,58 +1030,28 @@
       padding: 2px 9px;
     }
 
+    body.full-view-mode .podium-pedestal {
+      width: 78%;
+      max-width: 165px;
+      padding: 6px 8px;
+    }
+
     body.full-view-mode .slot-1 .podium-pedestal {
-      min-height: 92px;
-      padding: 8px;
+      min-height: 54px;
     }
 
     body.full-view-mode .slot-2 .podium-pedestal {
-      min-height: 70px;
-      padding: 8px;
+      min-height: 44px;
     }
 
     body.full-view-mode .slot-3 .podium-pedestal {
-      min-height: 54px;
-      padding: 8px;
+      min-height: 36px;
     }
 
     body.full-view-mode .podium-rank-big {
-      font-size: 1.35rem;
+      font-size: 1.08rem;
     }
 
-    body.full-view-mode .qr-frame-outer {
-      padding: 10px;
-    }
-
-    body.full-view-mode .qr-frame-outer img {
-      width: 175px;
-      height: 175px;
-    }
-
-    body.full-view-mode .scan-step-item {
-      padding: 8px 10px;
-    }
-
-    body.full-view-mode .ranking-list {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      gap: 10px;
-      overflow-x: auto;
-    }
-
-    body.full-view-mode .rank-item {
-      flex: 1 1 0;
-      min-width: 150px;
-    }
-
-    body.full-view-mode .rank-item {
-      padding: 10px 12px;
-      gap: 7px;
-    }
-
-    /* Mahkota & ekspresi imut/lucu di Podium Pemenang */
     @keyframes crownWiggle {
       0%, 100% {
         transform: translateY(0px) rotate(-6deg) scale(1);
@@ -1009,44 +1120,133 @@
     .podium-cheek.left { left: 10px; }
     .podium-cheek.right { right: 10px; }
 
+    /* Penggeser & Penyesuai Foto Kandidat */
+    .cropper-stage {
+      position: relative;
+      width: 240px;
+      height: 240px;
+      margin: 0 auto;
+      border-radius: 24px;
+      overflow: hidden;
+      border: 3px solid var(--bri-cyan);
+      background: var(--bg-tint);
+      cursor: grab;
+      touch-action: none;
+      box-shadow: 0 14px 30px rgba(0, 82, 156, 0.25);
+    }
+
+    .cropper-stage:active {
+      cursor: grabbing;
+    }
+
+    .cropper-stage img {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: center center;
+      user-select: none;
+      -webkit-user-drag: none;
+      max-width: none;
+    }
+
+    .cropper-guide-grid {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      border: 1px dashed rgba(255, 255, 255, 0.65);
+      border-radius: 21px;
+      box-shadow: inset 0 0 0 1px rgba(0, 180, 240, 0.35);
+    }
+
+    .cropper-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px 14px;
+    }
+
+    .cropper-slider-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .cropper-slider-row input[type="range"] {
+      flex: 1;
+      accent-color: var(--bri-orange);
+      cursor: pointer;
+    }
+
+    .music-pill-btn {
+      background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 100%);
+      color: #ffffff;
+      border: 1px solid var(--bri-cyan);
+    }
+
+    .music-pill-btn.is-playing {
+      background: linear-gradient(135deg, var(--bri-royal) 0%, var(--bri-orange) 100%);
+      border-color: #ffd166;
+      box-shadow: 0 0 14px rgba(243, 112, 33, 0.45);
+    }
+
     .edit-form-grid {
       display: flex;
       flex-direction: column;
       gap: 12px;
     }
 
-    /* Foto Kandidat Besar */
     .cand-avatar {
-      width: 60px;
-      height: 60px;
-      border-radius: 18px;
-      object-fit: cover;
-      border: 3px solid var(--bri-azure);
-      background: linear-gradient(135deg, var(--bri-royal), var(--bri-orange));
-      color: #ffffff;
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      object-fit: contain;
+      object-position: center;
+      padding: 2px;
+      border: 2.5px solid var(--bri-azure);
+      background: var(--bg-card);
+      color: var(--text-main);
       font-weight: 800;
       font-size: 1.15rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.24);
+      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.2);
       transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
 
+    .cand-avatar-clickable {
+      cursor: pointer;
+    }
+
+    .cand-avatar-clickable:hover {
+      transform: scale(1.07);
+      border-color: var(--bri-orange);
+      box-shadow: 0 12px 24px rgba(243, 112, 33, 0.35);
+    }
+
     .cand-avatar-rank-big {
-      width: 84px;
-      height: 84px;
-      border-radius: 22px;
-      font-size: 1.55rem;
+      width: 118px;
+      height: 118px;
+      border-radius: 24px;
+      font-size: 1.95rem;
       border-width: 3.5px;
     }
 
+    .slot-1 .cand-avatar-rank-big,
     .rank-1 .cand-avatar-rank-big {
-      width: 94px;
-      height: 94px;
+      width: 146px;
+      height: 146px;
+      border-radius: 28px;
+      font-size: 2.35rem;
       border-color: var(--bri-orange);
-      box-shadow: 0 12px 26px rgba(243, 112, 33, 0.36);
+      box-shadow: 0 14px 30px rgba(243, 112, 33, 0.38);
       animation: floatSlow 3.4s ease-in-out infinite;
     }
 
@@ -1057,51 +1257,6 @@
       font-size: 1.65rem;
       border-width: 3.5px;
       animation: floatSlow 3.6s ease-in-out infinite;
-    }
-
-    /* MENU 1: SCAN BARCODE / QR */
-    .scan-hero-card {
-      border-top: 5px solid var(--bri-orange);
-    }
-
-    .scan-main-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 1.15fr;
-      gap: 26px;
-      align-items: center;
-    }
-
-    @media (max-width: 900px) {
-      .scan-main-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .qr-stage {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
-    .qr-frame-outer {
-      position: relative;
-      padding: 18px;
-      border-radius: 24px;
-      background: #ffffff;
-      border: 2px solid var(--bri-azure);
-      animation: pulseGlow 3s infinite;
-      overflow: hidden;
-    }
-
-    .qr-frame-outer img {
-      width: 244px;
-      height: 244px;
-      display: block;
-      border-radius: 12px;
-      position: relative;
-      z-index: 2;
     }
 
     .laser-line {
@@ -1129,96 +1284,6 @@
       letter-spacing: 0.04em;
     }
 
-    .scan-side-panel {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-
-    .scan-steps-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .scan-step-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      background: var(--bg-tint);
-      border: 1px solid var(--border-soft);
-      border-left: 4px solid var(--bri-royal);
-      border-radius: 14px;
-      padding: 12px 14px;
-      transition: transform 0.2s ease, border-left-color 0.2s ease;
-    }
-
-    .scan-step-item:hover {
-      transform: translateX(5px);
-      border-left-color: var(--bri-orange);
-    }
-
-    .step-num-badge {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
-      color: #ffffff;
-      font-size: 0.82rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .vote-url-box {
-      width: 100%;
-      background: var(--bg-tint);
-      border: 1px solid var(--border-bri);
-      border-radius: 10px;
-      padding: 9px 12px;
-      font-size: 0.75rem;
-      color: var(--text-sub);
-      word-break: break-all;
-    }
-
-    /* MENU 2: SATU BAGAN PERINGKAT & HASIL REAL-TIME */
-    .single-chart-card {
-      border-top: 5px solid var(--bri-cyan);
-    }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    @media (max-width: 640px) {
-      .stats-strip {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .stat-box {
-      background: var(--bg-tint);
-      border: 1px solid var(--border-soft);
-      border-bottom: 3px solid var(--bri-azure);
-      border-radius: 14px;
-      padding: 14px 16px;
-      transition: transform 0.2s ease;
-    }
-
-    .stat-box:hover {
-      transform: translateY(-2px);
-    }
-
-    .stat-box.is-leader {
-      border-bottom-color: var(--bri-orange);
-    }
-
     .stat-label {
       font-size: 0.73rem;
       font-weight: 800;
@@ -1235,177 +1300,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-
-    .ranking-list {
-      display: flex;
-      flex-direction: row;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      justify-content: flex-start;
-      gap: 12px;
-      width: 100%;
-      overflow-x: auto;
-      overflow-y: hidden;
-      padding: 4px 2px 10px;
-      scroll-behavior: smooth;
-    }
-
-    .rank-item {
-      flex: 1 1 0;
-      min-width: 165px;
-      max-width: none;
-      background: var(--bg-tint);
-      border: 1px solid var(--border-soft);
-      border-radius: 20px;
-      padding: 16px 12px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      align-items: center;
-      text-align: center;
-      gap: 10px;
-      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
-    }
-
-    .rank-item:hover {
-      border-color: var(--bri-cyan);
-      transform: translateY(-5px);
-      box-shadow: 0 14px 28px rgba(0, 119, 200, 0.2);
-    }
-
-    .rank-item:hover .cand-avatar-rank-big {
-      transform: scale(1.06);
-    }
-
-    .rank-item.just-updated {
-      animation: voteBurst 0.95s ease;
-      border-color: var(--bri-orange);
-    }
-
-    .rank-item.rank-1 {
-      border: 2px solid var(--bri-orange);
-      background: linear-gradient(120deg, rgba(243, 112, 33, 0.12) 0%, var(--bg-tint) 55%, rgba(0, 180, 240, 0.12) 100%);
-      box-shadow: 0 14px 28px rgba(243, 112, 33, 0.18);
-    }
-
-    .rank-item.rank-2 {
-      border-left: 6px solid var(--bri-azure);
-    }
-
-    .rank-item.rank-3 {
-      border-left: 6px solid var(--bri-cyan);
-    }
-
-    .rank-top {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .rank-left {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .rank-badge {
-      width: 40px;
-      height: 40px;
-      border-radius: 12px;
-      font-size: 0.92rem;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      background: var(--bg-card);
-      color: var(--text-main);
-      border: 1px solid var(--border-bri);
-      flex-shrink: 0;
-    }
-
-    .rank-1 .rank-badge {
-      background: linear-gradient(135deg, var(--bri-orange) 0%, #d95b10 100%);
-      color: #ffffff;
-      border: none;
-      animation: crownBounce 2.2s ease-in-out infinite;
-    }
-
-    .rank-2 .rank-badge {
-      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
-      color: #ffffff;
-      border: none;
-    }
-
-    .rank-3 .rank-badge {
-      background: linear-gradient(135deg, var(--bri-azure), var(--bri-cyan));
-      color: #ffffff;
-      border: none;
-    }
-
-    .rank-name {
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: var(--text-main);
-      word-break: break-word;
-    }
-
-    .rank-role {
-      font-size: 0.82rem;
-      color: var(--text-sub);
-    }
-
-    .rank-right {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .rank-actions-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .rank-score-box {
-      display: inline-flex;
-      align-items: baseline;
-      justify-content: center;
-      gap: 8px;
-      white-space: nowrap;
-    }
-
-    .rank-votes {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--bri-cyan);
-      white-space: nowrap;
-    }
-
-    html:not([data-theme="dark"]) .rank-votes {
-      color: var(--bri-royal);
-    }
-
-    .rank-sep {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-
-    .rank-percent {
-      font-size: 0.96rem;
-      font-weight: 800;
-      color: var(--bri-orange);
-      white-space: nowrap;
     }
 
     .progress-track {
@@ -1426,10 +1320,6 @@
       overflow: hidden;
     }
 
-    .rank-1 .progress-fill {
-      background: linear-gradient(90deg, var(--bri-royal) 0%, var(--bri-orange) 100%);
-    }
-
     .progress-fill::after {
       content: "";
       position: absolute;
@@ -1441,7 +1331,7 @@
       animation: shineBar 2.5s infinite;
     }
 
-    /* POP-UP MODAL PESAN PEMILIH UNTUK CALON */
+    /* POP-UP MODAL & SLIDE PROFIL KANDIDAT */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1451,6 +1341,12 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 18px;
+    }
+
+    .modal-backdrop.slide-backdrop {
+      justify-content: center;
+      align-items: center;
       padding: 18px;
     }
 
@@ -1469,6 +1365,86 @@
       animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
+    .profile-slide-panel {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      max-height: 88vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bri);
+      border-top: 5px solid var(--bri-orange);
+      border-radius: 22px;
+      box-shadow: 0 26px 60px rgba(0, 20, 45, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .profile-slide-panel.slide-anim-prev {
+      animation: slideInPanelLeft 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @media (max-width: 600px) {
+      .profile-slide-panel {
+        max-width: 100vw;
+      }
+    }
+
+    .profile-hero-banner {
+      background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 60%, var(--bri-azure) 100%);
+      color: #ffffff;
+      padding: 22px 22px 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .profile-slide-avatar {
+      width: 124px;
+      height: 124px;
+      border-radius: 28px;
+      object-fit: cover;
+      border: 4px solid #ffffff;
+      background: linear-gradient(135deg, var(--bri-orange), var(--bri-cyan));
+      color: #ffffff;
+      font-size: 2.2rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    .profile-metrics-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .profile-metric-card {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .profile-slide-footer {
+      padding: 14px 20px;
+      border-top: 1px solid var(--border-soft);
+      background: var(--bg-tint);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .modal-head {
       padding: 16px 20px;
       border-bottom: 1px solid var(--border-soft);
@@ -1485,6 +1461,7 @@
       display: flex;
       flex-direction: column;
       gap: 11px;
+      flex: 1;
     }
 
     .popup-msg-item {
@@ -1509,24 +1486,298 @@
       line-height: 1.48;
     }
 
-    /* MENU 3: PILIH KANDIDAT */
-    .vote-shell {
-      max-width: 820px;
+    /* GABUNGAN MENU QR CODE + DAFTAR PILIH KANDIDAT */
+    .vote-merged-shell {
+      max-width: 1460px;
       margin: 0 auto;
       width: 100%;
     }
 
-    .candidate-pick-grid {
+    .vote-merged-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px;
-      margin-top: 10px;
+      grid-template-columns: 275px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
     }
 
-    @media (max-width: 580px) {
-      .candidate-pick-grid {
+    @media (max-width: 680px) {
+      .vote-merged-grid {
         grid-template-columns: 1fr;
       }
+    }
+
+    .qr-compact-panel {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-top: 4px solid var(--bri-orange);
+      border-radius: 18px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      position: sticky;
+      top: 112px;
+    }
+
+    @media (max-width: 920px) {
+      .qr-compact-panel {
+        position: static;
+      }
+    }
+
+    .qr-compact-frame {
+      position: relative;
+      padding: 10px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid var(--bri-azure);
+      box-shadow: 0 10px 24px rgba(0, 82, 156, 0.2);
+      overflow: hidden;
+    }
+
+    .qr-compact-frame img {
+      width: 185px;
+      height: 185px;
+      display: block;
+      border-radius: 8px;
+      position: relative;
+      z-index: 2;
+    }
+
+    @keyframes scanSweepCompact {
+      0%, 100% { transform: translateY(4px); opacity: 0.55; }
+      50% { transform: translateY(166px); opacity: 1; }
+    }
+
+    .qr-compact-frame .laser-line {
+      animation: scanSweepCompact 2.4s ease-in-out infinite;
+    }
+
+    .qr-compact-url {
+      width: 100%;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 9px;
+      padding: 7px 8px;
+      font-size: 0.68rem;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    .candidates-compact-panel {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .candidate-pick-grid-compact {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    @media (max-width: 1040px) {
+      .candidate-pick-grid-compact {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 560px) {
+      .candidate-pick-grid-compact {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .candidate-pick-grid-compact .candidate-pick-card {
+      padding: 13px 10px 12px;
+      gap: 6px;
+      border-radius: 16px;
+    }
+
+    .candidate-pick-grid-compact .cand-avatar-pick {
+      width: 88px;
+      height: 88px;
+      border-radius: 16px;
+      font-size: 1.32rem;
+      object-fit: contain;
+      padding: 2px;
+      background: var(--bg-card);
+    }
+
+    .candidate-pick-grid-compact .pick-name {
+      font-size: 0.96rem;
+      line-height: 1.25;
+      cursor: pointer;
+    }
+
+    .candidate-pick-grid-compact .pick-name:hover {
+      color: var(--bri-orange);
+      text-decoration: underline;
+    }
+
+    .candidate-pick-grid-compact .pick-sub {
+      font-size: 0.74rem;
+      padding: 2px 9px;
+    }
+
+    .pick-rank-pill {
+      position: absolute;
+      top: 8px;
+      left: 8px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-bri);
+      z-index: 3;
+    }
+
+    .candidate-pick-card.is-rank-1 {
+      border-color: var(--bri-orange);
+      background: linear-gradient(155deg, rgba(243, 112, 33, 0.12) 0%, var(--bg-tint) 60%, rgba(0, 180, 240, 0.12) 100%);
+    }
+
+    .candidate-pick-card.is-rank-1 .pick-rank-pill {
+      background: linear-gradient(135deg, var(--bri-orange), #d95b10);
+      color: #ffffff;
+      border: none;
+    }
+
+    .candidate-pick-card.is-rank-2 .pick-rank-pill {
+      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
+      color: #ffffff;
+      border: none;
+    }
+
+    .candidate-pick-card.is-rank-3 .pick-rank-pill {
+      background: linear-gradient(135deg, var(--bri-azure), var(--bri-cyan));
+      color: #ffffff;
+      border: none;
+    }
+
+    .candidate-pick-card.just-updated {
+      animation: voteBurst 0.95s ease;
+    }
+
+    .pick-realtime-bar-wrap {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 2px;
+    }
+
+    .pick-realtime-numbers {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      font-size: 0.78rem;
+      font-weight: 800;
+    }
+
+    .pick-realtime-votes {
+      color: var(--bri-royal);
+    }
+
+    html[data-theme="dark"] .pick-realtime-votes {
+      color: var(--bri-cyan);
+    }
+
+    .pick-realtime-pct {
+      color: var(--bri-orange);
+    }
+
+    .pick-mini-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 3px;
+      width: 100%;
+      flex-wrap: wrap;
+    }
+
+    .pick-mini-btn {
+      padding: 3px 9px;
+      font-size: 0.7rem;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    body.full-view-mode .vote-merged-shell {
+      max-width: 100%;
+    }
+
+    body.full-view-mode .vote-merged-grid {
+      grid-template-columns: 245px minmax(0, 1fr);
+      gap: 14px;
+    }
+
+    body.full-view-mode .qr-compact-panel {
+      padding: 10px 10px;
+      gap: 7px;
+      position: static;
+    }
+
+    body.full-view-mode .qr-compact-frame {
+      padding: 8px;
+    }
+
+    body.full-view-mode .qr-compact-frame img {
+      width: 146px;
+      height: 146px;
+    }
+
+    body.full-view-mode .qr-compact-url {
+      font-size: 0.62rem;
+      padding: 4px 6px;
+    }
+
+    body.full-view-mode .candidate-pick-grid-compact {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    body.full-view-mode .candidate-pick-grid-compact .candidate-pick-card {
+      padding: 9px 8px 9px;
+      gap: 4px;
+    }
+
+    body.full-view-mode .candidate-pick-grid-compact .cand-avatar-pick {
+      width: 74px;
+      height: 74px;
+      border-radius: 14px;
+      font-size: 1.1rem;
+      object-fit: contain;
+      padding: 2px;
+      background: var(--bg-card);
+    }
+
+    body.full-view-mode .candidate-pick-grid-compact .pick-name {
+      font-size: 0.88rem;
+    }
+
+    body.full-view-mode .candidate-pick-grid-compact .pick-sub {
+      font-size: 0.68rem;
+      padding: 1px 8px;
+    }
+
+    body.full-view-mode .candidates-compact-panel .form-group {
+      margin-top: 8px !important;
+      margin-bottom: 6px !important;
+    }
+
+    body.full-view-mode #voter-message-input {
+      min-height: 42px !important;
+      padding: 6px 10px !important;
+      font-size: 0.8rem !important;
     }
 
     .candidate-pick-card {
@@ -1585,13 +1836,17 @@
     }
 
     .pick-sub {
-      font-size: 0.8rem;
+      font-size: 0.76rem;
       font-weight: 700;
       color: var(--text-sub);
       background: var(--bg-card);
-      padding: 3px 11px;
+      padding: 3px 10px;
       border-radius: 999px;
       border: 1px solid var(--border-bri);
+      max-width: 100%;
+      text-align: center;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
     }
 
     .form-group {
@@ -1765,6 +2020,7 @@
         <span id="connection-status-pill" class="status-pill">Menghubungkan Online...</span>
       </div>
       <div class="header-right-actions">
+        <button type="button" id="music-toggle-btn" class="music-pill-btn btn-sm" onclick="toggleBacksoundMusic()" title="Putar / Hentikan Musik Backsound Elegan">Musik: Off</button>
         <button type="button" id="fullview-toggle-btn" class="btn-bri btn-sm" onclick="toggleFullView()">Full View</button>
         <span class="header-desktop-tools">
           <button type="button" id="theme-toggle-btn" class="btn-outline btn-sm" onclick="toggleTheme()">Mode Gelap</button>
@@ -1774,20 +2030,14 @@
 
     <nav class="nav-bar" aria-label="Menu Utama Aplikasi">
       <div class="nav-inner">
-        <button type="button" id="tab-btn-scan" data-voter-hide="true" class="nav-btn nav-scan-highlight active" onclick="switchTab('scan')">
-          1. Scan Barcode / QR
-        </button>
-        <button type="button" id="tab-btn-hasil" class="nav-btn" onclick="switchTab('hasil')">
-          2. Hasil &amp; Peringkat Real-Time
-        </button>
-        <button type="button" id="tab-btn-vote" class="nav-btn" onclick="switchTab('vote')">
-          3. Pilih Kandidat
+        <button type="button" id="tab-btn-vote" class="nav-btn nav-scan-highlight active" onclick="switchTab('vote')">
+          1. Pilih Kandidat &amp; Scan QR
         </button>
         <button type="button" id="tab-btn-selesai" data-voter-hide="true" class="nav-btn" onclick="finishPollingPodium()">
-          4. Selesai Polling (Podium)
+          2. Hasil Podium
         </button>
         <button type="button" id="tab-btn-kelola" data-voter-hide="true" class="nav-btn" onclick="switchTab('kelola')">
-          5. Kelola Kandidat &amp; Foto
+          3. Kelola Kandidat &amp; Foto
         </button>
       </div>
     </nav>
@@ -1799,173 +2049,96 @@
         <strong>MODE FULL VIEW AKTIF</strong> • Tampilan presentasi layar penuh BRI Artha Gading
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Selesai Polling (Podium)</button>
+        <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
         <button type="button" class="btn-outline btn-sm" onclick="toggleFullView()">Keluar Full View</button>
       </div>
     </div>
-    <!-- MENU 1: SCAN BARCODE / QR CODE -->
-    <section id="section-scan" class="anim-enter">
-      <div class="card scan-hero-card">
+
+    <!-- MENU 1: SCAN QR CODE + PILIH KANDIDAT (TANPA MENU RINGKASAN DI BAWAH BARCODE) -->
+    <section id="section-vote" class="vote-merged-shell anim-enter">
+      <div class="card" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
           <div>
-            <h1 class="card-title" style="font-size: 1.28rem;">Scan Barcode / QR Code Voting BRI</h1>
-            <p class="card-subtitle">Menu utama untuk memindai QR Code dari HP peserta agar langsung membuka halaman pemilihan kandidat</p>
+            <h1 class="card-title" style="font-size: 1.16rem;">Pilih Kandidat &amp; Scan QR BRI</h1>
+            <p class="card-subtitle">Klik foto atau nama kandidat untuk membuka slide profil, atau ketuk kartu untuk memilih</p>
           </div>
-          <span class="status-pill is-online">Siap Dipindai</span>
-        </div>
-
-        <div class="scan-main-grid">
-          <div class="qr-stage">
-            <div class="qr-caption-pill">ARAHKAN KAMERA HP KE QR CODE</div>
-            <div class="qr-frame-outer">
-              <div class="laser-line"></div>
-              <img id="qr-image" alt="QR Code Scan Voting BRI" src="" />
-            </div>
-            <div class="vote-url-box" id="vote-url-display"></div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-              <button type="button" class="btn-bri btn-sm" onclick="copyVoteLink()">Salin Link Voting</button>
-              <button type="button" class="btn-orange btn-sm" onclick="switchTab('vote')">Buka Form Pilih</button>
-              <button type="button" class="btn-outline btn-sm" onclick="switchTab('hasil')">Lihat Peringkat</button>
-            </div>
-          </div>
-
-          <div class="scan-side-panel">
-            <div>
-              <h2 class="card-title">Panduan Cepat Pemindaian Peserta</h2>
-              <p class="card-subtitle">Tampilkan QR Code ini di layar presentasi atau meja registrasi</p>
-            </div>
-
-            <div class="scan-steps-list">
-              <div class="scan-step-item">
-                <span class="step-num-badge">1</span>
-                <div>
-                  <strong>Buka Kamera atau Scanner QR di HP</strong>
-                  <div style="font-size: 0.8rem; color: var(--text-sub);">Arahkan kamera HP ke kotak QR Code di sebelah kiri tanpa perlu login akun.</div>
-                </div>
-              </div>
-              <div class="scan-step-item">
-                <span class="step-num-badge">2</span>
-                <div>
-                  <strong>Pilih Foto Kandidat &amp; Tulis Pesan</strong>
-                  <div style="font-size: 0.8rem; color: var(--text-sub);">Ketuk kartu foto kandidat pilihan Anda dan tambahkan pesan untuk calon jika diinginkan.</div>
-                </div>
-              </div>
-              <div class="scan-step-item">
-                <span class="step-num-badge">3</span>
-                <div>
-                  <strong>Pantau Bagan Peringkat Real-Time</strong>
-                  <div style="font-size: 0.8rem; color: var(--text-sub);">Klik tombol pesan pada tiap kandidat di bagan peringkat untuk melihat pop-up pesan pemilih.</div>
-                </div>
-              </div>
-            </div>
-
-            <div class="stats-strip" style="margin-bottom: 0; margin-top: 4px;">
-              <div class="stat-box">
-                <div class="stat-label">Total Suara Masuk</div>
-                <div class="stat-value" id="scan-total-votes">0</div>
-              </div>
-              <div class="stat-box is-leader">
-                <div class="stat-label">Peringkat #1 Saat Ini</div>
-                <div class="stat-value" id="scan-leader-name">-</div>
-              </div>
-              <div class="stat-box">
-                <div class="stat-label">Jumlah Kandidat</div>
-                <div class="stat-value" id="scan-cand-count">0</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- MENU 2: SATU BAGAN PERINGKAT & HASIL REAL-TIME (FOTO BESAR + POP-UP PESAN) -->
-    <section id="section-hasil" class="hidden">
-      <div class="card single-chart-card anim-enter">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Bagan Peringkat &amp; Hasil Real-Time</h2>
-            <p class="card-subtitle">Satu bagan terpadu dengan foto besar, bar animasi real-time, dan tombol pop-up pesan pemilih per calon</p>
-          </div>
-          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Selesai Polling (Podium)</button>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
+            <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Hasil Podium</button>
             <span class="hasil-admin-actions" style="display: inline-flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn-outline btn-sm" onclick="switchTab('scan')">Tampilkan QR Scan</button>
               <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
               <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
             </span>
           </div>
         </div>
 
-        <div class="stats-strip">
-          <div class="stat-box is-leader">
-            <div class="stat-label">Peringkat #1</div>
-            <div class="stat-value" id="stat-leader-name">-</div>
+        <div class="vote-merged-grid">
+          <!-- Kolom Kiri: QR Code Saja (Statistik dipindah ke Hasil Podium) -->
+          <aside class="qr-compact-panel" aria-label="QR Code Voting">
+            <span class="qr-caption-pill" style="font-size: 0.72rem; padding: 5px 12px;">SCAN QR DARI KAMERA HP UNTUK MELAKUKAN VOTTING</span>
+            <div class="qr-compact-frame">
+              <div class="laser-line"></div>
+              <img id="qr-image" alt="QR Code Scan Voting BRI" src="" />
+            </div>
+            <div class="qr-compact-url" id="vote-url-display"></div>
+            <button type="button" class="btn-bri btn-sm" style="width: 100%;" onclick="copyVoteLink()">Salin Link Voting</button>
+          </aside>
+
+          <!-- Kolom Kanan: Kartu Kandidat + Kirim Pilihan -->
+          <div class="candidates-compact-panel">
+            <div id="already-voted-banner" class="alert-box is-success hidden">
+              Pilihan Anda dari perangkat ini sudah berhasil dikirim. Terima kasih atas partisipasinya!
+              <div style="margin-top: 8px;">
+                <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang (Untuk Uji Coba)</button>
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+              <label style="margin: 0;">Ketuk Kartu untuk Memilih • Klik Foto/Nama untuk Slide Profil:</label>
+              <span class="status-pill is-online" style="font-size: 0.7rem; padding: 3px 10px;">Live Update Otomatis</span>
+            </div>
+            <div id="candidate-pick-container" class="candidate-pick-grid-compact"></div>
+
+            <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="btn-submit-vote" class="btn-orange" style="flex: 1; padding: 11px 16px; font-size: 0.94rem;" onclick="submitVote()">
+                Kirim Pilihan
+              </button>
+            </div>
           </div>
-          <div class="stat-box">
-            <div class="stat-label">Suara Tertinggi</div>
-            <div class="stat-value" id="stat-leader-votes">0</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-label">Jumlah Kandidat</div>
-            <div class="stat-value" id="stat-cand-count">0</div>
-          </div>
-        </div>
-
-        <div id="ranking-container" class="ranking-list"></div>
-      </div>
-    </section>
-
-    <!-- MENU 3: PILIH KANDIDAT -->
-    <section id="section-vote" class="vote-shell hidden">
-      <div class="card anim-enter">
-        <div class="card-header">
-          <div>
-            <h2 class="card-title">Pilih Kandidat Pilihan Anda</h2>
-            <p class="card-subtitle">Ketuk kartu foto kandidat, tulis pesan untuk calon (opsional), lalu tekan <strong>Kirim Pilihan</strong></p>
-          </div>
-        </div>
-
-        <div id="already-voted-banner" class="alert-box is-success hidden">
-          Pilihan Anda dari perangkat ini sudah berhasil dikirim. Terima kasih atas partisipasinya!
-          <div style="margin-top: 8px;">
-            <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang (Untuk Uji Coba)</button>
-          </div>
-        </div>
-
-        <label>Daftar Kandidat:</label>
-        <div id="candidate-pick-container" class="candidate-pick-grid"></div>
-
-        <div class="form-group">
-          <label for="voter-message-input">Pesan dari Pemilih untuk Calon (Opsional)</label>
-          <textarea
-            id="voter-message-input"
-            maxlength="220"
-            placeholder="Tulis ucapan semangat, harapan, atau alasan memilih kandidat ini..."
-          ></textarea>
-        </div>
-
-        <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" id="btn-submit-vote" class="btn-orange" style="flex: 1; padding: 13px 18px; font-size: 0.96rem;" onclick="submitVote()">
-            Kirim Pilihan
-          </button>
-          <button type="button" class="btn-outline" onclick="switchTab('hasil')">
-            Lihat Bagan Peringkat
-          </button>
         </div>
       </div>
     </section>
 
-    <!-- MENU SELESAI POLLING: BAGAN PODIUM PERINGKAT 1, 2, 3 ALA KAHOOT -->
+    <!-- MENU 2: HASIL PODIUM (TERMASUK RINGKASAN TOTAL SUARA, PERINGKAT #1, SUARA TERTINGGI & KANDIDAT) -->
     <section id="section-selesai" class="hidden">
       <div class="card anim-enter" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Polling Selesai • Podium Peringkat #1, #2 &amp; #3</h2>
-            <p class="card-subtitle">Pengumuman peringkat teratas dalam bagan podium interaktif ala Kahoot</p>
+            <h2 class="card-title">Hasil Podium • Peringkat #1, #2 &amp; #3</h2>
+            <p class="card-subtitle">Rekapitulasi suara dan pengumuman peringkat teratas dalam bagan podium interaktif</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
             <button type="button" class="btn-bri btn-sm" onclick="replayPodiumAnimation()">Putar Ulang Podium</button>
-            <button type="button" class="btn-outline btn-sm" onclick="switchTab('hasil')">Kembali ke Hasil</button>
+            <button type="button" class="btn-outline btn-sm" onclick="switchTab('vote')">Kembali ke Pilih Kandidat</button>
+          </div>
+        </div>
+
+        <!-- Ringkasan Statistik Dipindahkan ke Hasil Podium -->
+        <div class="podium-stats-strip" aria-label="Ringkasan Hasil Polling">
+          <div class="podium-stat-box">
+            <div class="stat-label">Total Suara</div>
+            <div class="stat-value" id="podium-total-votes">0 Suara</div>
+          </div>
+          <div class="podium-stat-box is-leader">
+            <div class="stat-label">Peringkat #1</div>
+            <div class="stat-value" id="podium-leader-name">-</div>
+          </div>
+          <div class="podium-stat-box is-leader">
+            <div class="stat-label">Suara Tertinggi</div>
+            <div class="stat-value" id="podium-leader-votes">0 Suara</div>
+          </div>
+          <div class="podium-stat-box">
+            <div class="stat-label">Kandidat</div>
+            <div class="stat-value" id="podium-cand-count">0 Orang</div>
           </div>
         </div>
 
@@ -1975,13 +2148,13 @@
       </div>
     </section>
 
-    <!-- MENU 5: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
+    <!-- MENU 3: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
     <section id="section-kelola" class="hidden" style="display: flex; flex-direction: column; gap: 22px;">
       <div class="card anim-enter">
         <div class="card-header">
           <div>
             <h2 class="card-title">Kelola Kandidat &amp; Foto Peserta</h2>
-            <p class="card-subtitle">Tambah, edit data/foto, atau hapus kandidat CAK</p>
+            <p class="card-subtitle">Tambah, lihat slide profil, edit data/foto, atau hapus kandidat CAK</p>
           </div>
           <button type="button" class="btn-orange btn-sm" onclick="focusNewCandidateForm()">+ Tambah Kandidat</button>
         </div>
@@ -1989,10 +2162,14 @@
         <form class="inline-form-photo" onsubmit="addCandidate(event)">
           <input type="text" id="new-cand-name" placeholder="Nama lengkap kandidat..." required />
           <input type="text" id="new-cand-unit" placeholder="Jabatan / Unit (opsional)..." />
-          <label class="file-upload-label" for="new-cand-photo-file">
-            <span id="new-photo-label-text">Pilih Foto Kandidat (Opsional)</span>
-            <input type="file" id="new-cand-photo-file" accept="image/*" class="hidden" onchange="handleNewPhotoSelected(event)" />
-          </label>
+          <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+            <div id="new-cand-photo-preview" style="display: inline-flex; align-items: center;"></div>
+            <label class="file-upload-label" for="new-cand-photo-file" style="flex: 1; min-width: 150px;">
+              <span id="new-photo-label-text">Pilih Foto Kandidat (Opsional)</span>
+              <input type="file" id="new-cand-photo-file" accept="image/*" class="hidden" onchange="handleNewPhotoSelected(event)" />
+            </label>
+            <button type="button" id="btn-adjust-new-photo" class="btn-outline btn-sm hidden" onclick="openAdjusterForPendingNewPhoto()">Geser Foto</button>
+          </div>
           <button type="submit" class="btn-bri">Tambah Kandidat</button>
         </form>
 
@@ -2019,6 +2196,57 @@
       </div>
     </section>
   </main>
+
+  <!-- SLIDE PROFIL KANDIDAT (MUNCUL SAAT FOTO ATAU KANDIDAT DIKLIK) -->
+  <div id="candidate-profile-slide-modal" class="modal-backdrop slide-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="slide-profile-name" onclick="handleProfileSlideBackdropClick(event)">
+    <aside id="profile-slide-panel" class="profile-slide-panel">
+      <div class="profile-hero-banner">
+        <div style="width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;">
+          <span class="bri-sub-tag" id="slide-profile-counter">Slide 1 / 4</span>
+          <button type="button" class="btn-outline btn-sm" onclick="closeCandidateProfileSlide()">Tutup (Esc)</button>
+        </div>
+        <div id="slide-profile-avatar-wrap"></div>
+        <h3 id="slide-profile-name" style="font-size: 1.35rem; font-weight: 900; line-height: 1.2;">Nama Kandidat</h3>
+        <div id="slide-profile-unit" style="font-size: 0.88rem; opacity: 0.92; font-weight: 700;">Unit / Jabatan</div>
+      </div>
+
+      <div class="modal-body">
+        <div class="profile-metrics-row">
+          <div class="profile-metric-card">
+            <div class="stat-label">Peringkat</div>
+            <div class="stat-value" id="slide-profile-rank" style="font-size: 1.08rem;">#1</div>
+          </div>
+          <div class="profile-metric-card">
+            <div class="stat-label">Perolehan</div>
+            <div class="stat-value" id="slide-profile-votes" style="font-size: 1.08rem;">0 Suara</div>
+          </div>
+          <div class="profile-metric-card">
+            <div class="stat-label">Persentase</div>
+            <div class="stat-value" id="slide-profile-pct" style="font-size: 1.08rem; color: var(--bri-orange);">0%</div>
+          </div>
+        </div>
+
+        <div class="progress-track" style="margin-bottom: 12px;">
+          <div id="slide-profile-bar" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px;">
+          <strong style="font-size: 0.9rem;">Pesan Dukungan Pemilih (<span id="slide-profile-msg-count">0</span>)</strong>
+        </div>
+        <div id="slide-profile-messages" style="display: flex; flex-direction: column; gap: 9px;"></div>
+      </div>
+
+      <div class="profile-slide-footer">
+        <div style="display: flex; gap: 6px;">
+          <button type="button" id="btn-prev-slide" class="btn-outline btn-sm" onclick="prevCandidateSlide()">&#8592; Prev</button>
+          <button type="button" id="btn-next-slide" class="btn-outline btn-sm" onclick="nextCandidateSlide()">Next &#8594;</button>
+        </div>
+        <button type="button" id="btn-slide-pick-candidate" class="btn-orange btn-sm" onclick="pickCurrentSlideCandidate()">
+          Pilih Kandidat Ini
+        </button>
+      </div>
+    </aside>
+  </div>
 
   <!-- POP-UP MODAL PESAN PEMILIH UNTUK CALON -->
   <div id="candidate-message-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cand-title" onclick="handleModalBackdropClick(event)">
@@ -2060,12 +2288,13 @@
           </div>
           <div class="form-group" style="margin: 0;">
             <label>Foto Kandidat</label>
-            <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
               <div id="edit-cand-photo-preview"></div>
-              <label class="file-upload-label" for="edit-cand-photo-file" style="flex: 1;">
+              <label class="file-upload-label" for="edit-cand-photo-file" style="flex: 1; min-width: 160px;">
                 <span id="edit-photo-label-text">Pilih Foto Baru (Opsional)</span>
                 <input type="file" id="edit-cand-photo-file" accept="image/*" class="hidden" onchange="handleEditPhotoSelected(event)" />
               </label>
+              <button type="button" id="btn-adjust-edit-photo" class="btn-outline btn-sm" onclick="openAdjusterForEditPhoto()">Geser &amp; Atur Foto</button>
             </div>
           </div>
           <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 6px;">
@@ -2081,6 +2310,53 @@
     <div class="bri-bottom-strip-inner">
       <span>IT BO BRI ARTHA GADING &bull; E-Voting &amp; Polling Kandidat Real-Time</span>
       <span class="bri-sub-tag">CAK • REAL-TIME</span>
+    </div>
+  </div>
+
+  <!-- POP-UP MODAL GESER & SESUAIKAN FOTO AGAR TIDAK TERPOTONG -->
+  <div id="photo-adjust-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-adjust-title" onclick="handlePhotoAdjustBackdrop(event)">
+    <div class="modal-panel" style="border-top-color: var(--bri-cyan); max-width: 460px;">
+      <div class="modal-head">
+        <div>
+          <h3 id="photo-adjust-title" class="card-title" style="font-size: 1.04rem;">Geser &amp; Sesuaikan Foto</h3>
+          <p class="card-subtitle">Seret foto ke segala arah atau atur skala agar wajah/objek pas &amp; tidak terpotong</p>
+        </div>
+        <button type="button" class="btn-outline btn-sm" onclick="closePhotoAdjusterModal()">Batal</button>
+      </div>
+      <div class="modal-body">
+        <div id="cropper-stage" class="cropper-stage" title="Seret foto untuk menggeser posisi">
+          <img id="cropper-img" src="" alt="Pratinjau Penyesuaian Foto" />
+          <div class="cropper-guide-grid"></div>
+        </div>
+
+        <div class="cropper-controls">
+          <div class="cropper-slider-row">
+            <span>Zoom / Ukuran</span>
+            <button type="button" class="btn-outline btn-sm" style="padding: 2px 8px; font-size: 0.75rem;" onclick="stepCropperZoom(-0.1)">-10%</button>
+            <input type="range" id="cropper-zoom-range" min="0.15" max="2.5" step="0.01" value="1" oninput="onCropperSliderChange()" />
+            <button type="button" class="btn-outline btn-sm" style="padding: 2px 8px; font-size: 0.75rem;" onclick="stepCropperZoom(0.1)">+10%</button>
+            <span id="cropper-zoom-label">100%</span>
+          </div>
+          <div class="cropper-slider-row">
+            <span>Geser Kiri/Kanan</span>
+            <input type="range" id="cropper-x-range" min="-400" max="400" step="1" value="0" oninput="onCropperSliderChange()" />
+            <span id="cropper-x-label">0px</span>
+          </div>
+          <div class="cropper-slider-row">
+            <span>Geser Atas/Bawah</span>
+            <input type="range" id="cropper-y-range" min="-400" max="400" step="1" value="0" oninput="onCropperSliderChange()" />
+            <span id="cropper-y-label">0px</span>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 8px; justify-content: space-between; flex-wrap: wrap; margin-top: 4px;">
+          <button type="button" class="btn-outline btn-sm" onclick="fitPhotoWholeFrame()">Muat Penuh (No Crop)</button>
+          <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn-outline btn-sm" onclick="resetPhotoTransform()">Reset</button>
+            <button type="button" class="btn-orange btn-sm" onclick="applyAdjustedPhoto()">Gunakan Foto Ini</button>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -2113,6 +2389,7 @@
     let pollingTimer = null;
     let lastUpdatedCandidateId = null;
     let activeModalCandidateId = null;
+    let activeProfileSlideId = null;
 
     function applyTheme(theme) {
       const safeTheme = theme === "dark" ? "dark" : "light";
@@ -2135,46 +2412,363 @@
       return (parts[0][0] + parts[1][0]).toUpperCase();
     }
 
-    function getAvatarHtml(cand, extraClass = "") {
+    function getAvatarHtml(cand, extraClass = "", onClickAttr = "") {
+      const safeName = escapeHtml(cand.name || "Kandidat");
+      const initials = escapeHtml(getInitials(cand.name));
+      const clickPart = onClickAttr ? ` onclick="${onClickAttr}" title="Klik untuk buka Slide Profil ${safeName}"` : "";
+      if (cand.photo && (cand.photo.startsWith("data:image") || cand.photo.startsWith("http://") || cand.photo.startsWith("https://"))) {
+        return `<img class="cand-avatar ${extraClass}" src="${escapeHtml(cand.photo)}" alt="Foto ${safeName}"${clickPart} />`;
+      }
+      return `<div class="cand-avatar ${extraClass}" aria-label="Foto ${safeName}"${clickPart}>${initials}</div>`;
+    }
+
+    function getLargeProfileAvatarHtml(cand) {
       const safeName = escapeHtml(cand.name || "Kandidat");
       const initials = escapeHtml(getInitials(cand.name));
       if (cand.photo && (cand.photo.startsWith("data:image") || cand.photo.startsWith("http://") || cand.photo.startsWith("https://"))) {
-        return `<img class="cand-avatar ${extraClass}" src="${escapeHtml(cand.photo)}" alt="Foto ${safeName}" />`;
+        return `<img class="profile-slide-avatar" src="${escapeHtml(cand.photo)}" alt="Foto ${safeName}" />`;
       }
-      return `<div class="cand-avatar ${extraClass}" aria-label="Foto ${safeName}">${initials}</div>`;
+      return `<div class="profile-slide-avatar" aria-label="Foto ${safeName}">${initials}</div>`;
     }
 
-    function compressImageFile(file, maxSize = 280, quality = 0.8) {
+    // --- SLIDE PROFIL KANDIDAT ---
+    function openCandidateProfileSlide(candidateId, direction = "next") {
+      const sorted = getSortedCandidates();
+      const target = sorted.find(c => c.id === candidateId) || sorted[0];
+      if (!target) return;
+
+      activeProfileSlideId = target.id;
+      const modal = document.getElementById("candidate-profile-slide-modal");
+      const panel = document.getElementById("profile-slide-panel");
+
+      if (panel) {
+        panel.classList.remove("slide-anim-prev");
+        void panel.offsetWidth;
+        if (direction === "prev") {
+          panel.classList.add("slide-anim-prev");
+        }
+      }
+
+      renderCandidateProfileSlideContent(target.id);
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeCandidateProfileSlide() {
+      activeProfileSlideId = null;
+      const modal = document.getElementById("candidate-profile-slide-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function handleProfileSlideBackdropClick(event) {
+      if (event.target && event.target.id === "candidate-profile-slide-modal") {
+        closeCandidateProfileSlide();
+      }
+    }
+
+    function prevCandidateSlide() {
+      const sorted = getSortedCandidates();
+      if (sorted.length === 0) return;
+      const idx = sorted.findIndex(c => c.id === activeProfileSlideId);
+      const prevIdx = idx <= 0 ? sorted.length - 1 : idx - 1;
+      openCandidateProfileSlide(sorted[prevIdx].id, "prev");
+    }
+
+    function nextCandidateSlide() {
+      const sorted = getSortedCandidates();
+      if (sorted.length === 0) return;
+      const idx = sorted.findIndex(c => c.id === activeProfileSlideId);
+      const nextIdx = idx < 0 || idx >= sorted.length - 1 ? 0 : idx + 1;
+      openCandidateProfileSlide(sorted[nextIdx].id, "next");
+    }
+
+    function pickCurrentSlideCandidate() {
+      if (!activeProfileSlideId) return;
+      const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+      if (alreadyVoted) {
+        showToast("Perangkat ini sudah melakukan voting.");
+        return;
+      }
+      selectCandidate(activeProfileSlideId);
+      const cand = candidates.find(c => c.id === activeProfileSlideId);
+      closeCandidateProfileSlide();
+      switchTab("vote");
+      showToast(`"${cand ? cand.name : "Kandidat"}" dipilih. Klik "Kirim Pilihan" untuk mengirim suara.`);
+    }
+
+    function renderCandidateProfileSlideContent(candidateId) {
+      const sorted = getSortedCandidates();
+      const idx = sorted.findIndex(c => c.id === candidateId);
+      const cand = idx >= 0 ? sorted[idx] : sorted[0];
+      if (!cand) return;
+
+      const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
+      const votes = Number(cand.votes) || 0;
+      const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+      const rank = idx >= 0 ? idx + 1 : 1;
+      const msgs = getMessagesForCandidate(cand.id);
+      const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+
+      document.getElementById("slide-profile-counter").textContent = `Slide ${idx + 1} / ${sorted.length}`;
+      document.getElementById("slide-profile-avatar-wrap").innerHTML = getLargeProfileAvatarHtml(cand);
+      document.getElementById("slide-profile-name").textContent = cand.name || "Kandidat";
+      document.getElementById("slide-profile-unit").textContent = cand.unit || "Kandidat CAK";
+      document.getElementById("slide-profile-rank").textContent = `#${rank}`;
+      document.getElementById("slide-profile-votes").textContent = `${votes} Suara`;
+      document.getElementById("slide-profile-pct").textContent = `${pct}%`;
+      document.getElementById("slide-profile-bar").style.width = `${pct}%`;
+      document.getElementById("slide-profile-msg-count").textContent = String(msgs.length);
+
+      const pickBtn = document.getElementById("btn-slide-pick-candidate");
+      if (pickBtn) {
+        pickBtn.disabled = alreadyVoted;
+        pickBtn.textContent = alreadyVoted ? "Sudah Memilih" : "Pilih Kandidat Ini";
+      }
+
+      const msgsContainer = document.getElementById("slide-profile-messages");
+      if (msgs.length === 0) {
+        msgsContainer.innerHTML = `<div class="empty-state">Belum ada pesan dukungan pemilih untuk kandidat ini.</div>`;
+      } else {
+        msgsContainer.innerHTML = msgs.map((m, i) => `
+          <div class="popup-msg-item">
+            <div class="popup-msg-time">Pemilih #${i + 1} • ${escapeHtml(formatTimeShort(m.createdAt))}</div>
+            <div class="popup-msg-text">"${escapeHtml(m.text)}"</div>
+          </div>
+        `).join("");
+      }
+    }
+
+    // --- PENYESUAI / PENGESER FOTO (PAN & ZOOM) ---
+    let cropperState = {
+      rawSrc: "",
+      natW: 1,
+      natH: 1,
+      scale: 1,
+      x: 0,
+      y: 0,
+      dragging: false,
+      startX: 0,
+      startY: 0,
+      onApply: null
+    };
+
+    function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
-        reader.onload = e => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            let w = img.width;
-            let h = img.height;
-            if (w > h) {
-              if (w > maxSize) {
-                h = Math.round((h * maxSize) / w);
-                w = maxSize;
-              }
-            } else {
-              if (h > maxSize) {
-                w = Math.round((w * maxSize) / h);
-                h = maxSize;
-              }
-            }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL("image/jpeg", quality));
-          };
-          img.onerror = reject;
-          img.src = e.target.result;
-        };
+        reader.onload = e => resolve(e.target.result);
         reader.onerror = reject;
         reader.readAsDataURL(file);
+      });
+    }
+
+    function openPhotoAdjuster(dataUrl, onApplyCallback) {
+      const img = new Image();
+      img.onload = () => {
+        cropperState.rawSrc = dataUrl;
+        cropperState.natW = img.naturalWidth || 240;
+        cropperState.natH = img.naturalHeight || 240;
+        cropperState.onApply = onApplyCallback;
+
+        const cropImg = document.getElementById("cropper-img");
+        cropImg.src = dataUrl;
+        cropImg.style.width = `${cropperState.natW}px`;
+        cropImg.style.height = `${cropperState.natH}px`;
+
+        fitPhotoWholeFrame();
+        document.getElementById("photo-adjust-modal").classList.remove("hidden");
+      };
+      img.src = dataUrl;
+    }
+
+    function stepCropperZoom(delta) {
+      const next = Math.max(0.15, Math.min(2.5, Number((cropperState.scale + delta).toFixed(2))));
+      cropperState.scale = next;
+      syncCropperInputs();
+      renderCropperPreview();
+    }
+
+    function fitPhotoWholeFrame() {
+      const boxSize = 240;
+      const fitScale = Math.min(boxSize / cropperState.natW, boxSize / cropperState.natH);
+      cropperState.scale = Number(Math.max(0.15, Math.min(2.5, fitScale)).toFixed(2));
+      cropperState.x = 0;
+      cropperState.y = 0;
+      syncCropperInputs();
+      renderCropperPreview();
+    }
+
+    function resetPhotoTransform() {
+      fitPhotoWholeFrame();
+    }
+
+    function syncCropperInputs() {
+      const zInput = document.getElementById("cropper-zoom-range");
+      const xInput = document.getElementById("cropper-x-range");
+      const yInput = document.getElementById("cropper-y-range");
+      if (zInput) zInput.value = cropperState.scale;
+      if (xInput) xInput.value = cropperState.x;
+      if (yInput) yInput.value = cropperState.y;
+    }
+
+    function onCropperSliderChange() {
+      const zInput = document.getElementById("cropper-zoom-range");
+      const xInput = document.getElementById("cropper-x-range");
+      const yInput = document.getElementById("cropper-y-range");
+      cropperState.scale = Number(zInput?.value || 1);
+      cropperState.x = Number(xInput?.value || 0);
+      cropperState.y = Number(yInput?.value || 0);
+      renderCropperPreview();
+    }
+
+    function renderCropperPreview() {
+      const cropImg = document.getElementById("cropper-img");
+      const zLabel = document.getElementById("cropper-zoom-label");
+      const xLabel = document.getElementById("cropper-x-label");
+      const yLabel = document.getElementById("cropper-y-label");
+
+      if (cropImg) {
+        cropImg.style.transform = `translate(calc(-50% + ${cropperState.x}px), calc(-50% + ${cropperState.y}px)) scale(${cropperState.scale})`;
+      }
+      if (zLabel) zLabel.textContent = `${Math.round(cropperState.scale * 100)}%`;
+      if (xLabel) xLabel.textContent = `${Math.round(cropperState.x)}px`;
+      if (yLabel) yLabel.textContent = `${Math.round(cropperState.y)}px`;
+    }
+
+    function renderAdjustedCanvasDataUrl(outSize = 320, quality = 0.86) {
+      const stageSize = 240;
+      const ratio = outSize / stageSize;
+      const canvas = document.createElement("canvas");
+      canvas.width = outSize;
+      canvas.height = outSize;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, outSize, outSize);
+
+      const img = new Image();
+      return new Promise(resolve => {
+        img.onload = () => {
+          const drawW = cropperState.natW * cropperState.scale * ratio;
+          const drawH = cropperState.natH * cropperState.scale * ratio;
+          const centerX = (outSize / 2) + (cropperState.x * ratio);
+          const centerY = (outSize / 2) + (cropperState.y * ratio);
+          ctx.drawImage(img, centerX - drawW / 2, centerY - drawH / 2, drawW, drawH);
+          resolve(canvas.toDataURL("image/jpeg", quality));
+        };
+        img.src = cropperState.rawSrc;
+      });
+    }
+
+    async function applyAdjustedPhoto() {
+      let finalDataUrl = await renderAdjustedCanvasDataUrl(280, 0.82);
+      if (finalDataUrl.length > 260000) {
+        finalDataUrl = await renderAdjustedCanvasDataUrl(220, 0.68);
+      }
+      const cb = cropperState.onApply;
+      closePhotoAdjusterModal();
+      if (typeof cb === "function") {
+        await cb(finalDataUrl);
+      }
+    }
+
+    function closePhotoAdjusterModal() {
+      document.getElementById("photo-adjust-modal")?.classList.add("hidden");
+    }
+
+    function handlePhotoAdjustBackdrop(event) {
+      if (event.target && event.target.id === "photo-adjust-modal") {
+        closePhotoAdjusterModal();
+      }
+    }
+
+    (function initCropperDrag() {
+      document.addEventListener("pointerdown", e => {
+        const stage = e.target.closest("#cropper-stage");
+        if (!stage) return;
+        cropperState.dragging = true;
+        cropperState.startX = e.clientX - cropperState.x;
+        cropperState.startY = e.clientY - cropperState.y;
+        stage.setPointerCapture?.(e.pointerId);
+      });
+
+      document.addEventListener("pointermove", e => {
+        if (!cropperState.dragging) return;
+        cropperState.x = Math.max(-400, Math.min(400, e.clientX - cropperState.startX));
+        cropperState.y = Math.max(-400, Math.min(400, e.clientY - cropperState.startY));
+        syncCropperInputs();
+        renderCropperPreview();
+      });
+
+      document.addEventListener("pointerup", () => {
+        cropperState.dragging = false;
+      });
+    })();
+
+    function updateNewPhotoPreviewUI() {
+      const previewEl = document.getElementById("new-cand-photo-preview");
+      const adjustBtn = document.getElementById("btn-adjust-new-photo");
+      const nameVal = document.getElementById("new-cand-name")?.value.trim() || "Calon";
+      const unitVal = document.getElementById("new-cand-unit")?.value.trim() || "";
+      if (previewEl) {
+        previewEl.innerHTML = pendingNewPhotoDataUrl
+          ? getAvatarHtml({ name: nameVal, unit: unitVal, photo: pendingNewPhotoDataUrl }, "cand-avatar-clickable", "openAdjusterForPendingNewPhoto()")
+          : "";
+      }
+      if (adjustBtn) {
+        adjustBtn.classList.toggle("hidden", !pendingNewPhotoDataUrl);
+      }
+    }
+
+    function openAdjusterForPendingNewPhoto() {
+      if (!pendingNewPhotoDataUrl) {
+        showToast("Silakan pilih file foto terlebih dahulu.");
+        return;
+      }
+      openPhotoAdjuster(pendingNewPhotoDataUrl, adjustedUrl => {
+        pendingNewPhotoDataUrl = adjustedUrl;
+        updateNewPhotoPreviewUI();
+        showToast("Posisi foto kandidat baru sudah disesuaikan!");
+      });
+    }
+
+    function openAdjusterForEditPhoto() {
+      const src = pendingEditPhotoDataUrl || "";
+      if (!src) {
+        showToast("Kandidat belum memiliki foto. Klik 'Pilih Foto Baru' terlebih dahulu.");
+        return;
+      }
+      openPhotoAdjuster(src, adjustedUrl => {
+        pendingEditPhotoDataUrl = adjustedUrl;
+        const nameVal = document.getElementById("edit-cand-name")?.value || "Kandidat";
+        const unitVal = document.getElementById("edit-cand-unit")?.value || "";
+        document.getElementById("edit-cand-photo-preview").innerHTML = getAvatarHtml({
+          name: nameVal,
+          unit: unitVal,
+          photo: pendingEditPhotoDataUrl
+        });
+        showToast("Posisi foto siap disimpan!");
+      });
+    }
+
+    async function openAdjusterForExistingCandidate(candidateId) {
+      const target = candidates.find(c => c.id === candidateId);
+      if (!target || !target.photo) {
+        showToast("Kandidat belum memiliki foto. Gunakan 'Upload Foto' terlebih dahulu.");
+        return;
+      }
+      openPhotoAdjuster(target.photo, async adjustedUrl => {
+        target.photo = adjustedUrl;
+        if (firebaseDbUrl) {
+          await fetch(`${firebaseDbUrl}/polling_candidates/${candidateId}.json`, {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ photo: adjustedUrl })
+          });
+          await syncFromOnline();
+        } else {
+          saveLocalData();
+          renderAll();
+        }
+        showToast(`Posisi foto "${target.name}" berhasil disesuaikan!`);
       });
     }
 
@@ -2184,15 +2778,23 @@
       if (!file) {
         pendingNewPhotoDataUrl = "";
         labelEl.textContent = "Pilih Foto Kandidat (Opsional)";
+        updateNewPhotoPreviewUI();
         return;
       }
       try {
-        pendingNewPhotoDataUrl = await compressImageFile(file);
-        labelEl.textContent = `Foto Siap: ${file.name.slice(0, 18)}`;
-        showToast("Foto kandidat siap diunggah.");
+        const dataUrl = await readFileAsDataUrl(file);
+        pendingNewPhotoDataUrl = dataUrl;
+        labelEl.textContent = `Foto Dipilih (${file.name.slice(0, 16)})`;
+        updateNewPhotoPreviewUI();
+        openPhotoAdjuster(dataUrl, adjustedUrl => {
+          pendingNewPhotoDataUrl = adjustedUrl;
+          updateNewPhotoPreviewUI();
+          showToast("Foto & posisi sudah disesuaikan!");
+        });
       } catch (err) {
         pendingNewPhotoDataUrl = "";
-        showToast("Gagal memproses foto.");
+        updateNewPhotoPreviewUI();
+        showToast("Gagal membaca file foto.");
       }
     }
 
@@ -2200,25 +2802,143 @@
       const file = event.target.files?.[0];
       if (!file) return;
       try {
-        const compressed = await compressImageFile(file);
+        const dataUrl = await readFileAsDataUrl(file);
         const target = candidates.find(c => c.id === candidateId);
         if (!target) return;
-        target.photo = compressed;
 
-        if (firebaseDbUrl) {
-          await fetch(`${firebaseDbUrl}/polling_candidates/${candidateId}.json`, {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ photo: compressed })
-          });
-          await syncFromOnline();
-        } else {
-          saveLocalData();
-          renderAll();
-        }
-        showToast(`Foto "${target.name}" berhasil diperbarui!`);
+        openPhotoAdjuster(dataUrl, async adjustedUrl => {
+          target.photo = adjustedUrl;
+          if (firebaseDbUrl) {
+            await fetch(`${firebaseDbUrl}/polling_candidates/${candidateId}.json`, {
+              method: "PATCH",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ photo: adjustedUrl })
+            });
+            await syncFromOnline();
+          } else {
+            saveLocalData();
+            renderAll();
+          }
+          showToast(`Foto "${target.name}" berhasil disesuaikan & diperbarui!`);
+        });
       } catch (err) {
         showToast("Gagal mengganti foto kandidat.");
+      }
+    }
+
+    // --- MUSIK BACKSOUND ELEGAN ---
+    const backsoundEngine = {
+      ctx: null,
+      masterGain: null,
+      isPlaying: false,
+      stepTimer: null,
+      stepIndex: 0,
+      chords: [
+        [174.61, 261.63, 329.63, 440.00],
+        [164.81, 246.94, 293.66, 392.00],
+        [146.83, 220.00, 261.63, 349.23],
+        [130.81, 196.00, 246.94, 329.63]
+      ],
+      arpNotes: [523.25, 659.25, 783.99, 987.77, 880.00, 783.99, 659.25, 587.33]
+    };
+
+    function ensureAudioContext() {
+      if (!backsoundEngine.ctx) {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return false;
+        backsoundEngine.ctx = new AudioCtx();
+        backsoundEngine.masterGain = backsoundEngine.ctx.createGain();
+        backsoundEngine.masterGain.gain.setValueAtTime(0.16, backsoundEngine.ctx.currentTime);
+        backsoundEngine.masterGain.connect(backsoundEngine.ctx.destination);
+      }
+      if (backsoundEngine.ctx.state === "suspended") {
+        backsoundEngine.ctx.resume();
+      }
+      return true;
+    }
+
+    function playSoftPadChord(freqs, durationSec = 2.6) {
+      if (!backsoundEngine.ctx || !backsoundEngine.masterGain) return;
+      const now = backsoundEngine.ctx.currentTime;
+      freqs.forEach((f, idx) => {
+        const osc = backsoundEngine.ctx.createOscillator();
+        const gain = backsoundEngine.ctx.createGain();
+        osc.type = idx === 0 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(f, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(idx === 0 ? 0.14 : 0.075, now + 0.45);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+        osc.connect(gain);
+        gain.connect(backsoundEngine.masterGain);
+        osc.start(now);
+        osc.stop(now + durationSec + 0.05);
+      });
+    }
+
+    function playElegantPluck(freq, durationSec = 0.48) {
+      if (!backsoundEngine.ctx || !backsoundEngine.masterGain) return;
+      const now = backsoundEngine.ctx.currentTime;
+      const osc = backsoundEngine.ctx.createOscillator();
+      const filter = backsoundEngine.ctx.createBiquadFilter();
+      const gain = backsoundEngine.ctx.createGain();
+
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, now);
+
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1900, now);
+
+      gain.gain.setValueAtTime(0.0001, now);
+      gain.gain.linearRampToValueAtTime(0.09, now + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + durationSec);
+
+      osc.connect(filter);
+      filter.connect(gain);
+      gain.connect(backsoundEngine.masterGain);
+
+      osc.start(now);
+      osc.stop(now + durationSec + 0.04);
+    }
+
+    function tickBacksoundStep() {
+      if (!backsoundEngine.isPlaying) return;
+      const step = backsoundEngine.stepIndex;
+      if (step % 8 === 0) {
+        const chordIdx = Math.floor(step / 8) % backsoundEngine.chords.length;
+        playSoftPadChord(backsoundEngine.chords[chordIdx], 2.75);
+      }
+      const note = backsoundEngine.arpNotes[step % backsoundEngine.arpNotes.length];
+      playElegantPluck(note, 0.45);
+      backsoundEngine.stepIndex += 1;
+    }
+
+    function toggleBacksoundMusic() {
+      const btn = document.getElementById("music-toggle-btn");
+      if (!backsoundEngine.isPlaying) {
+        if (!ensureAudioContext()) {
+          showToast("Browser tidak mendukung audio backsound.");
+          return;
+        }
+        backsoundEngine.isPlaying = true;
+        backsoundEngine.stepIndex = 0;
+        tickBacksoundStep();
+        backsoundEngine.stepTimer = setInterval(tickBacksoundStep, 340);
+        if (btn) {
+          btn.textContent = "Musik: On";
+          btn.classList.add("is-playing");
+        }
+        showToast("Musik backsound elegan diputar.");
+      } else {
+        backsoundEngine.isPlaying = false;
+        clearInterval(backsoundEngine.stepTimer);
+        backsoundEngine.stepTimer = null;
+        if (btn) {
+          btn.textContent = "Musik: Off";
+          btn.classList.remove("is-playing");
+        }
+        showToast("Musik backsound dihentikan.");
       }
     }
 
@@ -2256,16 +2976,16 @@
     }
 
     function applyVoterMobileRestriction(modeFromUrl) {
-      // Hanya aktifkan mode pemilih ketat jika parameter ?mode=voter_lock diberikan
       const isStrictVoterLock = modeFromUrl === "voter_lock";
       document.body.classList.toggle("voter-mobile-mode", Boolean(isStrictVoterLock));
     }
 
     function switchTab(tabName) {
-      const tabs = ["scan", "hasil", "vote", "selesai", "kelola"];
-      if (!tabs.includes(tabName)) tabName = "scan";
+      if (tabName === "scan" || tabName === "hasil") tabName = "vote";
+      const tabs = ["vote", "selesai", "kelola"];
+      if (!tabs.includes(tabName)) tabName = "vote";
 
-      if (document.body.classList.contains("voter-mobile-mode") && tabName !== "vote" && tabName !== "hasil") {
+      if (document.body.classList.contains("voter-mobile-mode") && tabName !== "vote") {
         tabName = "vote";
       }
 
@@ -2285,20 +3005,227 @@
       }
     }
 
+
+    // --- EFEK SUARA DRUM ROLL & FANFARE MERIAH ---
+    let podiumCountdownTimer = null;
+    let podiumCountdownToken = 0;
+
+    function playDrumRollTick(stepNumber) {
+      if (!ensureAudioContext() || !backsoundEngine.ctx || !backsoundEngine.masterGain) return;
+      const ctx = backsoundEngine.ctx;
+      const now = ctx.currentTime;
+
+      // Snare / tom roll burst pendek
+      const bufferSize = Math.floor(ctx.sampleRate * 0.14);
+      const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+      const output = noiseBuffer.getChannelData(0);
+      for (let i = 0; i < bufferSize; i++) {
+        output[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.045));
+      }
+
+      const whiteNoise = ctx.createBufferSource();
+      whiteNoise.buffer = noiseBuffer;
+
+      const bandpass = ctx.createBiquadFilter();
+      bandpass.type = "bandpass";
+      bandpass.frequency.setValueAtTime(stepNumber === 3 ? 620 : (stepNumber === 2 ? 780 : 980), now);
+      bandpass.Q.setValueAtTime(1.4, now);
+
+      const noiseGain = ctx.createGain();
+      noiseGain.gain.setValueAtTime(0.45, now);
+      noiseGain.gain.exponentialRampToValueAtTime(0.001, now + 0.13);
+
+      whiteNoise.connect(bandpass);
+      bandpass.connect(noiseGain);
+      noiseGain.connect(backsoundEngine.masterGain);
+      whiteNoise.start(now);
+
+      // Kick / floor tom punch saat angka 3, 2, 1 muncul
+      const tomOsc = ctx.createOscillator();
+      const tomGain = ctx.createGain();
+      tomOsc.type = "sine";
+      const baseFreq = stepNumber === 3 ? 115 : (stepNumber === 2 ? 132 : 155);
+      tomOsc.frequency.setValueAtTime(baseFreq, now);
+      tomOsc.frequency.exponentialRampToValueAtTime(46, now + 0.24);
+
+      tomGain.gain.setValueAtTime(0.75, now);
+      tomGain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+
+      tomOsc.connect(tomGain);
+      tomGain.connect(backsoundEngine.masterGain);
+      tomOsc.start(now);
+      tomOsc.stop(now + 0.26);
+    }
+
+    function playCelebrationDrumFanfare() {
+      if (!ensureAudioContext() || !backsoundEngine.ctx || !backsoundEngine.masterGain) return;
+      const ctx = backsoundEngine.ctx;
+      const now = ctx.currentTime;
+
+      // Pola pukulan drum meriah (boom - ta - boom-boom - crash)
+      const drumHits = [
+        { offset: 0.00, pitch: 120, gain: 0.9 },
+        { offset: 0.14, pitch: 150, gain: 0.7 },
+        { offset: 0.28, pitch: 110, gain: 0.95 },
+        { offset: 0.42, pitch: 165, gain: 0.8 },
+        { offset: 0.56, pitch: 98,  gain: 1.0 }
+      ];
+
+      drumHits.forEach(hit => {
+        const t = now + hit.offset;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(hit.pitch, t);
+        osc.frequency.exponentialRampToValueAtTime(42, t + 0.28);
+
+        gain.gain.setValueAtTime(hit.gain, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
+
+        osc.connect(gain);
+        gain.connect(backsoundEngine.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.32);
+      });
+
+      // Cymbal / splash meriah saat hasil podium meledak muncul
+      const crashLen = Math.floor(ctx.sampleRate * 0.95);
+      const crashBuffer = ctx.createBuffer(1, crashLen, ctx.sampleRate);
+      const crashData = crashBuffer.getChannelData(0);
+      for (let i = 0; i < crashLen; i++) {
+        crashData[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ctx.sampleRate * 0.32));
+      }
+      const crashSrc = ctx.createBufferSource();
+      crashSrc.buffer = crashBuffer;
+
+      const highpass = ctx.createBiquadFilter();
+      highpass.type = "highpass";
+      highpass.frequency.setValueAtTime(2400, now + 0.52);
+
+      const crashGain = ctx.createGain();
+      crashGain.gain.setValueAtTime(0.001, now);
+      crashGain.gain.setValueAtTime(0.55, now + 0.52);
+      crashGain.gain.exponentialRampToValueAtTime(0.001, now + 1.45);
+
+      crashSrc.connect(highpass);
+      highpass.connect(crashGain);
+      crashGain.connect(backsoundEngine.masterGain);
+      crashSrc.start(now + 0.52);
+
+      // Akor brass / synth meriah pembuka podium
+      const fanfareNotes = [523.25, 659.25, 783.99, 1046.50];
+      fanfareNotes.forEach((freq, idx) => {
+        const t = now + 0.54 + idx * 0.06;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sawtooth";
+        osc.frequency.setValueAtTime(freq, t);
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        lp.frequency.setValueAtTime(2600, t);
+
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.14, t + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.75);
+
+        osc.connect(lp);
+        lp.connect(gain);
+        gain.connect(backsoundEngine.masterGain);
+        osc.start(t);
+        osc.stop(t + 0.78);
+      });
+    }
+
+    function clearPodiumCountdownOverlay() {
+      clearTimeout(podiumCountdownTimer);
+      podiumCountdownTimer = null;
+      const stage = document.getElementById("podium-stage");
+      const grid = document.getElementById("podium-container");
+      if (stage) {
+        stage.querySelectorAll(".podium-countdown-overlay").forEach(el => el.remove());
+      }
+      if (grid) {
+        grid.classList.remove("is-countdown-hidden");
+        grid.classList.add("is-revealed");
+      }
+    }
+
+    function startPodiumCountdownThenReveal(withCelebrationSound = true) {
+      const stage = document.getElementById("podium-stage");
+      const grid = document.getElementById("podium-container");
+      if (!stage || !grid) {
+        renderPodiumStage();
+        if (withCelebrationSound) playCelebrationDrumFanfare();
+        spawnFireworksAndConfetti();
+        return;
+      }
+
+      podiumCountdownToken += 1;
+      const myToken = podiumCountdownToken;
+      clearTimeout(podiumCountdownTimer);
+      stage.querySelectorAll(".podium-countdown-overlay, .firework-launcher, .confetti-piece").forEach(el => el.remove());
+
+      grid.classList.remove("is-revealed");
+      grid.classList.add("is-countdown-hidden");
+
+      const overlay = document.createElement("div");
+      overlay.className = "podium-countdown-overlay";
+      overlay.innerHTML = `
+        <div class="podium-countdown-ring"></div>
+        <div class="podium-countdown-label">Menuju Pengumuman Hasil Podium</div>
+        <div id="podium-countdown-digit" class="podium-countdown-number">3</div>
+      `;
+      stage.appendChild(overlay);
+
+      const steps = [3, 2, 1];
+      let idx = 0;
+
+      const runStep = () => {
+        if (myToken !== podiumCountdownToken) return;
+        const currentNum = steps[idx];
+        const digitEl = document.getElementById("podium-countdown-digit");
+        if (digitEl) {
+          digitEl.textContent = String(currentNum);
+          digitEl.style.animation = "none";
+          void digitEl.offsetWidth;
+          digitEl.style.animation = "countdownPop 0.95s cubic-bezier(0.22, 1, 0.36, 1) both";
+        }
+        playDrumRollTick(currentNum);
+
+        idx += 1;
+        if (idx < steps.length) {
+          podiumCountdownTimer = setTimeout(runStep, 950);
+        } else {
+          podiumCountdownTimer = setTimeout(() => {
+            if (myToken !== podiumCountdownToken) return;
+            overlay.remove();
+            grid.classList.remove("is-countdown-hidden");
+            grid.classList.add("is-revealed");
+            renderPodiumStage();
+            if (withCelebrationSound) {
+              playCelebrationDrumFanfare();
+            }
+            spawnFireworksAndConfetti();
+          }, 950);
+        }
+      };
+
+      runStep();
+    }
+
     function finishPollingPodium() {
       if (document.body.classList.contains("voter-mobile-mode")) {
-        switchTab("hasil");
+        switchTab("vote");
         return;
       }
       switchTab("selesai");
-      renderPodiumStage();
-      spawnFireworksAndConfetti();
-      showToast("Polling selesai! Menampilkan Podium Peringkat #1, #2 & #3.");
+      startPodiumCountdownThenReveal(true);
+      showToast("Menghitung mundur 3 - 2 - 1 menuju Hasil Podium...");
     }
 
     function replayPodiumAnimation() {
-      renderPodiumStage();
-      spawnFireworksAndConfetti();
+      startPodiumCountdownThenReveal(true);
     }
 
     let podiumConfettiInterval = null;
@@ -2389,7 +3316,6 @@
       const second = sorted[1] || null;
       const third = sorted[2] || null;
 
-      // Urutan ala Kahoot: Juara 2 (kiri), Juara 1 (tengah tertinggi), Juara 3 (kanan)
       const slots = [
         { rank: 2, slotClass: "slot-2", medal: "Peringkat #2", cand: second },
         { rank: 1, slotClass: "slot-1", medal: "Juara #1 • Podium Utama", cand: first },
@@ -2412,6 +3338,7 @@
         const msgCount = getMessagesForCandidate(item.cand.id).length;
         const isWinner = item.rank === 1;
         const cuteEmoji = item.rank === 1 ? "(*^w^*)" : (item.rank === 2 ? "(≧◡≦)" : "(^‿^)");
+        const safeId = escapeHtml(item.cand.id);
 
         return `
           <div class="podium-slot ${item.slotClass}">
@@ -2419,20 +3346,25 @@
               ${isWinner ? `<div class="podium-crown-wrap">${crownSvg}</div>` : ""}
               <span class="podium-medal">${item.medal}</span>
               <div class="podium-avatar-cute-frame">
-                ${getAvatarHtml(item.cand, "cand-avatar-rank-big podium-photo-motion")}
+                ${getAvatarHtml(item.cand, "cand-avatar-rank-big cand-avatar-clickable podium-photo-motion", `openCandidateProfileSlide('${safeId}', 'next')`)}
                 ${isWinner ? `<span class="podium-cheek left"></span><span class="podium-cheek right"></span>` : ""}
               </div>
               <span class="podium-cute-badge">${cuteEmoji} ${isWinner ? "Gemoy Juara!" : "Keren Banget!"}</span>
-              <div class="podium-name">${escapeHtml(item.cand.name)}</div>
+              <div class="podium-name" onclick="openCandidateProfileSlide('${safeId}', 'next')" title="Klik untuk melihat Slide Profil">${escapeHtml(item.cand.name)}</div>
               <div class="rank-role">${escapeHtml(item.cand.unit || "Kandidat CAK")}</div>
               <div class="podium-score-pill">${votes} Suara • ${pct}%</div>
-              <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${escapeHtml(item.cand.id)}')">
-                Baca Pesan Pemilih (${msgCount})
-              </button>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;">
+                <button type="button" class="btn-bri btn-sm" onclick="openCandidateProfileSlide('${safeId}', 'next')">
+                  Slide Profil
+                </button>
+                <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${safeId}')">
+                  Pesan (${msgCount})
+                </button>
+              </div>
             </div>
             <div class="podium-pedestal">
               <span class="podium-rank-big">#${item.rank}</span>
-              <span style="font-size: 0.78rem; opacity: 0.92;">${votes} Suara</span>
+              <span class="podium-pedestal-votes">${votes} Suara</span>
             </div>
           </div>
         `;
@@ -2454,14 +3386,14 @@
       document.getElementById("firebase-db-url").value = firebaseDbUrl;
       applyVoterMobileRestriction(modeFromUrl);
 
-      if (modeFromUrl === "vote" || modeFromUrl === "voter_lock") {
-        switchTab("vote");
-      } else if (modeFromUrl === "hasil") {
+      if (modeFromUrl === "hasil") {
         switchTab("hasil");
       } else if (modeFromUrl === "selesai") {
         switchTab("selesai");
+      } else if (modeFromUrl === "kelola") {
+        switchTab("kelola");
       } else {
-        switchTab("scan");
+        switchTab("vote");
       }
     }
 
@@ -2526,8 +3458,15 @@
         if (activeModalCandidateId) {
           renderCandidateMessagesModalContent(activeModalCandidateId);
         }
+        if (activeProfileSlideId) {
+          renderCandidateProfileSlideContent(activeProfileSlideId);
+        }
       } catch (err) {
         updateConnectionBadge(false);
+        if (!candidates || candidates.length === 0) {
+          loadLocalData();
+          renderAll();
+        }
       }
     }
 
@@ -2703,7 +3642,7 @@
       }
 
       if (!selectedCandidateId) {
-        showToast("Silakan ketuk foto/nama kandidat terlebih dahulu.");
+        showToast("Silakan ketuk kartu kandidat terlebih dahulu.");
         return;
       }
 
@@ -2719,8 +3658,8 @@
         selectedCandidateId = null;
         if (messageInput) messageInput.value = "";
         renderVoteState();
-        showToast("Pilihan & pesan Anda berhasil terkirim!");
-        switchTab("hasil");
+        showToast("Pilihan & pesan Anda berhasil terkirim! Peringkat langsung diperbarui.");
+        switchTab("vote");
       } catch (err) {
         showToast("Gagal mengirim suara. Periksa koneksi internet Anda.");
       } finally {
@@ -2759,6 +3698,7 @@
       nameInput.value = "";
       unitInput.value = "";
       pendingNewPhotoDataUrl = "";
+      updateNewPhotoPreviewUI();
       if (fileInput) fileInput.value = "";
       if (labelEl) labelEl.textContent = "Pilih Foto Kandidat (Opsional)";
 
@@ -2779,6 +3719,7 @@
     async function deleteCandidate(id) {
       candidates = candidates.filter(c => c.id !== id);
       if (selectedCandidateId === id) selectedCandidateId = null;
+      if (activeProfileSlideId === id) closeCandidateProfileSlide();
       if (firebaseDbUrl) {
         await fetch(`${firebaseDbUrl}/polling_candidates/${id}.json`, { method: "DELETE" });
         await syncFromOnline();
@@ -2887,95 +3828,88 @@
     }
 
     function renderRankingBoard() {
-      const container = document.getElementById("ranking-container");
       const sorted = getSortedCandidates();
       const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
-
-      const totalVotesPill = document.getElementById("total-votes-pill"); if (totalVotesPill) totalVotesPill.textContent = `Total Suara: ${totalVotes}`;
-      document.getElementById("stat-cand-count").textContent = `${sorted.length} Orang`;
-      document.getElementById("scan-total-votes").textContent = `${totalVotes} Suara`;
-      document.getElementById("scan-cand-count").textContent = `${sorted.length} Orang`;
-
-      const leaderText = sorted.length > 0 && totalVotes > 0
-        ? sorted[0].name
-        : (sorted[0] ? sorted[0].name : "-");
-
-      document.getElementById("stat-leader-name").textContent = leaderText;
-      document.getElementById("scan-leader-name").textContent = leaderText;
-      document.getElementById("stat-leader-votes").textContent = sorted.length > 0 && totalVotes > 0
+      const leaderText = sorted.length > 0 ? sorted[0].name : "-";
+      const leaderVotesText = sorted.length > 0 && totalVotes > 0
         ? `${Number(sorted[0].votes) || 0} Suara`
         : "0 Suara";
 
-      if (sorted.length === 0) {
-        container.innerHTML = `<div class="empty-state">Belum ada kandidat terdaftar. Tambahkan di menu <strong>Kelola Kandidat &amp; Foto</strong>.</div>`;
-        return;
-      }
+      const pTotalEl = document.getElementById("podium-total-votes");
+      if (pTotalEl) pTotalEl.textContent = `${totalVotes} Suara`;
 
-      container.innerHTML = sorted.map((cand, index) => {
-        const rank = index + 1;
-        const votes = Number(cand.votes) || 0;
-        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
-        const rankClass = rank <= 3 ? `rank-${rank}` : "";
-        const updatedClass = lastUpdatedCandidateId === cand.id ? "just-updated" : "";
-        const crownTag = rank === 1 && totalVotes > 0 ? " • Unggul" : "";
-        const msgCount = getMessagesForCandidate(cand.id).length;
+      const pLeaderEl = document.getElementById("podium-leader-name");
+      if (pLeaderEl) pLeaderEl.textContent = leaderText;
 
-        return `
-          <div class="rank-item ${rankClass} ${updatedClass}">
-            <div class="rank-top">
-              <div class="rank-left">
-                <span class="rank-badge">#${rank}</span>
-                ${getAvatarHtml(cand, "cand-avatar-rank-big")}
-                <div>
-                  <div class="rank-name">${escapeHtml(cand.name)}${crownTag}</div>
-                  <div class="rank-role">${escapeHtml(cand.unit || "Kandidat")}</div>
-                </div>
-              </div>
-              <div class="rank-right">
-                <div class="rank-score-box">
-                  <span class="rank-votes">${votes} Suara</span>
-                  <span class="rank-sep">&bull;</span>
-                  <span class="rank-percent">${pct}%</span>
-                </div>
-                <div class="rank-actions-row">
-                  <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${escapeHtml(cand.id)}')">
-                    Baca Pesan Pemilih (${msgCount})
-                  </button>
-                  <button type="button" class="btn-outline btn-sm" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false, '')">+1</button>
-                </div>
-              </div>
-            </div>
-            <div class="progress-track">
-              <div class="progress-fill" style="width: ${pct}%;"></div>
-            </div>
-          </div>
-        `;
-      }).join("");
+      const pVotesEl = document.getElementById("podium-leader-votes");
+      if (pVotesEl) pVotesEl.textContent = leaderVotesText;
+
+      const pCandEl = document.getElementById("podium-cand-count");
+      if (pCandEl) pCandEl.textContent = `${sorted.length} Orang`;
     }
 
     function renderCandidatePickList() {
       const container = document.getElementById("candidate-pick-container");
+      if (!container) return;
       const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+      const sorted = getSortedCandidates();
+      const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
 
-      if (candidates.length === 0) {
+      if (sorted.length === 0) {
         container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Belum ada kandidat yang didaftarkan.</div>`;
         return;
       }
 
-      container.innerHTML = candidates.map(cand => {
+      container.innerHTML = sorted.map((cand, idx) => {
+        const rank = idx + 1;
+        const votes = Number(cand.votes) || 0;
+        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
         const isSelected = selectedCandidateId === cand.id;
+        const rankClass = rank <= 3 && totalVotes > 0 ? `is-rank-${rank}` : "";
+        const updatedClass = lastUpdatedCandidateId === cand.id ? "just-updated" : "";
+        const msgCount = getMessagesForCandidate(cand.id).length;
+        const safeId = escapeHtml(cand.id);
+
         return `
-          <button
-            type="button"
-            class="candidate-pick-card ${isSelected ? "selected" : ""}"
-            ${alreadyVoted ? "disabled" : ""}
-            onclick="selectCandidate('${escapeHtml(cand.id)}')"
+          <div
+            role="button"
+            tabindex="0"
+            aria-pressed="${isSelected ? "true" : "false"}"
+            class="candidate-pick-card ${isSelected ? "selected" : ""} ${rankClass} ${updatedClass}"
+            style="cursor: ${alreadyVoted ? "default" : "pointer"};"
+            onclick="${alreadyVoted ? "" : `selectCandidate('${safeId}')`}"
+            onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${alreadyVoted ? "" : `selectCandidate('${safeId}')`}}"
           >
+            <span class="pick-rank-pill">#${rank}${rank === 1 && totalVotes > 0 ? " Unggul" : ""}</span>
             <span class="pick-check-badge">${isSelected ? "✓" : ""}</span>
-            ${getAvatarHtml(cand, "cand-avatar-pick")}
-            <span class="pick-name">${escapeHtml(cand.name)}</span>
+            <div onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" style="display: inline-flex;">
+              ${getAvatarHtml(cand, "cand-avatar-pick cand-avatar-clickable")}
+            </div>
+            <span class="pick-name" onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" title="Klik untuk melihat Slide Profil">${escapeHtml(cand.name)}</span>
             <span class="pick-sub">${escapeHtml(cand.unit || "Kandidat")}</span>
-          </button>
+
+            <div class="pick-realtime-bar-wrap">
+              <div class="pick-realtime-numbers">
+                <span class="pick-realtime-votes">${votes} Suara</span>
+                <span class="pick-realtime-pct">${pct}%</span>
+              </div>
+              <div class="progress-track" style="height: 8px;">
+                <div class="progress-fill" style="width: ${pct}%;"></div>
+              </div>
+            </div>
+
+            <div class="pick-mini-actions" onclick="event.stopPropagation();">
+              <button type="button" class="btn-bri pick-mini-btn" onclick="openCandidateProfileSlide('${safeId}', 'next')">
+                Profil
+              </button>
+              <button type="button" class="btn-orange pick-mini-btn" onclick="openCandidateMessagesModal('${safeId}')">
+                Pesan (${msgCount})
+              </button>
+              <button type="button" class="btn-outline pick-mini-btn hasil-admin-actions" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${safeId}', false, '')">
+                +1
+              </button>
+            </div>
+          </div>
         `;
       }).join("");
     }
@@ -2996,26 +3930,31 @@
         return;
       }
 
-      container.innerHTML = candidates.map((cand, idx) => `
-        <div class="manage-row">
-          <div class="manage-left">
-            ${getAvatarHtml(cand)}
-            <div>
-              <strong>${idx + 1}. ${escapeHtml(cand.name)}</strong>
-              <div style="font-size: 0.78rem; color: var(--text-sub);">${escapeHtml(cand.unit || "Kandidat")} &bull; <strong>${Number(cand.votes) || 0} suara</strong></div>
+      container.innerHTML = candidates.map((cand, idx) => {
+        const safeId = escapeHtml(cand.id);
+        return `
+          <div class="manage-row">
+            <div class="manage-left">
+              ${getAvatarHtml(cand, "cand-avatar-clickable", `openCandidateProfileSlide('${safeId}', 'next')`)}
+              <div>
+                <strong style="cursor: pointer;" onclick="openCandidateProfileSlide('${safeId}', 'next')" title="Klik untuk buka Slide Profil">${idx + 1}. ${escapeHtml(cand.name)}</strong>
+                <div style="font-size: 0.78rem; color: var(--text-sub);">${escapeHtml(cand.unit || "Kandidat")} &bull; <strong>${Number(cand.votes) || 0} suara</strong></div>
+              </div>
+            </div>
+            <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+              <button type="button" class="btn-outline btn-sm" onclick="openCandidateProfileSlide('${safeId}', 'next')">Slide Profil</button>
+              <button type="button" class="btn-bri btn-sm" onclick="openEditCandidateModal('${safeId}')">Edit</button>
+              <label class="btn-outline btn-sm" style="cursor: pointer; margin: 0;">
+                ${cand.photo ? "Ganti Foto" : "Upload Foto"}
+                <input type="file" accept="image/*" class="hidden" onchange="updateCandidatePhoto('${safeId}', event)" />
+              </label>
+              ${cand.photo ? `<button type="button" class="btn-outline btn-sm" onclick="openAdjusterForExistingCandidate('${safeId}')">Geser Foto</button>` : ""}
+              <button type="button" class="btn-outline btn-sm" onclick="addVoteToCandidate('${safeId}', false, '')">+1 Suara</button>
+              <button type="button" class="btn-danger-soft btn-sm" onclick="deleteCandidate('${safeId}')">Hapus</button>
             </div>
           </div>
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <button type="button" class="btn-bri btn-sm" onclick="openEditCandidateModal('${escapeHtml(cand.id)}')">Edit</button>
-            <label class="btn-outline btn-sm" style="cursor: pointer; margin: 0;">
-              ${cand.photo ? "Ganti Foto" : "Upload Foto"}
-              <input type="file" accept="image/*" class="hidden" onchange="updateCandidatePhoto('${escapeHtml(cand.id)}', event)" />
-            </label>
-            <button type="button" class="btn-outline btn-sm" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false, '')">+1 Suara</button>
-            <button type="button" class="btn-danger-soft btn-sm" onclick="deleteCandidate('${escapeHtml(cand.id)}')">Hapus</button>
-          </div>
-        </div>
-      `).join("");
+        `;
+      }).join("");
     }
 
     let pendingEditPhotoDataUrl = "";
@@ -3049,6 +3988,7 @@
     function handleEditModalBackdropClick(event) {
       if (event.target && event.target.id === "edit-candidate-modal") {
         closeEditCandidateModal();
+        closePhotoAdjusterModal();
       }
     }
 
@@ -3057,8 +3997,9 @@
       const labelEl = document.getElementById("edit-photo-label-text");
       if (!file) return;
       try {
-        pendingEditPhotoDataUrl = await compressImageFile(file);
-        if (labelEl) labelEl.textContent = `Foto Baru: ${file.name.slice(0, 18)}`;
+        const dataUrl = await readFileAsDataUrl(file);
+        pendingEditPhotoDataUrl = dataUrl;
+        if (labelEl) labelEl.textContent = `Foto Baru (${file.name.slice(0, 16)})`;
         const nameVal = document.getElementById("edit-cand-name")?.value || "Kandidat";
         const unitVal = document.getElementById("edit-cand-unit")?.value || "";
         document.getElementById("edit-cand-photo-preview").innerHTML = getAvatarHtml({
@@ -3066,8 +4007,17 @@
           unit: unitVal,
           photo: pendingEditPhotoDataUrl
         });
+        openPhotoAdjuster(dataUrl, adjustedUrl => {
+          pendingEditPhotoDataUrl = adjustedUrl;
+          document.getElementById("edit-cand-photo-preview").innerHTML = getAvatarHtml({
+            name: nameVal,
+            unit: unitVal,
+            photo: pendingEditPhotoDataUrl
+          });
+          showToast("Posisi foto baru sudah disesuaikan!");
+        });
       } catch (err) {
-        showToast("Gagal memproses foto baru.");
+        showToast("Gagal membaca file foto baru.");
       }
     }
 
@@ -3109,8 +4059,11 @@
       renderRankingBoard();
       renderVoteState();
       renderManageList();
-      if (!document.getElementById("section-selesai")?.classList.contains("hidden")) {
+      if (!document.getElementById("section-selesai")?.classList.contains("hidden") && !document.querySelector(".podium-countdown-overlay")) {
         renderPodiumStage();
+      }
+      if (activeProfileSlideId) {
+        renderCandidateProfileSlideContent(activeProfileSlideId);
       }
     }
 
@@ -3125,9 +4078,23 @@
 
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
+        closeCandidateProfileSlide();
         closeCandidateMessagesModal();
         closeEditCandidateModal();
+        closePhotoAdjusterModal();
         return;
+      }
+      if (activeProfileSlideId) {
+        if (e.key === "ArrowLeft") {
+          e.preventDefault();
+          prevCandidateSlide();
+          return;
+        }
+        if (e.key === "ArrowRight") {
+          e.preventDefault();
+          nextCandidateSlide();
+          return;
+        }
       }
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
       const isEditing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
@@ -3138,6 +4105,8 @@
     });
 
     applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
+    loadLocalData();
+    renderAll();
     checkUrlParams();
     updateQrAndLinks();
     startRealtimeLoop();
