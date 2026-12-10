@@ -1,34 +1,57 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-theme="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>E-Voting &amp; Polling Kandidat • BRI Artha Gading</title>
+  <title>E-Voting &amp; Polling Real-Time • BRI Artha Gading</title>
   <style>
     :root {
-      --bg-page: #eaf3fb;
-      --bg-surface: #ffffff;
-      --bg-subtle: #dfeefb;
-      --border: #bfd9f2;
-      --border-strong: #8cc0ea;
-      --text-primary: #0a2540;
-      --text-secondary: #2b4c6f;
-      --text-muted: #52769c;
-      --navy-dark: #062147;
-      --navy-mid: #0c4482;
-      --sky-bright: #1d8cf8;
-      --sky-light: #e3f2fd;
-      --sky-ice: #f4f9ff;
-      --gold-accent: #f59e0b;
-      --success: #0e7490;
-      --success-soft: #ecfeff;
+      --bri-royal: #00529c;
+      --bri-deep: #003366;
+      --bri-midnight: #001b38;
+      --bri-azure: #0077c8;
+      --bri-cyan: #00b4f0;
+      --bri-orange: #f37021;
+      --bri-orange-glow: #ff8c3b;
+      --bri-gold: #ffb800;
+
+      --bg-canvas: #eaf3fc;
+      --bg-card: #ffffff;
+      --bg-tint: #f3f9ff;
+      --bg-nav: #dcecfb;
+      --bg-nav-btn: rgba(255, 255, 255, 0.65);
+      --border-soft: #c5ddf5;
+      --border-bri: #84b9e8;
+      --text-main: #06213f;
+      --text-sub: #294c72;
+      --text-muted: #56799e;
+      --success: #0f766e;
+      --success-bg: #ecfdf5;
       --danger: #b91c1c;
-      --danger-soft: #fef2f2;
-      --radius-lg: 20px;
-      --radius-md: 14px;
-      --radius-sm: 10px;
-      --shadow-sm: 0 4px 14px rgba(6, 33, 71, 0.08);
-      --shadow-md: 0 16px 36px -12px rgba(6, 33, 71, 0.2);
+      --danger-bg: #fef2f2;
+      --shadow-bri: 0 20px 44px -14px rgba(0, 51, 102, 0.25);
+      --shadow-card: 0 12px 28px -12px rgba(0, 82, 156, 0.16);
+      --backdrop-modal: rgba(2, 18, 38, 0.62);
+    }
+
+    html[data-theme="dark"] {
+      --bg-canvas: #051224;
+      --bg-card: #0b1e38;
+      --bg-tint: #102849;
+      --bg-nav: #08182e;
+      --bg-nav-btn: rgba(16, 40, 73, 0.72);
+      --border-soft: #1b3d69;
+      --border-bri: #2a5d9e;
+      --text-main: #f0f7ff;
+      --text-sub: #b4d2f2;
+      --text-muted: #7aa3cf;
+      --success: #2dd4bf;
+      --success-bg: rgba(15, 118, 110, 0.22);
+      --danger: #fca5a5;
+      --danger-bg: rgba(185, 28, 28, 0.25);
+      --shadow-bri: 0 22px 48px -12px rgba(0, 0, 0, 0.65);
+      --shadow-card: 0 12px 30px -10px rgba(0, 0, 0, 0.5);
+      --backdrop-modal: rgba(1, 8, 18, 0.78);
     }
 
     * {
@@ -39,36 +62,110 @@
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background-color: var(--bg-page);
+      background-color: var(--bg-canvas);
       background-image:
-        radial-gradient(circle at 92% 6%, rgba(29, 140, 248, 0.18) 0, transparent 420px),
-        radial-gradient(circle at 6% 90%, rgba(12, 68, 130, 0.14) 0, transparent 420px);
-      color: var(--text-primary);
+        radial-gradient(circle at 88% 8%, rgba(0, 180, 240, 0.18) 0, transparent 430px),
+        radial-gradient(circle at 10% 88%, rgba(243, 112, 33, 0.14) 0, transparent 410px),
+        linear-gradient(180deg, var(--bg-canvas) 0%, var(--bg-tint) 55%, var(--bg-canvas) 100%);
+      color: var(--text-main);
       line-height: 1.5;
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
+      transition: background-color 0.28s ease, color 0.28s ease;
     }
 
-    .top-band {
-      height: 5px;
+    /* Animasi Seru & Elegan */
+    @keyframes gradientFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 0 rgba(243, 112, 33, 0.48), 0 12px 26px rgba(0, 82, 156, 0.25);
+      }
+      50% {
+        box-shadow: 0 0 0 14px rgba(243, 112, 33, 0), 0 16px 34px rgba(0, 180, 240, 0.34);
+      }
+    }
+
+    @keyframes scanSweep {
+      0%, 100% { transform: translateY(6px); opacity: 0.55; }
+      50% { transform: translateY(202px); opacity: 1; }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-6px) rotate(1.2deg); }
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px) scale(0.99);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes popIn {
+      from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.92);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes voteBurst {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.03); box-shadow: 0 0 0 10px rgba(243, 112, 33, 0.35); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(243, 112, 33, 0); }
+    }
+
+    @keyframes shineBar {
+      0% { transform: translateX(-110%); }
+      100% { transform: translateX(240%); }
+    }
+
+    @keyframes crownBounce {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-3px) scale(1.06); }
+    }
+
+    .anim-enter {
+      animation: fadeSlideUp 0.44s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* Pita BRI */
+    .bri-ribbon {
+      height: 6px;
       width: 100%;
-      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--navy-mid) 50%, var(--sky-bright) 100%);
+      background: linear-gradient(90deg, var(--bri-midnight) 0%, var(--bri-royal) 42%, var(--bri-cyan) 74%, var(--bri-orange) 100%);
+      background-size: 220% 220%;
+      animation: gradientFlow 6.5s ease infinite;
     }
 
     header {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border-soft);
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: var(--shadow-sm);
+      z-index: 50;
+      box-shadow: 0 6px 24px rgba(0, 40, 85, 0.12);
     }
 
     .header-inner {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 13px 20px;
+      padding: 13px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -83,110 +180,126 @@
       gap: 10px;
     }
 
-    .brand-badge {
+    .bri-emblem {
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      font-size: 0.75rem;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 100%);
+      color: #ffffff;
+      font-size: 0.76rem;
       font-weight: 800;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      color: #ffffff;
-      background: linear-gradient(135deg, var(--navy-dark), var(--navy-mid));
-      padding: 5px 13px;
-      border-radius: 999px;
+      box-shadow: 0 6px 16px rgba(0, 82, 156, 0.28);
     }
 
-    .brand-dot {
-      width: 8px;
-      height: 8px;
+    .live-beacon {
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
-      background: #38bdf8;
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.35);
+      background: var(--bri-orange);
+      box-shadow: 0 0 0 3px rgba(243, 112, 33, 0.35);
+      animation: pulseGlow 2s infinite;
     }
 
     .brand-title {
-      font-size: 1.15rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      color: var(--navy-dark);
+      color: var(--text-main);
     }
 
     .status-pill {
       font-size: 0.75rem;
       font-weight: 700;
-      padding: 4px 12px;
+      padding: 5px 12px;
       border-radius: 999px;
-      border: 1px solid var(--border-strong);
-      background: var(--sky-ice);
-      color: var(--navy-mid);
+      border: 1px solid var(--border-bri);
+      background: var(--bg-tint);
+      color: var(--bri-azure);
+    }
+
+    html:not([data-theme="dark"]) .status-pill {
+      color: var(--bri-royal);
     }
 
     .status-pill.is-online {
-      background: var(--success-soft);
-      border-color: #67e8f9;
+      background: var(--success-bg);
+      border-color: #2dd4bf;
       color: var(--success);
     }
 
+    /* Navigasi Utama */
     .nav-bar {
-      background: var(--bg-subtle);
-      border-top: 1px solid var(--border);
+      background: var(--bg-nav);
+      border-top: 1px solid var(--border-soft);
     }
 
     .nav-inner {
-      max-width: 1280px;
+      max-width: 1260px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 6px 20px 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 6px;
+      gap: 8px;
     }
 
     .nav-btn {
-      background: transparent;
-      color: var(--text-secondary);
-      border: none;
-      border-bottom: 3px solid transparent;
-      border-radius: 0;
-      padding: 11px 18px;
-      font-size: 0.86rem;
-      font-weight: 700;
+      background: var(--bg-nav-btn);
+      color: var(--text-sub);
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 14px 14px 0 0;
+      padding: 11px 20px;
+      font-size: 0.88rem;
+      font-weight: 800;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 7px;
-      transition: all 0.16s ease;
+      gap: 8px;
+      transition: all 0.2s ease;
     }
 
     .nav-btn:hover {
-      color: var(--navy-dark);
-      background: rgba(255, 255, 255, 0.7);
+      color: var(--text-main);
+      transform: translateY(-2px);
     }
 
     .nav-btn.active {
-      color: var(--navy-dark);
-      background: var(--bg-surface);
-      border-bottom-color: var(--sky-bright);
+      color: #ffffff;
+      background: linear-gradient(135deg, var(--bri-royal) 0%, var(--bri-azure) 100%);
+      box-shadow: 0 -4px 16px rgba(0, 119, 200, 0.28);
+    }
+
+    .nav-btn.nav-scan-highlight.active {
+      background: linear-gradient(135deg, var(--bri-royal) 0%, var(--bri-orange) 100%);
     }
 
     .container {
       width: 100%;
-      max-width: 1280px;
+      max-width: 1200px;
       margin: 0 auto;
-      padding: 22px 20px;
+      padding: 24px 20px 34px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
       flex: 1;
     }
 
     .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-top: 4px solid var(--navy-mid);
-      border-radius: var(--radius-lg);
-      padding: 22px 24px;
-      box-shadow: var(--shadow-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-top: 4px solid var(--bri-royal);
+      border-radius: 22px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.25s ease;
+    }
+
+    .card:hover {
+      box-shadow: var(--shadow-bri);
     }
 
     .card-header {
@@ -194,37 +307,41 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      padding-bottom: 13px;
+      gap: 12px;
+      padding-bottom: 14px;
       margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .card-title {
-      font-size: 1.08rem;
+      font-size: 1.14rem;
       font-weight: 800;
-      color: var(--navy-dark);
+      color: var(--text-main);
     }
 
     .card-subtitle {
-      font-size: 0.82rem;
-      color: var(--text-secondary);
+      font-size: 0.83rem;
+      color: var(--text-sub);
       margin-top: 2px;
     }
 
     button {
       font-family: inherit;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       font-weight: 700;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       border: 1px solid transparent;
       cursor: pointer;
-      padding: 8px 14px;
+      padding: 9px 15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+      gap: 7px;
+      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    button:hover:not(:disabled) {
+      transform: translateY(-2px);
     }
 
     button:active:not(:disabled) {
@@ -236,78 +353,218 @@
       cursor: not-allowed;
     }
 
-    .btn-primary {
-      background: linear-gradient(135deg, var(--navy-dark) 0%, var(--navy-mid) 100%);
+    .btn-bri {
+      background: linear-gradient(135deg, var(--bri-deep) 0%, var(--bri-royal) 55%, var(--bri-azure) 100%);
       color: #ffffff;
+      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.28);
     }
 
-    .btn-primary:hover:not(:disabled) {
-      filter: brightness(1.08);
-    }
-
-    .btn-sky {
-      background: linear-gradient(135deg, var(--navy-mid) 0%, var(--sky-bright) 100%);
+    .btn-orange {
+      background: linear-gradient(135deg, #d95b10 0%, var(--bri-orange) 100%);
       color: #ffffff;
-      box-shadow: 0 6px 18px rgba(29, 140, 248, 0.28);
-    }
-
-    .btn-sky:hover:not(:disabled) {
-      filter: brightness(1.06);
+      box-shadow: 0 8px 20px rgba(243, 112, 33, 0.34);
     }
 
     .btn-outline {
-      background: var(--sky-ice);
-      color: var(--navy-dark);
-      border-color: var(--border-strong);
+      background: var(--bg-tint);
+      color: var(--text-main);
+      border-color: var(--border-bri);
     }
 
     .btn-outline:hover:not(:disabled) {
-      background: var(--sky-light);
-      border-color: var(--sky-bright);
+      border-color: var(--bri-cyan);
     }
 
     .btn-danger-soft {
-      background: var(--danger-soft);
+      background: var(--danger-bg);
       color: var(--danger);
-      border-color: #fecaca;
+      border-color: rgba(248, 113, 113, 0.45);
     }
 
     .btn-sm {
-      padding: 6px 11px;
+      padding: 6px 12px;
       font-size: 0.78rem;
     }
 
-    /* Avatar Foto Kandidat */
+    /* Foto Kandidat Besar */
     .cand-avatar {
-      width: 54px;
-      height: 54px;
-      border-radius: 50%;
+      width: 60px;
+      height: 60px;
+      border-radius: 18px;
       object-fit: cover;
-      border: 2.5px solid var(--sky-bright);
-      background: linear-gradient(135deg, var(--navy-mid), var(--sky-bright));
+      border: 3px solid var(--bri-azure);
+      background: linear-gradient(135deg, var(--bri-royal), var(--bri-orange));
       color: #ffffff;
       font-weight: 800;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(12, 68, 130, 0.18);
+      box-shadow: 0 8px 18px rgba(0, 82, 156, 0.24);
+      transition: transform 0.24s ease, box-shadow 0.24s ease;
     }
 
-    .cand-avatar-lg {
-      width: 78px;
-      height: 78px;
-      font-size: 1.45rem;
-      border-width: 3px;
+    .cand-avatar-rank-big {
+      width: 84px;
+      height: 84px;
+      border-radius: 22px;
+      font-size: 1.55rem;
+      border-width: 3.5px;
     }
 
-    /* Ringkasan Statistik Cepat */
+    .rank-1 .cand-avatar-rank-big {
+      width: 94px;
+      height: 94px;
+      border-color: var(--bri-orange);
+      box-shadow: 0 12px 26px rgba(243, 112, 33, 0.36);
+      animation: floatSlow 3.4s ease-in-out infinite;
+    }
+
+    .cand-avatar-pick {
+      width: 96px;
+      height: 96px;
+      border-radius: 24px;
+      font-size: 1.65rem;
+      border-width: 3.5px;
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    /* MENU 1: SCAN BARCODE / QR */
+    .scan-hero-card {
+      border-top: 5px solid var(--bri-orange);
+    }
+
+    .scan-main-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 26px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .scan-main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .qr-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+
+    .qr-frame-outer {
+      position: relative;
+      padding: 18px;
+      border-radius: 24px;
+      background: #ffffff;
+      border: 2px solid var(--bri-azure);
+      animation: pulseGlow 3s infinite;
+      overflow: hidden;
+    }
+
+    .qr-frame-outer img {
+      width: 244px;
+      height: 244px;
+      display: block;
+      border-radius: 12px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .laser-line {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 3.5px;
+      background: linear-gradient(90deg, transparent, var(--bri-orange), var(--bri-cyan), transparent);
+      box-shadow: 0 0 14px var(--bri-orange);
+      z-index: 3;
+      pointer-events: none;
+      animation: scanSweep 2.6s ease-in-out infinite;
+    }
+
+    .qr-caption-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 6px 15px;
+      border-radius: 999px;
+      letter-spacing: 0.04em;
+    }
+
+    .scan-side-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .scan-steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .scan-step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--bri-royal);
+      border-radius: 14px;
+      padding: 12px 14px;
+      transition: transform 0.2s ease, border-left-color 0.2s ease;
+    }
+
+    .scan-step-item:hover {
+      transform: translateX(5px);
+      border-left-color: var(--bri-orange);
+    }
+
+    .step-num-badge {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .vote-url-box {
+      width: 100%;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.75rem;
+      color: var(--text-sub);
+      word-break: break-all;
+    }
+
+    /* MENU 2: SATU BAGAN PERINGKAT & HASIL REAL-TIME */
+    .single-chart-card {
+      border-top: 5px solid var(--bri-cyan);
+    }
+
     .stats-strip {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
+      gap: 14px;
+      margin-bottom: 20px;
     }
 
     @media (max-width: 640px) {
@@ -317,274 +574,305 @@
     }
 
     .stat-box {
-      background: linear-gradient(135deg, var(--sky-ice) 0%, #ffffff 100%);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-bottom: 3px solid var(--bri-azure);
+      border-radius: 14px;
+      padding: 14px 16px;
+      transition: transform 0.2s ease;
+    }
+
+    .stat-box:hover {
+      transform: translateY(-2px);
+    }
+
+    .stat-box.is-leader {
+      border-bottom-color: var(--bri-orange);
     }
 
     .stat-label {
       font-size: 0.73rem;
-      font-weight: 700;
+      font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.05em;
       color: var(--text-muted);
     }
 
     .stat-value {
-      font-size: 1.22rem;
+      font-size: 1.24rem;
       font-weight: 800;
-      color: var(--navy-dark);
-      margin-top: 2px;
+      color: var(--text-main);
+      margin-top: 3px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    /* Grid Utama Papan Peringkat & QR */
-    .board-grid {
-      display: grid;
-      grid-template-columns: 1.55fr 0.95fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 900px) {
-      .board-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
     .ranking-list {
-      display: flex;
-      flex-direction: column;
-      gap: 13px;
-    }
-
-    @keyframes popUpdate {
-      0% { box-shadow: 0 0 0 0 rgba(29, 140, 248, 0.45); }
-      100% { box-shadow: 0 0 0 12px rgba(29, 140, 248, 0); }
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+      gap: 16px;
+      align-items: stretch;
     }
 
     .rank-item {
-      background: var(--sky-ice);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px 16px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 18px 16px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      gap: 12px;
+      transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
     .rank-item:hover {
-      border-color: var(--sky-bright);
-      background: #ffffff;
+      border-color: var(--bri-cyan);
+      transform: translateY(-5px);
+      box-shadow: 0 14px 28px rgba(0, 119, 200, 0.2);
+    }
+
+    .rank-item:hover .cand-avatar-rank-big {
+      transform: scale(1.06);
     }
 
     .rank-item.just-updated {
-      animation: popUpdate 0.85s ease;
-      border-color: var(--sky-bright);
+      animation: voteBurst 0.95s ease;
+      border-color: var(--bri-orange);
     }
 
     .rank-item.rank-1 {
-      background: linear-gradient(120deg, #d7ecff 0%, #f3f9ff 65%, #ffffff 100%);
-      border-color: var(--sky-bright);
-      border-left: 5px solid var(--navy-dark);
+      border: 2px solid var(--bri-orange);
+      background: linear-gradient(120deg, rgba(243, 112, 33, 0.12) 0%, var(--bg-tint) 55%, rgba(0, 180, 240, 0.12) 100%);
+      box-shadow: 0 14px 28px rgba(243, 112, 33, 0.18);
     }
 
     .rank-item.rank-2 {
-      background: linear-gradient(120deg, #e7f3fd 0%, #ffffff 100%);
-      border-left: 5px solid var(--navy-mid);
+      border-left: 6px solid var(--bri-azure);
     }
 
     .rank-item.rank-3 {
-      border-left: 5px solid var(--sky-bright);
+      border-left: 6px solid var(--bri-cyan);
     }
 
     .rank-top {
+      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
       gap: 12px;
     }
 
     .rank-left {
+      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
     .rank-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      font-size: 0.88rem;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      font-size: 0.92rem;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      background: var(--sky-light);
-      color: var(--navy-dark);
-      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-main);
+      border: 1px solid var(--border-bri);
       flex-shrink: 0;
     }
 
     .rank-1 .rank-badge {
-      background: var(--navy-dark);
+      background: linear-gradient(135deg, var(--bri-orange) 0%, #d95b10 100%);
       color: #ffffff;
-      border-color: var(--navy-dark);
+      border: none;
+      animation: crownBounce 2.2s ease-in-out infinite;
     }
 
     .rank-2 .rank-badge {
-      background: var(--navy-mid);
+      background: linear-gradient(135deg, var(--bri-royal), var(--bri-azure));
       color: #ffffff;
-      border-color: var(--navy-mid);
+      border: none;
+    }
+
+    .rank-3 .rank-badge {
+      background: linear-gradient(135deg, var(--bri-azure), var(--bri-cyan));
+      color: #ffffff;
+      border: none;
     }
 
     .rank-name {
-      font-size: 1.04rem;
+      font-size: 1.12rem;
       font-weight: 800;
-      color: var(--navy-dark);
+      color: var(--text-main);
       word-break: break-word;
     }
 
     .rank-role {
-      font-size: 0.79rem;
-      color: var(--text-secondary);
+      font-size: 0.82rem;
+      color: var(--text-sub);
     }
 
     .rank-right {
+      width: 100%;
       display: flex;
+      flex-direction: column;
       align-items: center;
       gap: 10px;
-      flex-shrink: 0;
+    }
+
+    .rank-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .rank-score-box {
-      text-align: right;
+      display: inline-flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 8px;
+      white-space: nowrap;
     }
 
     .rank-votes {
-      font-size: 1.14rem;
+      font-size: 1.15rem;
       font-weight: 800;
-      color: var(--navy-mid);
+      color: var(--bri-cyan);
+      white-space: nowrap;
     }
 
-    .rank-1 .rank-votes {
-      color: var(--navy-dark);
+    html:not([data-theme="dark"]) .rank-votes {
+      color: var(--bri-royal);
+    }
+
+    .rank-sep {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-muted);
     }
 
     .rank-percent {
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--sky-bright);
+      font-size: 0.96rem;
+      font-weight: 800;
+      color: var(--bri-orange);
+      white-space: nowrap;
     }
 
     .progress-track {
+      position: relative;
       width: 100%;
-      height: 9px;
-      background: #cfe4f7;
+      height: 12px;
+      background: var(--border-soft);
       border-radius: 999px;
       overflow: hidden;
     }
 
     .progress-fill {
+      position: relative;
       height: 100%;
-      background: linear-gradient(90deg, var(--navy-mid) 0%, var(--sky-bright) 100%);
+      background: linear-gradient(90deg, var(--bri-royal) 0%, var(--bri-azure) 65%, var(--bri-cyan) 100%);
       border-radius: 999px;
-      transition: width 0.35s ease;
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      overflow: hidden;
     }
 
     .rank-1 .progress-fill {
-      background: linear-gradient(90deg, var(--navy-dark) 0%, var(--sky-bright) 100%);
+      background: linear-gradient(90deg, var(--bri-royal) 0%, var(--bri-orange) 100%);
     }
 
-    /* Kotak QR Scan */
-    .qr-panel {
+    .progress-fill::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+      animation: shineBar 2.5s infinite;
+    }
+
+    /* POP-UP MODAL PESAN PEMILIH UNTUK CALON */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--backdrop-modal);
+      backdrop-filter: blur(6px);
+      z-index: 200;
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 14px;
-    }
-
-    .qr-box {
-      background: #ffffff;
-      border: 2px dashed var(--sky-bright);
-      border-radius: var(--radius-md);
-      padding: 16px;
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: inset 0 0 0 6px var(--sky-ice);
+      padding: 18px;
     }
 
-    .qr-box img {
-      width: 215px;
-      height: 215px;
-      display: block;
-    }
-
-    .vote-url-box {
+    .modal-panel {
       width: 100%;
-      background: var(--sky-ice);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 8px 10px;
-      font-size: 0.75rem;
-      color: var(--text-secondary);
-      word-break: break-all;
-    }
-
-    /* Dinding Pesan Pemilih */
-    .messages-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-      gap: 12px;
-    }
-
-    .message-card {
-      background: var(--sky-ice);
-      border: 1px solid var(--border);
-      border-left: 4px solid var(--sky-bright);
-      border-radius: var(--radius-md);
-      padding: 13px 15px;
+      max-width: 560px;
+      max-height: 85vh;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bri);
+      border-top: 5px solid var(--bri-orange);
+      border-radius: 22px;
+      box-shadow: 0 26px 60px rgba(0, 0, 0, 0.45);
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      overflow: hidden;
+      animation: popIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
     }
 
-    .message-meta {
+    .modal-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border-soft);
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      font-size: 0.75rem;
-      font-weight: 700;
-      color: var(--navy-mid);
+      gap: 12px;
+      background: var(--bg-tint);
     }
 
-    .message-target-pill {
-      background: var(--sky-light);
-      color: var(--navy-dark);
-      padding: 2px 9px;
-      border-radius: 999px;
-      border: 1px solid var(--border-strong);
+    .modal-body {
+      padding: 18px 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .popup-msg-item {
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-left: 4px solid var(--bri-orange);
+      border-radius: 12px;
+      padding: 12px 14px;
+      animation: fadeSlideUp 0.25s ease both;
+    }
+
+    .popup-msg-time {
       font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
     }
 
-    .message-body {
-      font-size: 0.86rem;
-      color: var(--text-primary);
-      font-style: italic;
-      line-height: 1.45;
+    .popup-msg-text {
+      font-size: 0.9rem;
+      color: var(--text-main);
+      line-height: 1.48;
     }
 
-    /* Halaman Pilih Kandidat (Kartu Foto Interaktif) */
+    /* MENU 3: PILIH KANDIDAT */
     .vote-shell {
-      max-width: 780px;
+      max-width: 820px;
       margin: 0 auto;
       width: 100%;
     }
@@ -593,7 +881,7 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 14px;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     @media (max-width: 580px) {
@@ -608,25 +896,23 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      padding: 20px 16px 16px;
-      background: linear-gradient(180deg, #ffffff 0%, var(--sky-ice) 100%);
-      border: 2px solid var(--border);
-      border-radius: var(--radius-lg);
-      color: var(--navy-dark);
+      padding: 22px 16px 18px;
+      background: var(--bg-tint);
+      border: 2px solid var(--border-soft);
+      border-radius: 18px;
+      color: var(--text-main);
       gap: 10px;
-      box-shadow: 0 6px 16px rgba(6, 33, 71, 0.06);
     }
 
     .candidate-pick-card:hover:not(:disabled) {
-      border-color: var(--sky-bright);
-      transform: translateY(-2px);
-      box-shadow: 0 12px 24px rgba(12, 68, 130, 0.14);
+      border-color: var(--bri-cyan);
+      transform: translateY(-3px);
+      box-shadow: 0 14px 26px rgba(0, 119, 200, 0.2);
     }
 
     .candidate-pick-card.selected {
-      border-color: var(--navy-dark);
-      background: linear-gradient(180deg, #e0f0ff 0%, #cbe5ff 100%);
-      box-shadow: 0 0 0 4px rgba(29, 140, 248, 0.25);
+      border-color: var(--bri-orange);
+      box-shadow: 0 0 0 4px rgba(243, 112, 33, 0.25);
     }
 
     .pick-check-badge {
@@ -636,49 +922,51 @@
       width: 26px;
       height: 26px;
       border-radius: 50%;
-      border: 2px solid var(--navy-mid);
-      background: #ffffff;
+      border: 2px solid var(--bri-azure);
+      background: var(--bg-card);
       color: #ffffff;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 0.85rem;
       font-weight: 800;
+      transition: all 0.2s ease;
     }
 
     .candidate-pick-card.selected .pick-check-badge {
-      background: var(--navy-dark);
-      border-color: var(--navy-dark);
+      background: var(--bri-orange);
+      border-color: var(--bri-orange);
+      transform: scale(1.08);
     }
 
     .pick-name {
-      font-size: 1.05rem;
+      font-size: 1.08rem;
       font-weight: 800;
-      color: var(--navy-dark);
+      color: var(--text-main);
     }
 
     .pick-sub {
       font-size: 0.8rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      background: rgba(255, 255, 255, 0.8);
-      padding: 2px 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--bg-card);
+      padding: 3px 11px;
       border-radius: 999px;
-      border: 1px solid var(--border);
+      border: 1px solid var(--border-bri);
     }
 
     .form-group {
       display: flex;
       flex-direction: column;
       gap: 6px;
-      margin-top: 16px;
+      margin-top: 18px;
       margin-bottom: 12px;
     }
 
     label {
       font-size: 0.84rem;
       font-weight: 700;
-      color: var(--navy-dark);
+      color: var(--text-main);
     }
 
     input[type="text"],
@@ -686,23 +974,23 @@
       width: 100%;
       font-family: inherit;
       font-size: 0.88rem;
-      color: var(--text-primary);
-      background: #ffffff;
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius-sm);
+      color: var(--text-main);
+      background: var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-radius: 10px;
       padding: 10px 12px;
     }
 
     textarea {
       resize: vertical;
-      min-height: 76px;
+      min-height: 78px;
     }
 
     input[type="text"]:focus,
     textarea:focus {
       outline: none;
-      border-color: var(--sky-bright);
-      box-shadow: 0 0 0 3px rgba(29, 140, 248, 0.2);
+      border-color: var(--bri-cyan);
+      box-shadow: 0 0 0 3px rgba(0, 180, 240, 0.22);
     }
 
     .inline-form-photo {
@@ -724,19 +1012,15 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      background: var(--sky-ice);
-      border: 1px dashed var(--sky-bright);
-      color: var(--navy-dark);
+      background: var(--bg-tint);
+      border: 1px dashed var(--bri-azure);
+      color: var(--text-main);
       padding: 9px 12px;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
       text-align: center;
-    }
-
-    .file-upload-label:hover {
-      background: var(--sky-light);
     }
 
     .manage-row {
@@ -745,10 +1029,10 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      padding: 10px 14px;
-      background: var(--sky-ice);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      background: var(--bg-tint);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
       margin-bottom: 10px;
     }
 
@@ -760,17 +1044,17 @@
 
     .alert-box {
       padding: 12px 14px;
-      border-radius: var(--radius-sm);
+      border-radius: 10px;
       font-size: 0.83rem;
       margin-bottom: 14px;
-      border: 1px solid var(--border-strong);
-      background: var(--sky-light);
-      color: var(--navy-dark);
+      border: 1px solid var(--border-bri);
+      background: var(--bg-tint);
+      color: var(--text-main);
     }
 
     .alert-box.is-success {
-      border-color: #67e8f9;
-      background: var(--success-soft);
+      border-color: #2dd4bf;
+      background: var(--success-bg);
       color: var(--success);
     }
 
@@ -779,28 +1063,28 @@
       padding: 26px 16px;
       color: var(--text-muted);
       font-size: 0.86rem;
-      border: 1px dashed var(--border-strong);
-      border-radius: var(--radius-md);
-      background: var(--sky-ice);
+      border: 1px dashed var(--border-bri);
+      border-radius: 14px;
+      background: var(--bg-tint);
     }
 
     .toast {
       position: fixed;
-      bottom: 20px;
-      right: 20px;
-      background: var(--navy-dark);
-      border-left: 4px solid var(--sky-bright);
+      bottom: 22px;
+      right: 22px;
+      background: linear-gradient(135deg, var(--bri-midnight) 0%, var(--bri-royal) 100%);
+      border-left: 4px solid var(--bri-orange);
       color: #ffffff;
-      padding: 11px 16px;
-      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      border-radius: 10px;
       font-size: 0.84rem;
-      font-weight: 600;
-      box-shadow: 0 12px 26px rgba(6, 33, 71, 0.3);
+      font-weight: 700;
+      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.4);
       opacity: 0;
-      transform: translateY(10px);
+      transform: translateY(12px);
       pointer-events: none;
-      transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 100;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 250;
     }
 
     .toast.show {
@@ -813,120 +1097,176 @@
     }
 
     footer {
-      background: var(--bg-surface);
-      border-top: 1px solid var(--border);
-      padding: 13px 20px;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border-soft);
+      padding: 14px 20px;
       text-align: center;
       font-size: 0.8rem;
-      color: var(--text-secondary);
+      font-weight: 600;
+      color: var(--text-sub);
       margin-top: auto;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
 <body>
 
   <header>
-    <div class="top-band"></div>
+    <div class="bri-ribbon"></div>
     <div class="header-inner">
       <div class="brand-group">
-        <span class="brand-badge"><span class="brand-dot"></span> E-VOTING BRI ARTHA GADING</span>
-        <span class="brand-title">Pemilihan Kandidat &amp; Polling Real-Time</span>
+        <span class="bri-emblem"><span class="live-beacon"></span> BANK BRI • ARTHA GADING</span>
+        <span class="brand-title">E-Voting &amp; Polling Kandidat Real-Time</span>
         <span id="connection-status-pill" class="status-pill">Menghubungkan Online...</span>
       </div>
-      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
         <span class="status-pill" id="total-votes-pill">Total Suara: 0</span>
-        <button type="button" class="btn-outline btn-sm" onclick="copyVoteLink()">Salin Link Voting</button>
+        <button type="button" id="theme-toggle-btn" class="btn-outline btn-sm" onclick="toggleTheme()">Mode Gelap</button>
+        <button type="button" class="btn-outline btn-sm" onclick="copyVoteLink()">Salin Link Scan</button>
       </div>
     </div>
 
-    <nav class="nav-bar" aria-label="Navigasi Aplikasi">
+    <nav class="nav-bar" aria-label="Menu Utama Aplikasi">
       <div class="nav-inner">
-        <button type="button" id="tab-btn-hasil" class="nav-btn active" onclick="switchTab('hasil')">
-          Papan Peringkat &amp; Pesan
+        <button type="button" id="tab-btn-scan" class="nav-btn nav-scan-highlight active" onclick="switchTab('scan')">
+          1. Scan Barcode / QR
+        </button>
+        <button type="button" id="tab-btn-hasil" class="nav-btn" onclick="switchTab('hasil')">
+          2. Hasil &amp; Peringkat Real-Time
         </button>
         <button type="button" id="tab-btn-vote" class="nav-btn" onclick="switchTab('vote')">
-          Halaman Pilih Kandidat (Scan)
+          3. Pilih Kandidat
         </button>
         <button type="button" id="tab-btn-kelola" class="nav-btn" onclick="switchTab('kelola')">
-          Kelola Kandidat &amp; Foto
+          4. Kelola Kandidat &amp; Foto
         </button>
       </div>
     </nav>
   </header>
 
   <main class="container">
-    <!-- TAB 1: PAPAN PERINGKAT REAL-TIME + QR CODE + PESAN PEMILIH -->
-    <section id="section-hasil" style="display: flex; flex-direction: column; gap: 22px;">
-      <div class="board-grid">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Urutan Perolehan Suara Terbanyak</h2>
-              <p class="card-subtitle">Tersusun otomatis dari perolehan suara tertinggi secara real-time</p>
-            </div>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
-              <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
-            </div>
-          </div>
-
-          <div class="stats-strip">
-            <div class="stat-box">
-              <div class="stat-label">Peringkat #1</div>
-              <div class="stat-value" id="stat-leader-name">-</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Suara Tertinggi</div>
-              <div class="stat-value" id="stat-leader-votes">0</div>
-            </div>
-            <div class="stat-box">
-              <div class="stat-label">Jumlah Kandidat</div>
-              <div class="stat-value" id="stat-cand-count">0</div>
-            </div>
-          </div>
-
-          <div id="ranking-container" class="ranking-list"></div>
-        </div>
-
-        <div class="card qr-panel">
-          <div>
-            <h2 class="card-title">Scan QR untuk Memilih</h2>
-            <p class="card-subtitle">Arahkan kamera HP ke QR Code ini untuk membuka kartu kandidat</p>
-          </div>
-
-          <div class="qr-box">
-            <img id="qr-image" alt="QR Code Halaman Voting" src="" />
-          </div>
-
-          <div class="vote-url-box" id="vote-url-display"></div>
-
-          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
-            <button type="button" class="btn-primary btn-sm" onclick="copyVoteLink()">Salin Link Scan</button>
-            <button type="button" class="btn-sky btn-sm" onclick="switchTab('vote')">Buka Form Pilih</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- DINDING PESAN & DUKUNGAN PEMILIH -->
-      <div class="card">
+    <!-- MENU 1: SCAN BARCODE / QR CODE -->
+    <section id="section-scan" class="anim-enter">
+      <div class="card scan-hero-card">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Pesan &amp; Dukungan dari Pemilih</h2>
-            <p class="card-subtitle">Ucapan semangat dan pesan yang dikirimkan peserta saat memilih kandidat</p>
+            <h1 class="card-title" style="font-size: 1.28rem;">Scan Barcode / QR Code Voting BRI</h1>
+            <p class="card-subtitle">Menu utama untuk memindai QR Code dari HP peserta agar langsung membuka halaman pemilihan kandidat</p>
           </div>
-          <span class="status-pill" id="total-messages-pill">0 Pesan</span>
+          <span class="status-pill is-online">Siap Dipindai</span>
         </div>
-        <div id="voter-messages-container" class="messages-grid"></div>
+
+        <div class="scan-main-grid">
+          <div class="qr-stage">
+            <div class="qr-caption-pill">ARAHKAN KAMERA HP KE QR CODE</div>
+            <div class="qr-frame-outer">
+              <div class="laser-line"></div>
+              <img id="qr-image" alt="QR Code Scan Voting BRI" src="" />
+            </div>
+            <div class="vote-url-box" id="vote-url-display"></div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+              <button type="button" class="btn-bri btn-sm" onclick="copyVoteLink()">Salin Link Voting</button>
+              <button type="button" class="btn-orange btn-sm" onclick="switchTab('vote')">Buka Form Pilih</button>
+              <button type="button" class="btn-outline btn-sm" onclick="switchTab('hasil')">Lihat Peringkat</button>
+            </div>
+          </div>
+
+          <div class="scan-side-panel">
+            <div>
+              <h2 class="card-title">Panduan Cepat Pemindaian Peserta</h2>
+              <p class="card-subtitle">Tampilkan QR Code ini di layar presentasi atau meja registrasi</p>
+            </div>
+
+            <div class="scan-steps-list">
+              <div class="scan-step-item">
+                <span class="step-num-badge">1</span>
+                <div>
+                  <strong>Buka Kamera atau Scanner QR di HP</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-sub);">Arahkan kamera HP ke kotak QR Code di sebelah kiri tanpa perlu login akun.</div>
+                </div>
+              </div>
+              <div class="scan-step-item">
+                <span class="step-num-badge">2</span>
+                <div>
+                  <strong>Pilih Foto Kandidat &amp; Tulis Pesan</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-sub);">Ketuk kartu foto kandidat pilihan Anda dan tambahkan pesan untuk calon jika diinginkan.</div>
+                </div>
+              </div>
+              <div class="scan-step-item">
+                <span class="step-num-badge">3</span>
+                <div>
+                  <strong>Pantau Bagan Peringkat Real-Time</strong>
+                  <div style="font-size: 0.8rem; color: var(--text-sub);">Klik tombol pesan pada tiap kandidat di bagan peringkat untuk melihat pop-up pesan pemilih.</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="stats-strip" style="margin-bottom: 0; margin-top: 4px;">
+              <div class="stat-box">
+                <div class="stat-label">Total Suara Masuk</div>
+                <div class="stat-value" id="scan-total-votes">0</div>
+              </div>
+              <div class="stat-box is-leader">
+                <div class="stat-label">Peringkat #1 Saat Ini</div>
+                <div class="stat-value" id="scan-leader-name">-</div>
+              </div>
+              <div class="stat-box">
+                <div class="stat-label">Jumlah Kandidat</div>
+                <div class="stat-value" id="scan-cand-count">0</div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- TAB 2: HALAMAN PILIH KANDIDAT (TANPA INPUT NAMA PEMILIH, LANGSUNG PILIH FOTO KANDIDAT + PESAN) -->
-    <section id="section-vote" class="vote-shell hidden">
-      <div class="card">
+    <!-- MENU 2: SATU BAGAN PERINGKAT & HASIL REAL-TIME (FOTO BESAR + POP-UP PESAN) -->
+    <section id="section-hasil" class="hidden">
+      <div class="card single-chart-card anim-enter">
         <div class="card-header">
           <div>
-            <h2 class="card-title">Pilih Kandidat Anda</h2>
-            <p class="card-subtitle">Ketuk foto kandidat pilihan Anda di bawah ini, tulis pesan dukungan (opsional), lalu tekan <strong>Kirim Pilihan</strong></p>
+            <h2 class="card-title">Bagan Peringkat &amp; Hasil Real-Time</h2>
+            <p class="card-subtitle">Satu bagan terpadu dengan foto besar, bar animasi real-time, dan tombol pop-up pesan pemilih per calon</p>
+          </div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+            <button type="button" class="btn-outline btn-sm" onclick="switchTab('scan')">Tampilkan QR Scan</button>
+            <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
+            <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
+          </div>
+        </div>
+
+        <div class="stats-strip">
+          <div class="stat-box is-leader">
+            <div class="stat-label">Peringkat #1</div>
+            <div class="stat-value" id="stat-leader-name">-</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Suara Tertinggi</div>
+            <div class="stat-value" id="stat-leader-votes">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">Jumlah Kandidat</div>
+            <div class="stat-value" id="stat-cand-count">0</div>
+          </div>
+        </div>
+
+        <div id="ranking-container" class="ranking-list"></div>
+      </div>
+    </section>
+
+    <!-- MENU 3: PILIH KANDIDAT -->
+    <section id="section-vote" class="vote-shell hidden">
+      <div class="card anim-enter">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Pilih Kandidat Pilihan Anda</h2>
+            <p class="card-subtitle">Ketuk kartu foto kandidat, tulis pesan untuk calon (opsional), lalu tekan <strong>Kirim Pilihan</strong></p>
           </div>
         </div>
 
@@ -941,7 +1281,7 @@
         <div id="candidate-pick-container" class="candidate-pick-grid"></div>
 
         <div class="form-group">
-          <label for="voter-message-input">Pesan dari Pemilih (Opsional)</label>
+          <label for="voter-message-input">Pesan dari Pemilih untuk Calon (Opsional)</label>
           <textarea
             id="voter-message-input"
             maxlength="220"
@@ -950,23 +1290,23 @@
         </div>
 
         <div style="margin-top: 16px; display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="button" id="btn-submit-vote" class="btn-sky" style="flex: 1; padding: 13px 18px; font-size: 0.96rem;" onclick="submitVote()">
+          <button type="button" id="btn-submit-vote" class="btn-orange" style="flex: 1; padding: 13px 18px; font-size: 0.96rem;" onclick="submitVote()">
             Kirim Pilihan
           </button>
           <button type="button" class="btn-outline" onclick="switchTab('hasil')">
-            Lihat Hasil Polling
+            Lihat Bagan Peringkat
           </button>
         </div>
       </div>
     </section>
 
-    <!-- TAB 3: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
-    <section id="section-kelola" class="hidden" style="display: flex; flex-direction: column; gap: 20px;">
-      <div class="card">
+    <!-- MENU 4: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
+    <section id="section-kelola" class="hidden" style="display: flex; flex-direction: column; gap: 22px;">
+      <div class="card anim-enter">
         <div class="card-header">
           <div>
             <h2 class="card-title">Kelola Kandidat &amp; Foto Peserta</h2>
-            <p class="card-subtitle">Tambah kandidat baru beserta foto atau unggah/ganti foto untuk kandidat yang sudah ada</p>
+            <p class="card-subtitle">Tambah kandidat baru atau unggah/ganti foto peserta</p>
           </div>
         </div>
 
@@ -977,17 +1317,17 @@
             <span id="new-photo-label-text">Pilih Foto Kandidat (Opsional)</span>
             <input type="file" id="new-cand-photo-file" accept="image/*" class="hidden" onchange="handleNewPhotoSelected(event)" />
           </label>
-          <button type="submit" class="btn-primary">Tambah Kandidat</button>
+          <button type="submit" class="btn-bri">Tambah Kandidat</button>
         </form>
 
         <div id="manage-candidates-list"></div>
       </div>
 
-      <div class="card">
+      <div class="card anim-enter">
         <div class="card-header">
           <div>
             <h2 class="card-title">Pengaturan Database Online (Firebase Realtime Database)</h2>
-            <p class="card-subtitle">Sudah terhubung otomatis ke database E-Voting BRI Artha Gading</p>
+            <p class="card-subtitle">Terhubung otomatis ke database E-Voting BRI Artha Gading</p>
           </div>
         </div>
 
@@ -997,25 +1337,43 @@
         </div>
 
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn-primary" onclick="saveFirebaseUrl()">Simpan &amp; Aktifkan Online</button>
+          <button type="button" class="btn-bri" onclick="saveFirebaseUrl()">Simpan &amp; Aktifkan Online</button>
           <button type="button" class="btn-outline" onclick="clearFirebaseUrl()">Gunakan Mode Lokal</button>
         </div>
       </div>
     </section>
   </main>
 
+  <!-- POP-UP MODAL PESAN PEMILIH UNTUK CALON -->
+  <div id="candidate-message-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cand-title" onclick="handleModalBackdropClick(event)">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <div style="display: flex; align-items: center; gap: 12px; min-width: 0;">
+          <div id="modal-cand-avatar"></div>
+          <div style="min-width: 0;">
+            <h3 id="modal-cand-title" class="card-title" style="font-size: 1.04rem;">Pesan untuk Calon</h3>
+            <p id="modal-cand-subtitle" class="card-subtitle">Pesan dukungan dari pemilih</p>
+          </div>
+        </div>
+        <button type="button" class="btn-outline btn-sm" onclick="closeCandidateMessagesModal()">Tutup</button>
+      </div>
+      <div id="modal-messages-body" class="modal-body"></div>
+    </div>
+  </div>
+
   <footer>
-    Aplikasi E-Voting &amp; Polling Kandidat Real-Time &bull; BRI Artha Gading
+    Bank Rakyat Indonesia (BRI) • E-Voting &amp; Polling Kandidat Real-Time
   </footer>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
     const DEFAULT_FIREBASE_URL = "https://e-votting-bri-artha-gading-default-rtdb.firebaseio.com";
-    const LOCAL_STORAGE_KEY = "kantor_qr_polling_v2";
-    const LOCAL_MESSAGES_KEY = "kantor_qr_messages_v2";
-    const VOTED_DEVICE_KEY = "kantor_qr_voted_flag_v2";
-    const FIREBASE_URL_KEY = "kantor_qr_firebase_url_v2";
+    const LOCAL_STORAGE_KEY = "kantor_qr_polling_v4";
+    const LOCAL_MESSAGES_KEY = "kantor_qr_messages_v4";
+    const VOTED_DEVICE_KEY = "kantor_qr_voted_flag_v4";
+    const FIREBASE_URL_KEY = "kantor_qr_firebase_url_v4";
+    const THEME_STORAGE_KEY = "bri_evoting_theme_v1";
 
     const DEFAULT_CANDIDATES = [
       { id: "cand_1", name: "Andi Pratama", unit: "Operasional", photo: "", votes: 0, updatedAt: 1 },
@@ -1031,6 +1389,22 @@
     let firebaseDbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).replace(/\/+$/, "");
     let pollingTimer = null;
     let lastUpdatedCandidateId = null;
+    let activeModalCandidateId = null;
+
+    function applyTheme(theme) {
+      const safeTheme = theme === "dark" ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", safeTheme);
+      localStorage.setItem(THEME_STORAGE_KEY, safeTheme);
+      const btn = document.getElementById("theme-toggle-btn");
+      if (btn) {
+        btn.textContent = safeTheme === "dark" ? "Mode Terang" : "Mode Gelap";
+      }
+    }
+
+    function toggleTheme() {
+      const current = document.documentElement.getAttribute("data-theme") || "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    }
 
     function getInitials(name) {
       const parts = String(name || "?").trim().split(/\s+/);
@@ -1041,16 +1415,13 @@
     function getAvatarHtml(cand, extraClass = "") {
       const safeName = escapeHtml(cand.name || "Kandidat");
       const initials = escapeHtml(getInitials(cand.name));
-      if (cand.photo && cand.photo.startsWith("data:image")) {
-        return `<img class="cand-avatar ${extraClass}" src="${cand.photo}" alt="Foto ${safeName}" />`;
-      }
-      if (cand.photo && (cand.photo.startsWith("http://") || cand.photo.startsWith("https://"))) {
+      if (cand.photo && (cand.photo.startsWith("data:image") || cand.photo.startsWith("http://") || cand.photo.startsWith("https://"))) {
         return `<img class="cand-avatar ${extraClass}" src="${escapeHtml(cand.photo)}" alt="Foto ${safeName}" />`;
       }
       return `<div class="cand-avatar ${extraClass}" aria-label="Foto ${safeName}">${initials}</div>`;
     }
 
-    function compressImageFile(file, maxSize = 260, quality = 0.78) {
+    function compressImageFile(file, maxSize = 280, quality = 0.8) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onload = e => {
@@ -1145,8 +1516,18 @@
       if (urlDisplay) urlDisplay.textContent = voteUrl;
       if (qrImg) {
         const encoded = encodeURIComponent(voteUrl);
-        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=8&data=${encoded}`;
+        qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&margin=8&data=${encoded}`;
       }
+    }
+
+    function switchTab(tabName) {
+      const tabs = ["scan", "hasil", "vote", "kelola"];
+      tabs.forEach(t => {
+        const sec = document.getElementById(`section-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (sec) sec.classList.toggle("hidden", t !== tabName);
+        if (btn) btn.classList.toggle("active", t === tabName);
+      });
     }
 
     function checkUrlParams() {
@@ -1163,8 +1544,10 @@
 
       if (modeFromUrl === "vote") {
         switchTab("vote");
-      } else {
+      } else if (modeFromUrl === "hasil") {
         switchTab("hasil");
+      } else {
+        switchTab("scan");
       }
     }
 
@@ -1226,6 +1609,9 @@
 
         updateConnectionBadge(true);
         renderAll();
+        if (activeModalCandidateId) {
+          renderCandidateMessagesModalContent(activeModalCandidateId);
+        }
       } catch (err) {
         updateConnectionBadge(false);
       }
@@ -1276,12 +1662,56 @@
       });
     }
 
-    function switchTab(tabName) {
-      const tabs = ["hasil", "vote", "kelola"];
-      tabs.forEach(t => {
-        document.getElementById(`section-${t}`).classList.toggle("hidden", t !== tabName);
-        document.getElementById(`tab-btn-${t}`).classList.toggle("active", t === tabName);
-      });
+    function getMessagesForCandidate(candidateId) {
+      return voterMessages.filter(m => m.candidateId === candidateId && String(m.text || "").trim().length > 0);
+    }
+
+    function openCandidateMessagesModal(candidateId) {
+      activeModalCandidateId = candidateId;
+      renderCandidateMessagesModalContent(candidateId);
+      const modal = document.getElementById("candidate-message-modal");
+      if (modal) modal.classList.remove("hidden");
+    }
+
+    function closeCandidateMessagesModal() {
+      activeModalCandidateId = null;
+      const modal = document.getElementById("candidate-message-modal");
+      if (modal) modal.classList.add("hidden");
+    }
+
+    function handleModalBackdropClick(event) {
+      if (event.target && event.target.id === "candidate-message-modal") {
+        closeCandidateMessagesModal();
+      }
+    }
+
+    function renderCandidateMessagesModalContent(candidateId) {
+      const cand = candidates.find(c => c.id === candidateId);
+      const list = getMessagesForCandidate(candidateId);
+
+      const avatarWrap = document.getElementById("modal-cand-avatar");
+      const titleEl = document.getElementById("modal-cand-title");
+      const subEl = document.getElementById("modal-cand-subtitle");
+      const bodyEl = document.getElementById("modal-messages-body");
+
+      if (cand) {
+        if (avatarWrap) avatarWrap.innerHTML = getAvatarHtml(cand);
+        if (titleEl) titleEl.textContent = `Pesan Pemilih untuk ${cand.name}`;
+        if (subEl) subEl.textContent = `${cand.unit || "Kandidat"} • ${list.length} Pesan`;
+      }
+
+      if (!bodyEl) return;
+      if (list.length === 0) {
+        bodyEl.innerHTML = `<div class="empty-state">Belum ada pesan pemilih yang dituliskan untuk kandidat ini.</div>`;
+        return;
+      }
+
+      bodyEl.innerHTML = list.map((msg, i) => `
+        <div class="popup-msg-item">
+          <div class="popup-msg-time">Pemilih #${i + 1} • ${escapeHtml(formatTimeShort(msg.createdAt))}</div>
+          <div class="popup-msg-text">"${escapeHtml(msg.text)}"</div>
+        </div>
+      `).join("");
     }
 
     function selectCandidate(id) {
@@ -1490,7 +1920,7 @@
     function copyVoteLink() {
       const link = getVotePageUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(() => showToast("Link halaman voting disalin!"));
+        navigator.clipboard.writeText(link).then(() => showToast("Link halaman scan disalin!"));
       } else {
         showToast(link);
       }
@@ -1515,13 +1945,12 @@
         ]);
       });
 
-      const csv = "﻿" + rows.map(r => r.join(",")).join("
-");
+      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = "hasil-polling-kandidat.csv";
+      a.download = "hasil-polling-bri.csv";
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
@@ -1550,17 +1979,21 @@
 
       document.getElementById("total-votes-pill").textContent = `Total Suara: ${totalVotes}`;
       document.getElementById("stat-cand-count").textContent = `${sorted.length} Orang`;
+      document.getElementById("scan-total-votes").textContent = `${totalVotes} Suara`;
+      document.getElementById("scan-cand-count").textContent = `${sorted.length} Orang`;
 
-      if (sorted.length > 0 && totalVotes > 0) {
-        document.getElementById("stat-leader-name").textContent = sorted[0].name;
-        document.getElementById("stat-leader-votes").textContent = `${Number(sorted[0].votes) || 0} Suara`;
-      } else {
-        document.getElementById("stat-leader-name").textContent = sorted[0] ? sorted[0].name : "-";
-        document.getElementById("stat-leader-votes").textContent = "0 Suara";
-      }
+      const leaderText = sorted.length > 0 && totalVotes > 0
+        ? sorted[0].name
+        : (sorted[0] ? sorted[0].name : "-");
+
+      document.getElementById("stat-leader-name").textContent = leaderText;
+      document.getElementById("scan-leader-name").textContent = leaderText;
+      document.getElementById("stat-leader-votes").textContent = sorted.length > 0 && totalVotes > 0
+        ? `${Number(sorted[0].votes) || 0} Suara`
+        : "0 Suara";
 
       if (sorted.length === 0) {
-        container.innerHTML = `<div class="empty-state">Belum ada kandidat terdaftar. Tambahkan di tab <strong>Kelola Kandidat &amp; Foto</strong>.</div>`;
+        container.innerHTML = `<div class="empty-state">Belum ada kandidat terdaftar. Tambahkan di menu <strong>Kelola Kandidat &amp; Foto</strong>.</div>`;
         return;
       }
 
@@ -1570,23 +2003,31 @@
         const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
         const rankClass = rank <= 3 ? `rank-${rank}` : "";
         const updatedClass = lastUpdatedCandidateId === cand.id ? "just-updated" : "";
+        const crownTag = rank === 1 && totalVotes > 0 ? " • Unggul" : "";
+        const msgCount = getMessagesForCandidate(cand.id).length;
 
         return `
           <div class="rank-item ${rankClass} ${updatedClass}">
             <div class="rank-top">
               <div class="rank-left">
                 <span class="rank-badge">#${rank}</span>
-                ${getAvatarHtml(cand)}
+                ${getAvatarHtml(cand, "cand-avatar-rank-big")}
                 <div>
-                  <div class="rank-name">${escapeHtml(cand.name)}</div>
+                  <div class="rank-name">${escapeHtml(cand.name)}${crownTag}</div>
                   <div class="rank-role">${escapeHtml(cand.unit || "Kandidat")}</div>
                 </div>
               </div>
               <div class="rank-right">
-                <button type="button" class="btn-outline btn-sm" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false, '')">+1</button>
                 <div class="rank-score-box">
-                  <div class="rank-votes">${votes} Suara</div>
-                  <div class="rank-percent">${pct}%</div>
+                  <span class="rank-votes">${votes} Suara</span>
+                  <span class="rank-sep">&bull;</span>
+                  <span class="rank-percent">${pct}%</span>
+                </div>
+                <div class="rank-actions-row">
+                  <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${escapeHtml(cand.id)}')">
+                    Pesan Pemilih (${msgCount})
+                  </button>
+                  <button type="button" class="btn-outline btn-sm" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false, '')">+1</button>
                 </div>
               </div>
             </div>
@@ -1596,27 +2037,6 @@
           </div>
         `;
       }).join("");
-    }
-
-    function renderVoterMessages() {
-      const container = document.getElementById("voter-messages-container");
-      const countPill = document.getElementById("total-messages-pill");
-      if (countPill) countPill.textContent = `${voterMessages.length} Pesan`;
-
-      if (!voterMessages || voterMessages.length === 0) {
-        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Belum ada pesan dari pemilih. Pesan dukungan akan muncul di sini saat peserta mengirim suara.</div>`;
-        return;
-      }
-
-      container.innerHTML = voterMessages.slice(0, 18).map(msg => `
-        <div class="message-card">
-          <div class="message-meta">
-            <span class="message-target-pill">Untuk: ${escapeHtml(msg.candidateName || "Kandidat")}</span>
-            <span>${escapeHtml(formatTimeShort(msg.createdAt))}</span>
-          </div>
-          <div class="message-body">"${escapeHtml(msg.text)}"</div>
-        </div>
-      `).join("");
     }
 
     function renderCandidatePickList() {
@@ -1638,7 +2058,7 @@
             onclick="selectCandidate('${escapeHtml(cand.id)}')"
           >
             <span class="pick-check-badge">${isSelected ? "✓" : ""}</span>
-            ${getAvatarHtml(cand, "cand-avatar-lg")}
+            ${getAvatarHtml(cand, "cand-avatar-pick")}
             <span class="pick-name">${escapeHtml(cand.name)}</span>
             <span class="pick-sub">${escapeHtml(cand.unit || "Kandidat")}</span>
           </button>
@@ -1668,7 +2088,7 @@
             ${getAvatarHtml(cand)}
             <div>
               <strong>${idx + 1}. ${escapeHtml(cand.name)}</strong>
-              <div style="font-size: 0.78rem; color: var(--text-secondary);">${escapeHtml(cand.unit || "Kandidat")} &bull; <strong>${Number(cand.votes) || 0} suara</strong></div>
+              <div style="font-size: 0.78rem; color: var(--text-sub);">${escapeHtml(cand.unit || "Kandidat")} &bull; <strong>${Number(cand.votes) || 0} suara</strong></div>
             </div>
           </div>
           <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
@@ -1685,7 +2105,6 @@
 
     function renderAll() {
       renderRankingBoard();
-      renderVoterMessages();
       renderVoteState();
       renderManageList();
     }
@@ -1699,6 +2118,11 @@
       toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
     }
 
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeCandidateMessagesModal();
+    });
+
+    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
     checkUrlParams();
     updateQrAndLinks();
     startRealtimeLoop();
