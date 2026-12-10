@@ -413,6 +413,37 @@
       cursor: pointer;
     }
 
+    body.voter-mobile-mode .voter-message-box {
+      margin-top: 12px !important;
+      margin-bottom: 10px !important;
+    }
+
+    body.voter-mobile-mode #voter-message-input {
+      min-height: 76px;
+      font-size: 0.95rem;
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-bri);
+    }
+
+    .voter-mobile-footer-header {
+      display: none;
+    }
+
+    body.voter-mobile-mode .voter-mobile-footer-header {
+      display: block;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      text-align: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: #ffffff;
+      background: linear-gradient(90deg, var(--bri-midnight) 0%, var(--bri-royal) 55%, var(--bri-azure) 100%);
+    }
+      cursor: pointer;
+    }
+
     body.full-view-mode header {
       display: block !important;
       position: sticky;
@@ -2151,10 +2182,20 @@
             </div>
             <div id="candidate-pick-container" class="candidate-pick-grid-compact"></div>
 
-            <div style="margin-top: 10px; display: flex; gap: 10px; flex-wrap: wrap;">
+            <div class="form-group voter-message-box" style="margin-top: 12px; margin-bottom: 8px;">
+              <label for="voter-message-input">Pesan / Dukungan untuk Kandidat (Opsional)</label>
+              <textarea id="voter-message-input" maxlength="240" placeholder="Tuliskan pesan, harapan, atau dukungan Anda untuk kandidat pilihan..."></textarea>
+              <div style="font-size: 0.72rem; color: var(--text-muted); text-align: right;">Maksimal 240 karakter</div>
+            </div>
+
+            <div style="margin-top: 8px; display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-submit-vote" class="btn-orange" style="flex: 1; padding: 11px 16px; font-size: 0.94rem;" onclick="submitVote()">
                 Kirim Pilihan
               </button>
+            </div>
+
+            <div class="voter-mobile-footer-header" aria-label="Header Voting HP">
+              IT BO BRI ARTHA GADING &bull; E-Voting &amp; Polling Kandidat Real-Time
             </div>
           </div>
         </div>
