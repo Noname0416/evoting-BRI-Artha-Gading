@@ -386,6 +386,210 @@
       font-size: 0.78rem;
     }
 
+
+    /* Mode HP Pemilih: hanya menu Pilih Kandidat & Cek Hasil Real-Time */
+    body.voter-mobile-mode .nav-btn[data-voter-hide="true"],
+    body.voter-mobile-mode .header-desktop-tools,
+    body.voter-mobile-mode .hasil-admin-actions {
+      display: none !important;
+    }
+
+    /* Mode Full View presentasi layar penuh */
+    body.full-view-mode header .nav-bar,
+    body.full-view-mode .header-desktop-tools,
+    body.full-view-mode .hasil-admin-actions,
+    body.full-view-mode footer {
+      display: none !important;
+    }
+
+    body.full-view-mode .container {
+      max-width: 1440px;
+      padding-top: 18px;
+    }
+
+    .fullview-exit-bar {
+      display: none;
+      margin-bottom: 14px;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--bri-midnight), var(--bri-royal));
+      color: #ffffff;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    body.full-view-mode .fullview-exit-bar {
+      display: flex;
+    }
+
+    /* Bagan Podium Ala Kahoot (Juara 2 - Juara 1 - Juara 3) */
+    @keyframes podiumRise {
+      0% {
+        opacity: 0;
+        transform: translateY(42px) scale(0.95);
+      }
+      70% {
+        opacity: 1;
+        transform: translateY(-6px) scale(1.01);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    @keyframes confettiFloat {
+      0% {
+        transform: translateY(-12px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(180px) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    .podium-stage {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 10%, rgba(0, 180, 240, 0.22), transparent 55%),
+        radial-gradient(circle at 20% 25%, rgba(243, 112, 33, 0.16), transparent 45%),
+        var(--bg-tint);
+      border: 1px solid var(--border-bri);
+      border-radius: 24px;
+      padding: 28px 20px 24px;
+      margin-top: 8px;
+    }
+
+    .podium-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      align-items: end;
+      max-width: 980px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    @media (max-width: 720px) {
+      .podium-grid {
+        grid-template-columns: 1fr;
+        align-items: stretch;
+      }
+    }
+
+    .podium-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      animation: podiumRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .podium-slot.slot-1 { animation-delay: 0.25s; }
+    .podium-slot.slot-2 { animation-delay: 0.08s; }
+    .podium-slot.slot-3 { animation-delay: 0.16s; }
+
+    .podium-contender {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      width: 100%;
+    }
+
+    .podium-medal {
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-bri);
+      color: var(--text-main);
+    }
+
+    .slot-1 .podium-medal {
+      background: linear-gradient(135deg, var(--bri-orange), #ff9f43);
+      color: #ffffff;
+      border: none;
+      font-size: 0.85rem;
+    }
+
+    .podium-name {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: var(--text-main);
+    }
+
+    .slot-1 .podium-name {
+      font-size: 1.24rem;
+    }
+
+    .podium-score-pill {
+      font-size: 0.88rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      color: var(--bri-cyan);
+    }
+
+    html:not([data-theme="dark"]) .podium-score-pill {
+      color: var(--bri-royal);
+    }
+
+    .podium-pedestal {
+      width: 100%;
+      border-radius: 18px 18px 10px 10px;
+      padding: 16px 12px;
+      color: #ffffff;
+      font-weight: 800;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      box-shadow: 0 14px 26px rgba(0, 40, 85, 0.24);
+    }
+
+    .slot-1 .podium-pedestal {
+      min-height: 156px;
+      background: linear-gradient(180deg, var(--bri-orange) 0%, #c84b08 100%);
+    }
+
+    .slot-2 .podium-pedestal {
+      min-height: 122px;
+      background: linear-gradient(180deg, var(--bri-azure) 0%, var(--bri-deep) 100%);
+    }
+
+    .slot-3 .podium-pedestal {
+      min-height: 98px;
+      background: linear-gradient(180deg, var(--bri-royal) 0%, var(--bri-midnight) 100%);
+    }
+
+    .podium-rank-big {
+      font-size: 2rem;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 1;
+      animation: confettiFloat 2.4s ease-out forwards;
+    }
+
     /* Foto Kandidat Besar */
     .cand-avatar {
       width: 60px;
@@ -1127,14 +1331,17 @@
       </div>
       <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
         <span class="status-pill" id="total-votes-pill">Total Suara: 0</span>
-        <button type="button" id="theme-toggle-btn" class="btn-outline btn-sm" onclick="toggleTheme()">Mode Gelap</button>
-        <button type="button" class="btn-outline btn-sm" onclick="copyVoteLink()">Salin Link Scan</button>
+        <button type="button" id="fullview-toggle-btn" class="btn-bri btn-sm" onclick="toggleFullView()">Full View</button>
+        <span class="header-desktop-tools" style="display: inline-flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+          <button type="button" id="theme-toggle-btn" class="btn-outline btn-sm" onclick="toggleTheme()">Mode Gelap</button>
+          <button type="button" class="btn-outline btn-sm" onclick="copyVoteLink()">Salin Link Scan</button>
+        </span>
       </div>
     </div>
 
     <nav class="nav-bar" aria-label="Menu Utama Aplikasi">
       <div class="nav-inner">
-        <button type="button" id="tab-btn-scan" class="nav-btn nav-scan-highlight active" onclick="switchTab('scan')">
+        <button type="button" id="tab-btn-scan" data-voter-hide="true" class="nav-btn nav-scan-highlight active" onclick="switchTab('scan')">
           1. Scan Barcode / QR
         </button>
         <button type="button" id="tab-btn-hasil" class="nav-btn" onclick="switchTab('hasil')">
@@ -1143,14 +1350,26 @@
         <button type="button" id="tab-btn-vote" class="nav-btn" onclick="switchTab('vote')">
           3. Pilih Kandidat
         </button>
-        <button type="button" id="tab-btn-kelola" class="nav-btn" onclick="switchTab('kelola')">
-          4. Kelola Kandidat &amp; Foto
+        <button type="button" id="tab-btn-selesai" data-voter-hide="true" class="nav-btn" onclick="finishPollingPodium()">
+          4. Selesai Polling (Podium)
+        </button>
+        <button type="button" id="tab-btn-kelola" data-voter-hide="true" class="nav-btn" onclick="switchTab('kelola')">
+          5. Kelola Kandidat &amp; Foto
         </button>
       </div>
     </nav>
   </header>
 
   <main class="container">
+    <div id="fullview-exit-bar" class="fullview-exit-bar">
+      <div>
+        <strong>MODE FULL VIEW AKTIF</strong> • Tampilan presentasi layar penuh BRI Artha Gading
+      </div>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Selesai Polling (Podium)</button>
+        <button type="button" class="btn-outline btn-sm" onclick="toggleFullView()">Keluar Full View</button>
+      </div>
+    </div>
     <!-- MENU 1: SCAN BARCODE / QR CODE -->
     <section id="section-scan" class="anim-enter">
       <div class="card scan-hero-card">
@@ -1235,9 +1454,12 @@
             <p class="card-subtitle">Satu bagan terpadu dengan foto besar, bar animasi real-time, dan tombol pop-up pesan pemilih per calon</p>
           </div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-            <button type="button" class="btn-outline btn-sm" onclick="switchTab('scan')">Tampilkan QR Scan</button>
-            <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
-            <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
+            <button type="button" class="btn-orange btn-sm" onclick="finishPollingPodium()">Selesai Polling (Podium)</button>
+            <span class="hasil-admin-actions" style="display: inline-flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn-outline btn-sm" onclick="switchTab('scan')">Tampilkan QR Scan</button>
+              <button type="button" class="btn-outline btn-sm" onclick="exportRankingCSV()">Unduh CSV</button>
+              <button type="button" class="btn-danger-soft btn-sm" onclick="resetAllVotes()">Reset Suara</button>
+            </span>
           </div>
         </div>
 
@@ -1300,7 +1522,27 @@
       </div>
     </section>
 
-    <!-- MENU 4: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
+    <!-- MENU SELESAI POLLING: BAGAN PODIUM PERINGKAT 1, 2, 3 ALA KAHOOT -->
+    <section id="section-selesai" class="hidden">
+      <div class="card anim-enter" style="border-top: 5px solid var(--bri-orange);">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Polling Selesai • Podium Peringkat #1, #2 &amp; #3</h2>
+            <p class="card-subtitle">Pengumuman peringkat teratas dalam bagan podium interaktif ala Kahoot</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button type="button" class="btn-bri btn-sm" onclick="replayPodiumAnimation()">Putar Ulang Podium</button>
+            <button type="button" class="btn-outline btn-sm" onclick="switchTab('hasil')">Kembali ke Hasil</button>
+          </div>
+        </div>
+
+        <div id="podium-stage" class="podium-stage">
+          <div id="podium-container" class="podium-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MENU 5: KELOLA KANDIDAT, FOTO PESERTA & KONEKSI ONLINE -->
     <section id="section-kelola" class="hidden" style="display: flex; flex-direction: column; gap: 22px;">
       <div class="card anim-enter">
         <div class="card-header">
@@ -1520,14 +1762,116 @@
       }
     }
 
+    let isFullView = false;
+
+    function toggleFullView(forceState) {
+      isFullView = typeof forceState === "boolean" ? forceState : !isFullView;
+      document.body.classList.toggle("full-view-mode", isFullView);
+      const btn = document.getElementById("fullview-toggle-btn");
+      if (btn) {
+        btn.textContent = isFullView ? "Keluar Full View" : "Full View";
+      }
+      showToast(isFullView ? "Mode Full View aktif." : "Keluar dari Mode Full View.");
+    }
+
+    function applyVoterMobileRestriction(modeFromUrl) {
+      const isMobileDevice = window.matchMedia("(max-width: 768px)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+      const isVoterSession = modeFromUrl === "vote" || isMobileDevice;
+      document.body.classList.toggle("voter-mobile-mode", Boolean(isVoterSession));
+    }
+
     function switchTab(tabName) {
-      const tabs = ["scan", "hasil", "vote", "kelola"];
+      if (document.body.classList.contains("voter-mobile-mode") && tabName !== "vote" && tabName !== "hasil") {
+        tabName = "vote";
+      }
+      const tabs = ["scan", "hasil", "vote", "selesai", "kelola"];
       tabs.forEach(t => {
         const sec = document.getElementById(`section-${t}`);
         const btn = document.getElementById(`tab-btn-${t}`);
         if (sec) sec.classList.toggle("hidden", t !== tabName);
         if (btn) btn.classList.toggle("active", t === tabName);
       });
+      if (tabName === "selesai") {
+        renderPodiumStage();
+      }
+    }
+
+    function finishPollingPodium() {
+      if (document.body.classList.contains("voter-mobile-mode")) {
+        switchTab("hasil");
+        return;
+      }
+      switchTab("selesai");
+      renderPodiumStage();
+      spawnPodiumConfetti();
+      showToast("Polling selesai! Menampilkan Podium Peringkat #1, #2 & #3.");
+    }
+
+    function replayPodiumAnimation() {
+      renderPodiumStage();
+      spawnPodiumConfetti();
+    }
+
+    function spawnPodiumConfetti() {
+      const stage = document.getElementById("podium-stage");
+      if (!stage) return;
+      stage.querySelectorAll(".confetti-piece").forEach(el => el.remove());
+      const colors = ["#f37021", "#00b4f0", "#00529c", "#ffb800", "#2dd4bf"];
+      for (let i = 0; i < 24; i++) {
+        const piece = document.createElement("span");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 96 + 2}%`;
+        piece.style.background = colors[i % colors.length];
+        piece.style.animationDelay = `${(Math.random() * 0.45).toFixed(2)}s`;
+        stage.appendChild(piece);
+      }
+    }
+
+    function renderPodiumStage() {
+      const container = document.getElementById("podium-container");
+      if (!container) return;
+      const sorted = getSortedCandidates();
+      const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
+
+      if (sorted.length === 0) {
+        container.innerHTML = `<div class="empty-state" style="grid-column: 1 / -1;">Belum ada kandidat untuk ditampilkan di podium.</div>`;
+        return;
+      }
+
+      const first = sorted[0] || null;
+      const second = sorted[1] || null;
+      const third = sorted[2] || null;
+
+      // Urutan ala Kahoot: Juara 2 (kiri), Juara 1 (tengah tertinggi), Juara 3 (kanan)
+      const slots = [
+        { rank: 2, slotClass: "slot-2", medal: "Peringkat #2", cand: second },
+        { rank: 1, slotClass: "slot-1", medal: "Juara #1 • Podium Utama", cand: first },
+        { rank: 3, slotClass: "slot-3", medal: "Peringkat #3", cand: third }
+      ].filter(item => Boolean(item.cand));
+
+      container.innerHTML = slots.map(item => {
+        const votes = Number(item.cand.votes) || 0;
+        const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
+        const msgCount = getMessagesForCandidate(item.cand.id).length;
+        return `
+          <div class="podium-slot ${item.slotClass}">
+            <div class="podium-contender">
+              <span class="podium-medal">${item.medal}</span>
+              ${getAvatarHtml(item.cand, "cand-avatar-rank-big")}
+              <div class="podium-name">${escapeHtml(item.cand.name)}</div>
+              <div class="rank-role">${escapeHtml(item.cand.unit || "Kandidat")}</div>
+              <div class="podium-score-pill">${votes} Suara • ${pct}%</div>
+              <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${escapeHtml(item.cand.id)}')">
+                Baca Pesan Pemilih (${msgCount})
+              </button>
+            </div>
+            <div class="podium-pedestal">
+              <span class="podium-rank-big">#${item.rank}</span>
+              <span style="font-size: 0.78rem; opacity: 0.92;">${votes} Suara</span>
+            </div>
+          </div>
+        `;
+      }).join("");
     }
 
     function checkUrlParams() {
@@ -1541,11 +1885,14 @@
       }
 
       document.getElementById("firebase-db-url").value = firebaseDbUrl;
+      applyVoterMobileRestriction(modeFromUrl);
 
-      if (modeFromUrl === "vote") {
+      if (modeFromUrl === "vote" || document.body.classList.contains("voter-mobile-mode")) {
         switchTab("vote");
       } else if (modeFromUrl === "hasil") {
         switchTab("hasil");
+      } else if (modeFromUrl === "selesai") {
+        switchTab("selesai");
       } else {
         switchTab("scan");
       }
@@ -2025,7 +2372,7 @@
                 </div>
                 <div class="rank-actions-row">
                   <button type="button" class="btn-orange btn-sm" onclick="openCandidateMessagesModal('${escapeHtml(cand.id)}')">
-                    Pesan Pemilih (${msgCount})
+                    Baca Pesan Pemilih (${msgCount})
                   </button>
                   <button type="button" class="btn-outline btn-sm" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${escapeHtml(cand.id)}', false, '')">+1</button>
                 </div>
@@ -2107,6 +2454,9 @@
       renderRankingBoard();
       renderVoteState();
       renderManageList();
+      if (!document.getElementById("section-selesai")?.classList.contains("hidden")) {
+        renderPodiumStage();
+      }
     }
 
     let toastTimer = null;
