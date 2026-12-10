@@ -219,11 +219,13 @@
     .nav-inner {
       max-width: 1260px;
       margin: 0 auto;
-      padding: 6px 20px 0;
+      padding: 6px 16px 0;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 8px;
+      position: relative;
+      z-index: 2;
     }
 
     .nav-btn {
@@ -920,8 +922,17 @@
     }
 
     body.full-view-mode .ranking-list {
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      align-items: stretch;
       gap: 10px;
+      overflow-x: auto;
+    }
+
+    body.full-view-mode .rank-item {
+      flex: 1 1 0;
+      min-width: 150px;
     }
 
     body.full-view-mode .rank-item {
@@ -1227,23 +1238,33 @@
     }
 
     .ranking-list {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
-      gap: 16px;
+      display: flex;
+      flex-direction: row;
+      flex-wrap: nowrap;
       align-items: stretch;
+      justify-content: flex-start;
+      gap: 12px;
+      width: 100%;
+      overflow-x: auto;
+      overflow-y: hidden;
+      padding: 4px 2px 10px;
+      scroll-behavior: smooth;
     }
 
     .rank-item {
+      flex: 1 1 0;
+      min-width: 165px;
+      max-width: none;
       background: var(--bg-tint);
       border: 1px solid var(--border-soft);
       border-radius: 20px;
-      padding: 18px 16px;
+      padding: 16px 12px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
       text-align: center;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.24s ease, border-color 0.24s ease, box-shadow 0.24s ease;
     }
 
@@ -2235,22 +2256,30 @@
     }
 
     function applyVoterMobileRestriction(modeFromUrl) {
-      const isMobileDevice = window.matchMedia("(max-width: 768px)").matches || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
-      const isVoterSession = modeFromUrl === "vote" || isMobileDevice;
-      document.body.classList.toggle("voter-mobile-mode", Boolean(isVoterSession));
+      // Hanya aktifkan mode pemilih ketat jika parameter ?mode=voter_lock diberikan
+      const isStrictVoterLock = modeFromUrl === "voter_lock";
+      document.body.classList.toggle("voter-mobile-mode", Boolean(isStrictVoterLock));
     }
 
     function switchTab(tabName) {
+      const tabs = ["scan", "hasil", "vote", "selesai", "kelola"];
+      if (!tabs.includes(tabName)) tabName = "scan";
+
       if (document.body.classList.contains("voter-mobile-mode") && tabName !== "vote" && tabName !== "hasil") {
         tabName = "vote";
       }
-      const tabs = ["scan", "hasil", "vote", "selesai", "kelola"];
+
       tabs.forEach(t => {
         const sec = document.getElementById(`section-${t}`);
         const btn = document.getElementById(`tab-btn-${t}`);
-        if (sec) sec.classList.toggle("hidden", t !== tabName);
-        if (btn) btn.classList.toggle("active", t === tabName);
+        if (sec) {
+          sec.classList.toggle("hidden", t !== tabName);
+        }
+        if (btn) {
+          btn.classList.toggle("active", t === tabName);
+        }
       });
+
       if (tabName === "selesai") {
         renderPodiumStage();
       }
@@ -2425,7 +2454,7 @@
       document.getElementById("firebase-db-url").value = firebaseDbUrl;
       applyVoterMobileRestriction(modeFromUrl);
 
-      if (modeFromUrl === "vote" || document.body.classList.contains("voter-mobile-mode")) {
+      if (modeFromUrl === "vote" || modeFromUrl === "voter_lock") {
         switchTab("vote");
       } else if (modeFromUrl === "hasil") {
         switchTab("hasil");
