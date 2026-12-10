@@ -230,6 +230,14 @@
     .nav-bar {
       background: var(--bg-nav);
       border-top: 1px solid var(--border-soft);
+      position: relative;
+      z-index: 55;
+      pointer-events: auto;
+    }
+
+    .nav-bar button {
+      pointer-events: auto;
+      cursor: pointer;
     }
 
     .nav-inner {
@@ -384,11 +392,25 @@
       font-size: 0.78rem;
     }
 
+    /* Mode Khusus Pemilih via Scan QR: Hanya Voting Saja Tanpa Menu / Fitur Lain */
+    body.voter-mobile-mode .nav-bar,
     body.voter-mobile-mode .nav-btn[data-voter-hide="true"],
     body.voter-mobile-mode .header-desktop-tools,
     body.voter-mobile-mode .hasil-admin-actions,
-    body.voter-mobile-mode #fullview-toggle-btn {
+    body.voter-mobile-mode #fullview-toggle-btn,
+    body.voter-mobile-mode .qr-compact-panel,
+    body.voter-mobile-mode #music-toggle-btn,
+    body.voter-mobile-mode #already-voted-banner button,
+    body.voter-mobile-mode .pick-mini-actions {
       display: none !important;
+    }
+
+    body.voter-mobile-mode .vote-merged-grid {
+      grid-template-columns: 1fr;
+    }
+
+    body.voter-mobile-mode .candidate-pick-card {
+      cursor: pointer;
     }
 
     body.full-view-mode header {
@@ -427,8 +449,6 @@
       display: flex;
     }
 
-
-    /* Hitungan Mundur 3 - 2 - 1 Sebelum Hasil Podium */
     @keyframes countdownPop {
       0% {
         opacity: 0;
@@ -533,7 +553,6 @@
       transition: opacity 0.35s ease;
     }
 
-    /* Podium & Hasil Podium */
     @keyframes podiumRise {
       0% {
         opacity: 1;
@@ -1120,7 +1139,6 @@
     .podium-cheek.left { left: 10px; }
     .podium-cheek.right { right: 10px; }
 
-    /* Penggeser & Penyesuai Foto Kandidat */
     .cropper-stage {
       position: relative;
       width: 240px;
@@ -1331,7 +1349,6 @@
       animation: shineBar 2.5s infinite;
     }
 
-    /* POP-UP MODAL & SLIDE PROFIL KANDIDAT */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -1367,9 +1384,9 @@
 
     .profile-slide-panel {
       width: 100%;
-      max-width: 520px;
+      max-width: 580px;
       height: auto;
-      max-height: 88vh;
+      max-height: 92vh;
       background: var(--bg-card);
       border: 1px solid var(--border-bri);
       border-top: 5px solid var(--bri-orange);
@@ -1399,24 +1416,35 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      gap: 10px;
+      gap: 12px;
       position: relative;
     }
 
     .profile-slide-avatar {
-      width: 124px;
-      height: 124px;
+      width: 240px;
+      height: 240px;
       border-radius: 28px;
       object-fit: cover;
+      object-position: top center;
       border: 4px solid #ffffff;
       background: linear-gradient(135deg, var(--bri-orange), var(--bri-cyan));
       color: #ffffff;
-      font-size: 2.2rem;
+      font-size: 3.4rem;
       font-weight: 900;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.42);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    @media (max-width: 520px) {
+      .profile-slide-avatar {
+        width: 196px;
+        height: 196px;
+        border-radius: 24px;
+        font-size: 2.8rem;
+      }
     }
 
     .profile-metrics-row {
@@ -1486,7 +1514,6 @@
       line-height: 1.48;
     }
 
-    /* GABUNGAN MENU QR CODE + DAFTAR PILIH KANDIDAT */
     .vote-merged-shell {
       max-width: 1460px;
       margin: 0 auto;
@@ -2082,13 +2109,13 @@
       </div>
     </div>
 
-    <!-- MENU 1: SCAN QR CODE + PILIH KANDIDAT (TANPA MENU RINGKASAN DI BAWAH BARCODE) -->
+    <!-- MENU 1: SCAN QR CODE + PILIH KANDIDAT -->
     <section id="section-vote" class="vote-merged-shell anim-enter">
       <div class="card" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
           <div>
             <h1 class="card-title" style="font-size: 1.16rem;">Pilih Kandidat &amp; Scan QR BRI</h1>
-            <p class="card-subtitle">Klik foto atau nama kandidat untuk membuka slide profil, atau ketuk kartu untuk memilih</p>
+            <p class="card-subtitle">Ketuk kartu kandidat lalu klik Kirim Pilihan untuk memberikan suara Anda</p>
           </div>
           <div style="display: flex; gap: 6px; flex-wrap: wrap; align-items: center;">
             <span class="hasil-admin-actions" style="display: inline-flex; gap: 6px; flex-wrap: wrap;">
@@ -2100,9 +2127,8 @@
         </div>
 
         <div class="vote-merged-grid">
-          <!-- Kolom Kiri: QR Code Saja (Statistik dipindah ke Hasil Podium) -->
           <aside class="qr-compact-panel" aria-label="QR Code Voting">
-            <span class="qr-caption-pill" style="font-size: 0.72rem; padding: 5px 12px;">SCAN QR DARI KAMERA HP UNTUK MELAKUKAN VOTTING</span>
+            <span class="qr-caption-pill" style="font-size: 0.72rem; padding: 5px 12px;">SCAN QR DARI KAMERA HP UNTUK MELAKUKAN VOTING</span>
             <div class="qr-compact-frame">
               <div class="laser-line"></div>
               <img id="qr-image" alt="QR Code Scan Voting BRI" src="" />
@@ -2111,7 +2137,6 @@
             <button type="button" class="btn-bri btn-sm" style="width: 100%;" onclick="copyVoteLink()">Salin Link Voting</button>
           </aside>
 
-          <!-- Kolom Kanan: Kartu Kandidat + Kirim Pilihan -->
           <div class="candidates-compact-panel">
             <div id="already-voted-banner" class="alert-box is-success hidden">
               Pilihan Anda dari perangkat ini sudah berhasil dikirim. Terima kasih atas partisipasinya!
@@ -2121,7 +2146,7 @@
             </div>
 
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
-              <label style="margin: 0;">Ketuk Kartu untuk Memilih • Klik Foto/Nama untuk Slide Profil:</label>
+              <label style="margin: 0;">Ketuk Kartu Kandidat untuk Memilih:</label>
               <span class="status-pill is-online" style="font-size: 0.7rem; padding: 3px 10px;">Live Update Otomatis</span>
             </div>
             <div id="candidate-pick-container" class="candidate-pick-grid-compact"></div>
@@ -2136,7 +2161,7 @@
       </div>
     </section>
 
-    <!-- MENU 2: HASIL PODIUM (TERMASUK RINGKASAN TOTAL SUARA, PERINGKAT #1, SUARA TERTINGGI & KANDIDAT) -->
+    <!-- MENU 2: HASIL PODIUM -->
     <section id="section-selesai" class="hidden">
       <div class="card anim-enter" style="border-top: 5px solid var(--bri-orange);">
         <div class="card-header">
@@ -2150,7 +2175,6 @@
           </div>
         </div>
 
-        <!-- Ringkasan Statistik Dipindahkan ke Hasil Podium -->
         <div class="podium-stats-strip" aria-label="Ringkasan Hasil Polling">
           <div class="podium-stat-box">
             <div class="stat-label">Total Suara</div>
@@ -2225,7 +2249,6 @@
     </section>
   </main>
 
-  <!-- SLIDE PROFIL KANDIDAT (MUNCUL SAAT FOTO ATAU KANDIDAT DIKLIK) -->
   <div id="candidate-profile-slide-modal" class="modal-backdrop slide-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="slide-profile-name" onclick="handleProfileSlideBackdropClick(event)">
     <aside id="profile-slide-panel" class="profile-slide-panel">
       <div class="profile-hero-banner">
@@ -2276,7 +2299,6 @@
     </aside>
   </div>
 
-  <!-- POP-UP MODAL PESAN PEMILIH UNTUK CALON -->
   <div id="candidate-message-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-cand-title" onclick="handleModalBackdropClick(event)">
     <div class="modal-panel">
       <div class="modal-head">
@@ -2293,7 +2315,6 @@
     </div>
   </div>
 
-  <!-- POP-UP MODAL EDIT KANDIDAT -->
   <div id="edit-candidate-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="edit-cand-modal-title" onclick="handleEditModalBackdropClick(event)">
     <div class="modal-panel" style="border-top-color: var(--bri-azure);">
       <div class="modal-head">
@@ -2341,7 +2362,6 @@
     </div>
   </div>
 
-  <!-- POP-UP MODAL GESER & SESUAIKAN FOTO AGAR TIDAK TERPOTONG -->
   <div id="photo-adjust-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="photo-adjust-title" onclick="handlePhotoAdjustBackdrop(event)">
     <div class="modal-panel" style="border-top-color: var(--bri-cyan); max-width: 460px;">
       <div class="modal-head">
@@ -2419,6 +2439,10 @@
     let activeModalCandidateId = null;
     let activeProfileSlideId = null;
 
+    function isVoterLockMode() {
+      return document.body.classList.contains("voter-mobile-mode");
+    }
+
     function applyTheme(theme) {
       const safeTheme = theme === "dark" ? "dark" : "light";
       document.documentElement.setAttribute("data-theme", safeTheme);
@@ -2459,8 +2483,14 @@
       return `<div class="profile-slide-avatar" aria-label="Foto ${safeName}">${initials}</div>`;
     }
 
-    // --- SLIDE PROFIL KANDIDAT ---
     function openCandidateProfileSlide(candidateId, direction = "next") {
+      if (isVoterLockMode()) {
+        if (candidateId && localStorage.getItem(VOTED_DEVICE_KEY) !== "1") {
+          selectCandidate(candidateId);
+        }
+        return;
+      }
+
       const sorted = getSortedCandidates();
       const target = sorted.find(c => c.id === candidateId) || sorted[0];
       if (!target) return;
@@ -2565,7 +2595,6 @@
       }
     }
 
-    // --- PENYESUAI / PENGESER FOTO (PAN & ZOOM) ---
     let cropperState = {
       rawSrc: "",
       natW: 1,
@@ -2854,7 +2883,6 @@
       }
     }
 
-    // --- MUSIK BACKSOUND ELEGAN ---
     const backsoundEngine = {
       ctx: null,
       masterGain: null,
@@ -2943,6 +2971,7 @@
     }
 
     function toggleBacksoundMusic() {
+      if (isVoterLockMode()) return;
       const btn = document.getElementById("music-toggle-btn");
       if (!backsoundEngine.isPlaying) {
         if (!ensureAudioContext()) {
@@ -2972,7 +3001,7 @@
 
     function getVotePageUrl() {
       const url = new URL(window.location.href);
-      url.searchParams.set("mode", "vote");
+      url.searchParams.set("mode", "voter_lock");
       if (firebaseDbUrl) {
         url.searchParams.set("db", firebaseDbUrl);
       }
@@ -2994,6 +3023,7 @@
     let isFullView = false;
 
     function toggleFullView(forceState) {
+      if (isVoterLockMode()) return;
       isFullView = typeof forceState === "boolean" ? forceState : !isFullView;
       document.body.classList.toggle("full-view-mode", isFullView);
       const btn = document.getElementById("fullview-toggle-btn");
@@ -3006,35 +3036,50 @@
     function applyVoterMobileRestriction(modeFromUrl) {
       const isStrictVoterLock = modeFromUrl === "voter_lock";
       document.body.classList.toggle("voter-mobile-mode", Boolean(isStrictVoterLock));
+      if (isStrictVoterLock) {
+        closeCandidateProfileSlide();
+        closeCandidateMessagesModal();
+        closeEditCandidateModal();
+        closePhotoAdjusterModal();
+        switchTab("vote");
+      }
     }
 
     function switchTab(tabName) {
-      if (tabName === "scan" || tabName === "hasil") tabName = "vote";
-      const tabs = ["vote", "selesai", "kelola"];
-      if (!tabs.includes(tabName)) tabName = "vote";
+      try {
+        if (tabName === "scan" || tabName === "hasil") tabName = "vote";
+        const tabs = ["vote", "selesai", "kelola"];
+        if (!tabs.includes(tabName)) tabName = "vote";
 
-      if (document.body.classList.contains("voter-mobile-mode") && tabName !== "vote") {
-        tabName = "vote";
-      }
-
-      tabs.forEach(t => {
-        const sec = document.getElementById(`section-${t}`);
-        const btn = document.getElementById(`tab-btn-${t}`);
-        if (sec) {
-          sec.classList.toggle("hidden", t !== tabName);
+        if (isVoterLockMode() && tabName !== "vote") {
+          tabName = "vote";
         }
-        if (btn) {
-          btn.classList.toggle("active", t === tabName);
-        }
-      });
 
-      if (tabName === "selesai") {
-        renderPodiumStage();
+        tabs.forEach(t => {
+          const sec = document.getElementById(`section-${t}`);
+          const btn = document.getElementById(`tab-btn-${t}`);
+          if (sec) {
+            if (t === tabName) {
+              sec.classList.remove("hidden");
+              sec.style.display = (t === "kelola") ? "flex" : "";
+            } else {
+              sec.classList.add("hidden");
+              sec.style.display = "none";
+            }
+          }
+          if (btn) {
+            btn.classList.toggle("active", t === tabName);
+          }
+        });
+
+        if (tabName === "selesai" && !isVoterLockMode()) {
+          renderPodiumStage();
+        }
+      } catch (err) {
+        console.error("switchTab error:", err);
       }
     }
 
-
-    // --- EFEK SUARA DRUM ROLL & FANFARE MERIAH ---
     let podiumCountdownTimer = null;
     let podiumCountdownToken = 0;
 
@@ -3043,7 +3088,6 @@
       const ctx = backsoundEngine.ctx;
       const now = ctx.currentTime;
 
-      // Snare / tom roll burst pendek
       const bufferSize = Math.floor(ctx.sampleRate * 0.14);
       const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
       const output = noiseBuffer.getChannelData(0);
@@ -3068,7 +3112,6 @@
       noiseGain.connect(backsoundEngine.masterGain);
       whiteNoise.start(now);
 
-      // Kick / floor tom punch saat angka 3, 2, 1 muncul
       const tomOsc = ctx.createOscillator();
       const tomGain = ctx.createGain();
       tomOsc.type = "sine";
@@ -3090,7 +3133,6 @@
       const ctx = backsoundEngine.ctx;
       const now = ctx.currentTime;
 
-      // Pola pukulan drum meriah (boom - ta - boom-boom - crash)
       const drumHits = [
         { offset: 0.00, pitch: 120, gain: 0.9 },
         { offset: 0.14, pitch: 150, gain: 0.7 },
@@ -3116,7 +3158,6 @@
         osc.stop(t + 0.32);
       });
 
-      // Cymbal / splash meriah saat hasil podium meledak muncul
       const crashLen = Math.floor(ctx.sampleRate * 0.95);
       const crashBuffer = ctx.createBuffer(1, crashLen, ctx.sampleRate);
       const crashData = crashBuffer.getChannelData(0);
@@ -3140,7 +3181,6 @@
       crashGain.connect(backsoundEngine.masterGain);
       crashSrc.start(now + 0.52);
 
-      // Akor brass / synth meriah pembuka podium
       const fanfareNotes = [523.25, 659.25, 783.99, 1046.50];
       fanfareNotes.forEach((freq, idx) => {
         const t = now + 0.54 + idx * 0.06;
@@ -3165,21 +3205,8 @@
       });
     }
 
-    function clearPodiumCountdownOverlay() {
-      clearTimeout(podiumCountdownTimer);
-      podiumCountdownTimer = null;
-      const stage = document.getElementById("podium-stage");
-      const grid = document.getElementById("podium-container");
-      if (stage) {
-        stage.querySelectorAll(".podium-countdown-overlay").forEach(el => el.remove());
-      }
-      if (grid) {
-        grid.classList.remove("is-countdown-hidden");
-        grid.classList.add("is-revealed");
-      }
-    }
-
     function startPodiumCountdownThenReveal(withCelebrationSound = true) {
+      if (isVoterLockMode()) return;
       const stage = document.getElementById("podium-stage");
       const grid = document.getElementById("podium-container");
       if (!stage || !grid) {
@@ -3243,7 +3270,7 @@
     }
 
     function finishPollingPodium() {
-      if (document.body.classList.contains("voter-mobile-mode")) {
+      if (isVoterLockMode()) {
         switchTab("vote");
         return;
       }
@@ -3253,12 +3280,14 @@
     }
 
     function replayPodiumAnimation() {
+      if (isVoterLockMode()) return;
       startPodiumCountdownThenReveal(true);
     }
 
     let podiumConfettiInterval = null;
 
     function spawnFireworksAndConfetti() {
+      if (isVoterLockMode()) return;
       const stage = document.getElementById("podium-stage");
       if (!stage) return;
 
@@ -3330,6 +3359,7 @@
     }
 
     function renderPodiumStage() {
+      if (isVoterLockMode()) return;
       const container = document.getElementById("podium-container");
       if (!container) return;
       const sorted = getSortedCandidates();
@@ -3414,7 +3444,9 @@
       document.getElementById("firebase-db-url").value = firebaseDbUrl;
       applyVoterMobileRestriction(modeFromUrl);
 
-      if (modeFromUrl === "hasil") {
+      if (modeFromUrl === "voter_lock") {
+        switchTab("vote");
+      } else if (modeFromUrl === "hasil") {
         switchTab("hasil");
       } else if (modeFromUrl === "selesai") {
         switchTab("selesai");
@@ -3483,10 +3515,10 @@
 
         updateConnectionBadge(true);
         renderAll();
-        if (activeModalCandidateId) {
+        if (activeModalCandidateId && !isVoterLockMode()) {
           renderCandidateMessagesModalContent(activeModalCandidateId);
         }
-        if (activeProfileSlideId) {
+        if (activeProfileSlideId && !isVoterLockMode()) {
           renderCandidateProfileSlideContent(activeProfileSlideId);
         }
       } catch (err) {
@@ -3548,6 +3580,7 @@
     }
 
     function openCandidateMessagesModal(candidateId) {
+      if (isVoterLockMode()) return;
       activeModalCandidateId = candidateId;
       renderCandidateMessagesModalContent(candidateId);
       const modal = document.getElementById("candidate-message-modal");
@@ -3686,7 +3719,7 @@
         selectedCandidateId = null;
         if (messageInput) messageInput.value = "";
         renderVoteState();
-        showToast("Pilihan & pesan Anda berhasil terkirim! Peringkat langsung diperbarui.");
+        showToast("Pilihan Anda berhasil terkirim! Terima kasih.");
         switchTab("vote");
       } catch (err) {
         showToast("Gagal mengirim suara. Periksa koneksi internet Anda.");
@@ -3697,6 +3730,7 @@
     }
 
     function allowRevoteOnDevice() {
+      if (isVoterLockMode()) return;
       localStorage.removeItem(VOTED_DEVICE_KEY);
       renderVoteState();
       showToast("Form pemilihan dibuka kembali untuk perangkat ini.");
@@ -3704,6 +3738,7 @@
 
     async function addCandidate(event) {
       event.preventDefault();
+      if (isVoterLockMode()) return;
       const nameInput = document.getElementById("new-cand-name");
       const unitInput = document.getElementById("new-cand-unit");
       const fileInput = document.getElementById("new-cand-photo-file");
@@ -3745,6 +3780,7 @@
     }
 
     async function deleteCandidate(id) {
+      if (isVoterLockMode()) return;
       candidates = candidates.filter(c => c.id !== id);
       if (selectedCandidateId === id) selectedCandidateId = null;
       if (activeProfileSlideId === id) closeCandidateProfileSlide();
@@ -3759,6 +3795,7 @@
     }
 
     async function resetAllVotes() {
+      if (isVoterLockMode()) return;
       candidates = candidates.map((c, idx) => ({
         ...c,
         votes: 0,
@@ -3779,6 +3816,7 @@
     }
 
     async function saveFirebaseUrl() {
+      if (isVoterLockMode()) return;
       const rawUrl = document.getElementById("firebase-db-url").value.trim().replace(/\/+$/, "");
       if (!rawUrl || !rawUrl.startsWith("https://")) {
         showToast("Masukkan URL Firebase yang valid (diawali https://).");
@@ -3792,6 +3830,7 @@
     }
 
     function clearFirebaseUrl() {
+      if (isVoterLockMode()) return;
       firebaseDbUrl = "";
       localStorage.removeItem(FIREBASE_URL_KEY);
       document.getElementById("firebase-db-url").value = "";
@@ -3803,13 +3842,14 @@
     function copyVoteLink() {
       const link = getVotePageUrl();
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(link).then(() => showToast("Link halaman scan disalin!"));
+        navigator.clipboard.writeText(link).then(() => showToast("Link halaman voting disalin!"));
       } else {
         showToast(link);
       }
     }
 
     function exportRankingCSV() {
+      if (isVoterLockMode()) return;
       const sorted = getSortedCandidates();
       if (sorted.length === 0) return;
 
@@ -3828,7 +3868,7 @@
         ]);
       });
 
-      const csv = "\uFEFF" + rows.map(r => r.join(",")).join("\n");
+      const csv = "﻿" + rows.map(r => r.join(",")).join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -3880,6 +3920,7 @@
       const container = document.getElementById("candidate-pick-container");
       if (!container) return;
       const alreadyVoted = localStorage.getItem(VOTED_DEVICE_KEY) === "1";
+      const voterLock = isVoterLockMode();
       const sorted = getSortedCandidates();
       const totalVotes = sorted.reduce((sum, c) => sum + (Number(c.votes) || 0), 0);
 
@@ -3893,7 +3934,7 @@
         const votes = Number(cand.votes) || 0;
         const pct = totalVotes > 0 ? Math.round((votes / totalVotes) * 100) : 0;
         const isSelected = selectedCandidateId === cand.id;
-        const rankClass = rank <= 3 && totalVotes > 0 ? `is-rank-${rank}` : "";
+        const rankClass = rank <= 3 && totalVotes > 0 && !voterLock ? `is-rank-${rank}` : "";
         const updatedClass = lastUpdatedCandidateId === cand.id ? "just-updated" : "";
         const msgCount = getMessagesForCandidate(cand.id).length;
         const safeId = escapeHtml(cand.id);
@@ -3908,16 +3949,17 @@
             onclick="${alreadyVoted ? "" : `selectCandidate('${safeId}')`}"
             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();${alreadyVoted ? "" : `selectCandidate('${safeId}')`}}"
           >
-            <span class="pick-rank-pill">#${rank}${rank === 1 && totalVotes > 0 ? " Unggul" : ""}</span>
+            ${voterLock ? "" : `<span class="pick-rank-pill">#${rank}${rank === 1 && totalVotes > 0 ? " Unggul" : ""}</span>`}
             <span class="pick-check-badge">${isSelected ? "✓" : ""}</span>
             <div class="candidate-pick-card-top">
-              <div onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" style="display: inline-flex; flex-shrink: 0;">
+              <div onclick="event.stopPropagation(); ${voterLock ? (alreadyVoted ? "" : `selectCandidate('${safeId}')`) : `openCandidateProfileSlide('${safeId}', 'next')`}" style="display: inline-flex; flex-shrink: 0;">
                 ${getAvatarHtml(cand, "cand-avatar-pick cand-avatar-clickable")}
               </div>
               <div class="candidate-pick-card-body">
-                <span class="pick-name" onclick="event.stopPropagation(); openCandidateProfileSlide('${safeId}', 'next');" title="Klik untuk melihat Slide Profil">${escapeHtml(cand.name)}</span>
+                <span class="pick-name" onclick="event.stopPropagation(); ${voterLock ? (alreadyVoted ? "" : `selectCandidate('${safeId}')`) : `openCandidateProfileSlide('${safeId}', 'next')`}">${escapeHtml(cand.name)}</span>
                 <span class="pick-sub">${escapeHtml(cand.unit || "Kandidat")}</span>
 
+                ${voterLock ? "" : `
                 <div class="pick-realtime-bar-wrap">
                   <div class="pick-realtime-numbers">
                     <span class="pick-realtime-votes">${votes} Suara</span>
@@ -3938,7 +3980,7 @@
                   <button type="button" class="btn-outline pick-mini-btn hasil-admin-actions" title="Tambah 1 suara cepat" onclick="addVoteToCandidate('${safeId}', false, '')">
                     +1
                   </button>
-                </div>
+                </div>`}
               </div>
             </div>
           </div>
@@ -4000,6 +4042,7 @@
     }
 
     function openEditCandidateModal(candidateId) {
+      if (isVoterLockMode()) return;
       const cand = candidates.find(c => c.id === candidateId);
       if (!cand) return;
       pendingEditPhotoDataUrl = cand.photo || "";
@@ -4055,6 +4098,7 @@
 
     async function saveEditedCandidate(event) {
       event.preventDefault();
+      if (isVoterLockMode()) return;
       const id = document.getElementById("edit-cand-id").value;
       const name = document.getElementById("edit-cand-name").value.trim();
       const unit = document.getElementById("edit-cand-unit").value.trim() || "Kandidat CAK";
@@ -4091,10 +4135,10 @@
       renderRankingBoard();
       renderVoteState();
       renderManageList();
-      if (!document.getElementById("section-selesai")?.classList.contains("hidden") && !document.querySelector(".podium-countdown-overlay")) {
+      if (!isVoterLockMode() && !document.getElementById("section-selesai")?.classList.contains("hidden") && !document.querySelector(".podium-countdown-overlay")) {
         renderPodiumStage();
       }
-      if (activeProfileSlideId) {
+      if (activeProfileSlideId && !isVoterLockMode()) {
         renderCandidateProfileSlideContent(activeProfileSlideId);
       }
     }
@@ -4116,7 +4160,7 @@
         closePhotoAdjusterModal();
         return;
       }
-      if (activeProfileSlideId) {
+      if (activeProfileSlideId && !isVoterLockMode()) {
         if (e.key === "ArrowLeft") {
           e.preventDefault();
           prevCandidateSlide();
@@ -4130,18 +4174,23 @@
       }
       const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
       const isEditing = tag === "input" || tag === "textarea" || tag === "select" || (e.target && e.target.isContentEditable);
-      if (!isEditing && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "f" || e.key === "F")) {
+      if (!isEditing && !isVoterLockMode() && !e.ctrlKey && !e.metaKey && !e.altKey && (e.key === "f" || e.key === "F")) {
         e.preventDefault();
         toggleFullView();
       }
     });
 
-    applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
-    loadLocalData();
-    renderAll();
-    checkUrlParams();
-    updateQrAndLinks();
-    startRealtimeLoop();
+    try {
+      applyTheme(localStorage.getItem(THEME_STORAGE_KEY) || "light");
+      loadLocalData();
+      renderAll();
+      checkUrlParams();
+      updateQrAndLinks();
+      startRealtimeLoop();
+    } catch (initErr) {
+      console.error("Init error:", initErr);
+      switchTab("vote");
+    }
   </script>
 </body>
 </html>
