@@ -1657,23 +1657,40 @@
     }
 
     body.voter-mobile-mode #mobile-db-wait-overlay {
-      position: absolute;
+      /* Tampilkan sebagai layar tunggu penuh agar tidak ikut memanjang
+         mengikuti tinggi daftar kandidat di HP. */
+      position: fixed;
       inset: 0;
-      z-index: 30;
-      min-height: 300px;
+      z-index: 9999;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      box-sizing: border-box;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 28px 20px;
-      border: 1px solid var(--border-soft);
-      border-radius: 14px;
+      padding: max(24px, env(safe-area-inset-top)) 20px max(24px, env(safe-area-inset-bottom));
+      border: 0;
+      border-radius: 0;
       background: var(--bg-card);
       text-align: center;
+      overflow-y: auto;
     }
     #mobile-db-wait-overlay.hidden { display: none !important; }
-    .mobile-db-wait-content { max-width: 340px; }
+    .mobile-db-wait-content {
+      width: 100%;
+      max-width: 340px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .mobile-db-wait-content h3 { font-size: 1.12rem; }
+    .mobile-db-wait-content p { font-size: .94rem; }
     .mobile-db-spinner {
-      width: 42px; height: 42px; margin: 0 auto 16px;
+      flex: 0 0 auto;
+      width: 46px; height: 46px; margin: 0 auto 18px;
       border: 4px solid var(--border-soft);
       border-top-color: var(--bri-orange);
       border-radius: 50%; animation: mobileDbSpin .85s linear infinite;
@@ -2331,7 +2348,8 @@
               </div>
             </div>
             <div id="already-voted-banner" class="alert-box is-success hidden">
-              Pilihan Anda dari perangkat ini sudah berhasil dikirim. Terima kasih atas partisipasinya!
+              <strong style="display:block; font-size:1.05rem;">Pilihan sudah disimpan</strong>
+              Terima kasih atas partisipasi Anda!
               <div style="margin-top: 8px;">
                 <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang (Untuk Uji Coba)</button>
               </div>
@@ -2357,6 +2375,7 @@
 
             <div class="voter-mobile-footer-header" aria-label="Header Voting HP">
               IT BO BRI ARTHA GADING &bull; E-Voting &amp; Polling Kandidat Real-Time
+              <div style="margin-top:5px; font-size:0.68rem; font-weight:600; opacity:0.9;">Copyright &copy; IT ARTHA GADING 2026</div>
             </div>
           </div>
         </div>
