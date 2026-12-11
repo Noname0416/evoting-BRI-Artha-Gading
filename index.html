@@ -3512,7 +3512,7 @@
       toast.textContent = msg;
       toast.classList.add("show");
       clearTimeout(toast._t);
-      toast._t = setTimeout(() => toast.classList.remove("show"), 3000);
+      toast._t = setTimeout(() => toast.classList.remove("show"), 10000);
     }
 
     function formatTimeShort(ts) {
