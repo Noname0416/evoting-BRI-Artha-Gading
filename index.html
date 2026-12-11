@@ -2347,14 +2347,13 @@
                 <p id="mobile-db-wait-message" style="margin: 0; color: var(--text-muted); line-height: 1.5;">Mohon tunggu, kami sedang menghubungkan perangkat Anda ke database voting.</p>
               </div>
             </div>
-            <div id="already-voted-banner" class="alert-box is-success hidden">
-              <strong style="display:block; font-size:1.05rem;">Pilihan sudah disimpan</strong>
-              Terima kasih atas partisipasi Anda!
-              <div style="margin-top: 8px;">
-                <button type="button" class="btn-outline btn-sm" onclick="allowRevoteOnDevice()">Izinkan Pilih Ulang (Untuk Uji Coba)</button>
-              </div>
+            <div id="already-voted-banner" class="alert-box is-success hidden" role="status" aria-live="polite">
+              <strong style="display:block; font-size:1.12rem;">Kan tadi udah Jangan dua kali dong 😄</strong>
+              <div style="margin-top:5px;">Pilihan Anda sudah tersimpan. Terima kasih atas partisipasinya!</div>
             </div>
 
+            <div id="voter-device-status" class="hidden" role="status" aria-live="polite"></div>
+            <div id="voter-selection-area" class="hidden">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
               <label style="margin: 0;">Ketuk Kartu Kandidat untuk Memilih:</label>
               <span class="status-pill is-online" style="font-size: 0.7rem; padding: 3px 10px;">Live Update Otomatis</span>
@@ -2373,6 +2372,7 @@
               </button>
             </div>
 
+            </div>
             <div class="voter-mobile-footer-header" aria-label="Header Voting HP">
               IT BO BRI ARTHA GADING &bull; E-Voting &amp; Polling Kandidat Real-Time
               <div style="margin-top:5px; font-size:0.68rem; font-weight:600; opacity:0.9;">Copyright &copy; IT ARTHA GADING 2026</div>
@@ -2763,6 +2763,7 @@
     const LOCAL_STORAGE_KEY = "kantor_qr_polling_v4";
     const LOCAL_MESSAGES_KEY = "kantor_qr_messages_v4";
     const VOTED_DEVICE_KEY = "kantor_qr_voted_flag_v4";
+    const VOTER_DEVICE_ID_KEY = "bri_evoting_device_id_v1";
     const FIREBASE_URL_KEY = "kantor_qr_firebase_url_v4";
     const THEME_STORAGE_KEY = "bri_evoting_theme_v1";
     const AUDIO_MISSION_KEY = "bri_evoting_audio_mission_v1";
@@ -2780,6 +2781,7 @@
     let voterMessages = [];
     let selectedCandidateId = null;
     let voteSubmissionInProgress = false;
+    let verifiedVoterIdHash = "";
     let pendingNewPhotoDataUrl = "";
     let firebaseDbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).replace(/\/+$/, "");
     let pollingTimer = null;
@@ -3723,10 +3725,108 @@
       showToast("Kandidat dipilih. Silakan tekan Kirim Pilihan.");
     }
 
+    async function sha256Hex(value) {
+      if (!window.crypto?.subtle || !window.TextEncoder) {
+        throw new Error("Browser tidak mendukung verifikasi aman. Silakan gunakan browser HP terbaru.");
+      }
+      const bytes = new TextEncoder().encode(value);
+      const digest = await window.crypto.subtle.digest("SHA-256", bytes);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    function getOrCreateVoterDeviceId() {
+      let id = localStorage.getItem(VOTER_DEVICE_ID_KEY);
+      if (!id) {
+        id = (window.crypto && typeof window.crypto.randomUUID === "function")
+          ? window.crypto.randomUUID()
+          : `dev_${Date.now()}_${Math.random().toString(36).slice(2)}_${Math.random().toString(36).slice(2)}`;
+        localStorage.setItem(VOTER_DEVICE_ID_KEY, id);
+      }
+      return id;
+    }
+
+    async function getPublicIpHash() {
+      // IP hanya dicatat sebagai informasi tambahan; tidak dipakai sebagai kunci tunggal
+      // karena beberapa HP dapat berbagi satu IP Wi-Fi kantor.
+      try {
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 2500);
+        const response = await fetch("https://api.ipify.org?format=json", { cache: "no-store", signal: controller.signal });
+        clearTimeout(timeout);
+        if (!response.ok) return "";
+        const data = await response.json();
+        return data && data.ip ? await sha256Hex(String(data.ip)) : "";
+      } catch (_) { return ""; }
+    }
+
+    async function initializeDeviceVotingIdentity() {
+      if (!isVoterLockMode()) return;
+      if (!firebaseDbUrl) throw new Error("Database online wajib aktif untuk voting.");
+      const deviceId = getOrCreateVoterDeviceId();
+      const hash = await sha256Hex(`BRI-AG-DEVICE:${deviceId}`);
+      verifiedVoterIdHash = hash;
+      const response = await fetch(`${firebaseDbUrl}/polling_voters/${hash}.json`, { cache: "no-store" });
+      if (!response.ok) throw new Error(`Pemeriksaan status voting gagal (HTTP ${response.status}).`);
+      const existingClaim = await response.json();
+      if (existingClaim) {
+        localStorage.setItem(VOTED_DEVICE_KEY, "1");
+        verifiedVoterIdHash = hash;
+      } else {
+        // Database menjadi sumber status utama. Ini juga memungkinkan peserta
+        // memilih kembali setelah admin melakukan reset suara di Firebase.
+        localStorage.removeItem(VOTED_DEVICE_KEY);
+      }
+      renderVoteState();
+    }
+
+    async function claimVoterIdentity(hash, candidateId) {
+      const publicIpHash = await getPublicIpHash();
+      const claim = {
+        voterHash: hash,
+        candidateId: String(candidateId),
+        createdAt: Date.now(),
+        source: "mobile-qr-device-lock",
+        publicIpHash: publicIpHash || null
+      };
+      const response = await fetch(`${firebaseDbUrl}/polling_voters/${hash}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "If-Match": "null" },
+        body: JSON.stringify(claim)
+      });
+      if (response.status === 412) return false;
+      if (!response.ok) throw new Error(`Gagal mengunci perangkat peserta (HTTP ${response.status}).`);
+      return true;
+    }
+
+    async function incrementCandidateVoteAtomic(candidateId, expectedCandidate) {
+      const path = `${firebaseDbUrl}/polling_candidates/${encodeURIComponent(candidateId)}.json`;
+      for (let attempt = 0; attempt < 10; attempt++) {
+        const read = await fetch(path, { cache: "no-store", headers: { "X-Firebase-ETag": "true" } });
+        if (!read.ok) throw new Error(`Gagal membaca data kandidat (HTTP ${read.status}).`);
+        const etag = read.headers.get("ETag");
+        const current = await read.json();
+        if (!etag || !current || typeof current !== "object") throw new Error("Data kandidat tidak valid atau ETag Firebase tidak tersedia.");
+        const updated = { ...current, votes: (Number(current.votes) || 0) + 1, updatedAt: Date.now() };
+        const write = await fetch(path, {
+          method: "PUT",
+          headers: { "Content-Type": "application/json", "If-Match": etag },
+          body: JSON.stringify(updated)
+        });
+        if (write.status === 412) continue;
+        if (!write.ok) throw new Error(`Gagal menyimpan suara (HTTP ${write.status}).`);
+        return updated;
+      }
+      throw new Error("Database sedang menerima banyak perubahan. Silakan coba kembali beberapa saat lagi.");
+    }
+
     async function submitVote() {
       if (voteSubmissionInProgress) return;
       if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
-        showToast("Perangkat ini sudah mengirimkan pilihan sebelumnya.");
+        showToast("Kan tadi udah Jangan dua kali dong 😄");
+        return;
+      }
+      if (isVoterLockMode() && !verifiedVoterIdHash) {
+        showToast("Perangkat belum terverifikasi ke database. Tunggu koneksi lalu coba kembali.");
         return;
       }
       if (!selectedCandidateId) {
@@ -3742,74 +3842,77 @@
       voteSubmissionInProgress = true;
       const btn = document.getElementById("btn-submit-vote");
       const originalButtonText = btn?.textContent || "Kirim Pilihan";
-      if (btn) {
-        btn.disabled = true;
-        btn.textContent = "Mengirim...";
-      }
+      if (btn) { btn.disabled = true; btn.textContent = "Mengirim..."; }
 
       const msgInput = document.getElementById("voter-message-input");
       const msgText = String(msgInput?.value || "").trim().slice(0, 240);
       const nowTs = Date.now();
       const previousVotes = Number(target.votes) || 0;
-      const nextVotes = previousVotes + 1;
       const newMsgObj = msgText ? {
         id: "msg_" + nowTs + "_" + Math.random().toString(36).slice(2, 7),
         candidateId: target.id,
         text: msgText,
         createdAt: nowTs
       } : null;
+      let voterClaimCreated = false;
 
       try {
-        if (firebaseDbUrl) {
+        if (isVoterLockMode()) {
+          if (!firebaseDbUrl) throw new Error("Koneksi Firebase wajib aktif. Suara tidak dapat dikirim dalam mode lokal.");
+          voterClaimCreated = await claimVoterIdentity(verifiedVoterIdHash, target.id);
+          if (!voterClaimCreated) {
+            localStorage.setItem(VOTED_DEVICE_KEY, "1");
+            verifiedVoterIdHash = "";
+            renderVoteState();
+            showToast("Kan tadi udah Jangan dua kali dong 😄");
+            throw new Error("Kan tadi udah Jangan dua kali dong 😄");
+          }
+          await incrementCandidateVoteAtomic(target.id, target);
+        } else if (firebaseDbUrl) {
           const voteRes = await fetch(`${firebaseDbUrl}/polling_candidates/${encodeURIComponent(target.id)}.json`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ votes: nextVotes, updatedAt: nowTs })
+            body: JSON.stringify({ votes: previousVotes + 1, updatedAt: nowTs })
           });
           if (!voteRes.ok) throw new Error(`Gagal menyimpan suara (HTTP ${voteRes.status}).`);
+        } else {
+          target.votes = previousVotes + 1;
+          target.updatedAt = nowTs;
+          lastUpdatedCandidateId = target.id;
+          saveLocalData();
+        }
 
-          // The vote is already safely stored. A message failure must not cause a duplicate vote on retry.
-          let messageSaved = true;
-          if (newMsgObj) {
-            try {
+        let messageSaved = true;
+        if (newMsgObj) {
+          try {
+            if (firebaseDbUrl) {
               const msgRes = await fetch(`${firebaseDbUrl}/polling_messages/${encodeURIComponent(newMsgObj.id)}.json`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(newMsgObj)
               });
               messageSaved = msgRes.ok;
-            } catch (messageError) {
-              messageSaved = false;
+            } else {
+              voterMessages.unshift(newMsgObj);
+              saveLocalData();
             }
-          }
+          } catch (messageError) { messageSaved = false; }
+        }
 
-          localStorage.setItem(VOTED_DEVICE_KEY, "1");
-          if (msgInput) msgInput.value = "";
-          await syncFromOnline();
-          if (!messageSaved) {
-            showToast(`Suara untuk "${target.name}" tersimpan, tetapi pesan dukungan belum terkirim.`);
-          } else {
-            showToast(`Pilihan Anda untuk "${target.name}" berhasil dikirim!`);
-          }
-        } else {
-          target.votes = nextVotes;
-          target.updatedAt = nowTs;
-          lastUpdatedCandidateId = target.id;
-          if (newMsgObj) voterMessages.unshift(newMsgObj);
-          saveLocalData();
-          localStorage.setItem(VOTED_DEVICE_KEY, "1");
-          if (msgInput) msgInput.value = "";
-          renderAll();
-          showToast(`Pilihan Anda untuk "${target.name}" berhasil disimpan di perangkat ini.`);
-        }
+        localStorage.setItem(VOTED_DEVICE_KEY, "1");
+        verifiedVoterIdHash = "";
+        if (msgInput) msgInput.value = "";
+        if (firebaseDbUrl) await syncFromOnline();
+        else renderAll();
+        if (!messageSaved) showToast("Pilihan sudah disimpan, tetapi pesan dukungan belum terkirim.");
+        else showToast("Pilihan sudah disimpan. Terima kasih atas partisipasi Anda.");
       } catch (e) {
-        // Keep the voter eligible to retry when the server did not accept the vote.
-        target.votes = previousVotes;
-        localStorage.removeItem(VOTED_DEVICE_KEY);
-        if (btn) {
-          btn.disabled = false;
-          btn.textContent = originalButtonText;
+        if (voterClaimCreated) {
+          // Lepaskan klaim hanya bila penyimpanan suara gagal agar peserta dapat mencoba kembali.
+          try { await fetch(`${firebaseDbUrl}/polling_voters/${verifiedVoterIdHash || ""}.json`, { method: "DELETE" }); } catch (_) {}
         }
+        if (!localStorage.getItem(VOTED_DEVICE_KEY)) target.votes = previousVotes;
+        if (btn) { btn.disabled = false; btn.textContent = originalButtonText; }
         showToast(e?.message || "Pilihan gagal dikirim. Periksa koneksi internet lalu coba lagi.");
       } finally {
         voteSubmissionInProgress = false;
@@ -3835,6 +3938,8 @@
       const banner = document.getElementById("already-voted-banner");
       const submitBtn = document.getElementById("btn-submit-vote");
       const msgInput = document.getElementById("voter-message-input");
+      const gate = document.getElementById("voter-identity-gate");
+      const selection = document.getElementById("voter-selection-area");
 
       if (banner) banner.classList.toggle("hidden", !alreadyVoted);
       if (submitBtn) {
@@ -3842,6 +3947,8 @@
         submitBtn.textContent = alreadyVoted ? "Pilihan Sudah Terkirim" : "Kirim Pilihan";
       }
       if (msgInput) msgInput.disabled = alreadyVoted;
+      if (gate) gate.classList.add("hidden");
+      if (selection) selection.classList.toggle("hidden", isVoterLockMode() && alreadyVoted);
     }
 
     function renderCandidatePickGrid() {
@@ -4673,6 +4780,9 @@
           });
         }
         await fetch(`${firebaseDbUrl}/polling_messages.json`, { method: "DELETE" });
+        // Reset juga menghapus daftar identitas yang sudah menggunakan hak suara,
+        // sehingga pemungutan suara baru dapat dimulai dari kondisi bersih.
+        await fetch(`${firebaseDbUrl}/polling_voters.json`, { method: "DELETE" });
         await syncFromOnline();
       } else {
         saveLocalData();
@@ -4798,6 +4908,9 @@
 
         saveLocalData();
         updateConnectionPill(true);
+        if (isVoterLockMode()) {
+          await initializeDeviceVotingIdentity();
+        }
         renderAll();
         setMobileDatabaseWaiting(false);
       } catch (e) {
