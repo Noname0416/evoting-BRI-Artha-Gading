@@ -2348,7 +2348,7 @@
               </div>
             </div>
             <div id="already-voted-banner" class="alert-box is-success hidden" role="status" aria-live="polite">
-              <strong style="display:block; font-size:1.12rem;">Kan tadi udah Jangan dua kali dong 😄</strong>
+              <strong style="display:block; font-size:1.12rem;">Kan tadi udah Jangan dua kali dong 😄 by IT Artha gading</strong>
               <div style="margin-top:5px;">Pilihan Anda sudah tersimpan. Terima kasih atas partisipasinya!</div>
             </div>
 
@@ -3903,7 +3903,7 @@ Mulai VOTING FINAL khusus kandidat tersebut? Hasil awal akan diarsipkan, lalu su
     async function submitVote() {
       if (voteSubmissionInProgress) return;
       if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
-        showToast("Kan tadi udah Jangan dua kali dong 😄");
+        showToast("Kan tadi udah Jangan dua kali dong 😄 By IT Artha Gading");
         return;
       }
       if (isVoterLockMode() && !verifiedVoterIdHash) {
@@ -3945,8 +3945,8 @@ Mulai VOTING FINAL khusus kandidat tersebut? Hasil awal akan diarsipkan, lalu su
             localStorage.setItem(VOTED_DEVICE_KEY, "1");
             verifiedVoterIdHash = "";
             renderVoteState();
-            showToast("Kan tadi udah Jangan dua kali dong 😄");
-            throw new Error("Kan tadi udah Jangan dua kali dong 😄");
+            showToast("Kan tadi udah Jangan dua kali dong 😄 IT Artha Gading");
+            throw new Error("Kan tadi udah Jangan dua kali dong 😄 IT Artha Gading");
           }
           await incrementCandidateVoteAtomic(target.id, target);
         } else if (firebaseDbUrl) {
