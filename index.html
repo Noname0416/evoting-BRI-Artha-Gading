@@ -2349,10 +2349,11 @@
             </div>
             <div id="already-voted-banner" class="alert-box is-success hidden" role="status" aria-live="polite">
               <strong style="display:block; font-size:1.12rem;">Kan tadi udah Jangan dua kali dong 😄</strong>
-              <div style="margin-top:5px;">Pilihan udah dsimpan ko. By IT ARTHA GADING</div>
+              <div style="margin-top:5px;">Pilihan Anda sudah tersimpan. Terima kasih atas partisipasinya!</div>
             </div>
 
             <div id="voter-device-status" class="hidden" role="status" aria-live="polite"></div>
+            <div id="final-round-banner" class="hidden" style="margin:10px 0;padding:12px;border-radius:12px;background:rgba(243,112,33,.10);border:1px solid rgba(243,112,33,.35);font-weight:800;text-align:center;">VOTING FINAL — Pemilihan ulang untuk kandidat dengan suara tertinggi yang seri.</div>
             <div id="voter-selection-area" class="hidden">
             <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
               <label style="margin: 0;">Ketuk Kartu Kandidat untuk Memilih:</label>
@@ -2374,6 +2375,7 @@
 
             </div>
             <div class="voter-mobile-footer-header" aria-label="Header Voting HP">
+              IT BO BRI ARTHA GADING &bull; E-Voting &amp; Polling Kandidat Real-Time
               <div style="margin-top:5px; font-size:0.68rem; font-weight:600; opacity:0.9;">Copyright &copy; IT ARTHA GADING 2026</div>
             </div>
           </div>
@@ -2390,6 +2392,9 @@
             <p class="card-subtitle">Rekapitulasi suara dan pengumuman peringkat teratas dalam bagan podium interaktif</p>
           </div>
           <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <span class="hasil-admin-actions" style="display:inline-flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-start-final-vote" class="btn-orange btn-sm" style="display:none;" onclick="startFinalVoteRound()">Mulai Voting Final (Suara Seri)</button>
+            </span>
             <button type="button" class="btn-bri btn-sm" onclick="replayPodiumAnimation()">Putar Ulang Podium</button>
             <button type="button" class="btn-outline btn-sm" onclick="switchTab('vote')">Kembali ke Pilih Kandidat</button>
           </div>
@@ -2778,6 +2783,7 @@
 
     let candidates = [];
     let voterMessages = [];
+    let activeVotingRound = { type: "normal", candidateIds: [], roundNumber: 1, originalResults: [], history: [] };
     let selectedCandidateId = null;
     let voteSubmissionInProgress = false;
     let verifiedVoterIdHash = "";
@@ -3538,11 +3544,87 @@
     }
 
     function getSortedCandidates() {
-      return [...candidates].sort((a, b) => {
+      const eligible = activeVotingRound?.type === "final" && Array.isArray(activeVotingRound.candidateIds) && activeVotingRound.candidateIds.length
+        ? candidates.filter(c => activeVotingRound.candidateIds.includes(String(c.id)))
+        : candidates;
+      return [...eligible].sort((a, b) => {
         const diffVotes = (Number(b.votes) || 0) - (Number(a.votes) || 0);
         if (diffVotes !== 0) return diffVotes;
         return (Number(a.updatedAt) || 0) - (Number(b.updatedAt) || 0);
       });
+    }
+
+    function getTopVoteTie(sortedList = getSortedCandidates()) {
+      if (!sortedList.length) return [];
+      const maxVotes = Number(sortedList[0].votes) || 0;
+      if (maxVotes <= 0) return [];
+      return sortedList.filter(c => (Number(c.votes) || 0) === maxVotes);
+    }
+
+    function updateFinalVoteButton() {
+      const btn = document.getElementById("btn-start-final-vote");
+      if (!btn) return;
+      const tied = getTopVoteTie();
+      btn.style.display = tied.length >= 2 ? "inline-flex" : "none";
+      btn.textContent = activeVotingRound?.type === "final" ? "Ulang Voting Final (Masih Seri)" : "Mulai Voting Final (Suara Seri)";
+    }
+
+    async function startFinalVoteRound() {
+      if (isVoterLockMode()) return;
+      const currentSorted = getSortedCandidates();
+      const tied = getTopVoteTie(currentSorted);
+      if (tied.length < 2) {
+        showToast("Tidak ada hasil seri pada suara tertinggi.");
+        updateFinalVoteButton();
+        return;
+      }
+      if (!firebaseDbUrl) {
+        showToast("Voting final membutuhkan koneksi Firebase online.");
+        return;
+      }
+      const names = tied.map(c => c.name).join(", ");
+      const nextRoundNumber = Math.max(1, Number(activeVotingRound?.roundNumber) || 1) + 1;
+      if (!confirm(`Suara tertinggi seri (${tied[0].votes} suara): ${names}.
+
+Mulai VOTING FINAL khusus kandidat tersebut? Hasil awal akan diarsipkan, lalu suara dan daftar perangkat untuk putaran final direset.`)) return;
+
+      const now = Date.now();
+      const previousResults = currentSorted.map(c => ({ id: c.id, name: c.name, votes: Number(c.votes) || 0 }));
+      const archivedOriginal = activeVotingRound?.type === "final" && Array.isArray(activeVotingRound.originalResults) && activeVotingRound.originalResults.length
+        ? activeVotingRound.originalResults
+        : candidates.map(c => ({ id: c.id, name: c.name, votes: Number(c.votes) || 0 }));
+      const history = Array.isArray(activeVotingRound?.history) ? [...activeVotingRound.history] : [];
+      if (activeVotingRound?.type === "final") history.push({ roundNumber: Number(activeVotingRound.roundNumber) || 2, results: previousResults, completedAt: now });
+      const nextRound = {
+        type: "final",
+        roundNumber: nextRoundNumber,
+        candidateIds: tied.map(c => String(c.id)),
+        originalResults: archivedOriginal,
+        history,
+        startedAt: now,
+        status: "active"
+      };
+
+      try {
+        const updates = { polling_round: nextRound, polling_messages: null, polling_voters: null };
+        candidates.forEach(c => { updates[`polling_candidates/${c.id}/votes`] = 0; updates[`polling_candidates/${c.id}/updatedAt`] = now; });
+        const res = await fetch(`${firebaseDbUrl}.json`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(updates)
+        });
+        if (!res.ok) throw new Error(`Gagal memulai voting final (HTTP ${res.status}).`);
+        activeVotingRound = nextRound;
+        candidates = candidates.map(c => ({ ...c, votes: 0, updatedAt: now }));
+        voterMessages = [];
+        selectedCandidateId = null;
+        localStorage.removeItem(VOTED_DEVICE_KEY);
+        await syncFromOnline();
+        switchTab("vote");
+        showToast(`Voting final putaran ${nextRoundNumber} dimulai. Peserta hanya dapat memilih ${tied.length} kandidat yang seri.`);
+      } catch (err) {
+        showToast(err?.message || "Voting final gagal dimulai. Periksa koneksi Firebase.");
+      }
     }
 
     function getMessagesForCandidate(candidateId) {
@@ -3821,7 +3903,7 @@
     async function submitVote() {
       if (voteSubmissionInProgress) return;
       if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
-        showToast("Kan tadi udah Jangan dua kali dong 😄 By IT ARTHA GADING");
+        showToast("Kan tadi udah Jangan dua kali dong 😄");
         return;
       }
       if (isVoterLockMode() && !verifiedVoterIdHash) {
@@ -3833,8 +3915,8 @@
         return;
       }
       const target = candidates.find(c => String(c.id) === String(selectedCandidateId));
-      if (!target) {
-        showToast("Kandidat tidak ditemukan. Silakan pilih kembali.");
+      if (!target || (activeVotingRound?.type === "final" && !activeVotingRound.candidateIds.includes(String(target.id)))) {
+        showToast("Kandidat tidak termasuk dalam daftar voting putaran ini.");
         return;
       }
 
@@ -3863,8 +3945,8 @@
             localStorage.setItem(VOTED_DEVICE_KEY, "1");
             verifiedVoterIdHash = "";
             renderVoteState();
-            showToast("Kan tadi udah Jangan dua kali dong 😄 By IT ARTHA GADING");
-            throw new Error("Kan tadi udah Jangan dua kali dong 😄 By IT ARTHA GADING");
+            showToast("Kan tadi udah Jangan dua kali dong 😄");
+            throw new Error("Kan tadi udah Jangan dua kali dong 😄");
           }
           await incrementCandidateVoteAtomic(target.id, target);
         } else if (firebaseDbUrl) {
@@ -3939,6 +4021,8 @@
       const msgInput = document.getElementById("voter-message-input");
       const gate = document.getElementById("voter-identity-gate");
       const selection = document.getElementById("voter-selection-area");
+      const finalBanner = document.getElementById("final-round-banner");
+      if (finalBanner) finalBanner.classList.toggle("hidden", activeVotingRound?.type !== "final");
 
       if (banner) banner.classList.toggle("hidden", !alreadyVoted);
       if (submitBtn) {
@@ -4140,6 +4224,11 @@
 
     function renderPodium() {
       updateAllCandidateRanks();
+      updateFinalVoteButton();
+      const titleEl = document.querySelector("#section-selesai .card-title");
+      if (titleEl) titleEl.textContent = activeVotingRound?.type === "final" ? `Hasil Voting Final • Putaran ${Number(activeVotingRound.roundNumber) || 2}` : "Hasil Podium • Peringkat #1, #2 & #3";
+      const subtitleEl = document.querySelector("#section-selesai .card-subtitle");
+      if (subtitleEl) subtitleEl.textContent = activeVotingRound?.type === "final" ? "Hasil pemungutan suara final khusus kandidat yang sebelumnya memperoleh suara tertinggi sama." : "Rekapitulasi suara dan pengumuman peringkat teratas dalam bagan podium interaktif";
       const container = document.getElementById("podium-container");
       if (!container) return;
 
@@ -4768,6 +4857,7 @@
       const nowTs = Date.now();
       candidates = candidates.map((c, idx) => ({ ...c, votes: 0, updatedAt: nowTs + idx }));
       voterMessages = [];
+      activeVotingRound = { type: "normal", candidateIds: [], roundNumber: 1, originalResults: [], history: [] };
       lastUpdatedCandidateId = null;
 
       if (firebaseDbUrl) {
@@ -4782,6 +4872,7 @@
         // Reset juga menghapus daftar identitas yang sudah menggunakan hak suara,
         // sehingga pemungutan suara baru dapat dimulai dari kondisi bersih.
         await fetch(`${firebaseDbUrl}/polling_voters.json`, { method: "DELETE" });
+        await fetch(`${firebaseDbUrl}/polling_round.json`, { method: "DELETE" });
         await syncFromOnline();
       } else {
         saveLocalData();
@@ -4855,13 +4946,18 @@
         return;
       }
       try {
-        const [candRes, msgRes] = await Promise.all([
+        const [candRes, msgRes, roundRes] = await Promise.all([
           fetch(`${firebaseDbUrl}/polling_candidates.json`, { cache: "no-store" }),
-          fetch(`${firebaseDbUrl}/polling_messages.json`, { cache: "no-store" })
+          fetch(`${firebaseDbUrl}/polling_messages.json`, { cache: "no-store" }),
+          fetch(`${firebaseDbUrl}/polling_round.json`, { cache: "no-store" })
         ]);
         if (!candRes.ok) throw new Error("Network error");
         const candRaw = await candRes.json();
         const msgRaw = msgRes.ok ? await msgRes.json() : null;
+        const roundRaw = roundRes.ok ? await roundRes.json() : null;
+        activeVotingRound = roundRaw && roundRaw.type === "final" && Array.isArray(roundRaw.candidateIds)
+          ? { type: "final", candidateIds: roundRaw.candidateIds.map(String), roundNumber: Number(roundRaw.roundNumber) || 2, originalResults: Array.isArray(roundRaw.originalResults) ? roundRaw.originalResults : [], history: Array.isArray(roundRaw.history) ? roundRaw.history : [], startedAt: Number(roundRaw.startedAt) || 0, status: roundRaw.status || "active" }
+          : { type: "normal", candidateIds: [], roundNumber: 1, originalResults: [], history: [] };
 
         if (candRaw && typeof candRaw === "object") {
           const list = Array.isArray(candRaw)
