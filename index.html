@@ -1653,7 +1653,32 @@
       min-width: 0;
       display: flex;
       flex-direction: column;
+      position: relative;
     }
+
+    body.voter-mobile-mode #mobile-db-wait-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 20px;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      background: var(--bg-card);
+      text-align: center;
+    }
+    #mobile-db-wait-overlay.hidden { display: none !important; }
+    .mobile-db-wait-content { max-width: 340px; }
+    .mobile-db-spinner {
+      width: 42px; height: 42px; margin: 0 auto 16px;
+      border: 4px solid var(--border-soft);
+      border-top-color: var(--bri-orange);
+      border-radius: 50%; animation: mobileDbSpin .85s linear infinite;
+    }
+    @keyframes mobileDbSpin { to { transform: rotate(360deg); } }
 
     .candidate-pick-grid-compact {
       display: grid;
@@ -2298,6 +2323,13 @@
           </aside>
 
           <div class="candidates-compact-panel">
+            <div id="mobile-db-wait-overlay" class="hidden" role="status" aria-live="polite">
+              <div class="mobile-db-wait-content">
+                <div class="mobile-db-spinner" aria-hidden="true"></div>
+                <h3 style="margin: 0 0 8px; color: var(--text-main);">Menghubungkan ke Database</h3>
+                <p id="mobile-db-wait-message" style="margin: 0; color: var(--text-muted); line-height: 1.5;">Mohon tunggu, kami sedang menghubungkan perangkat Anda ke database voting.</p>
+              </div>
+            </div>
             <div id="already-voted-banner" class="alert-box is-success hidden">
               Pilihan Anda dari perangkat ini sudah berhasil dikirim. Terima kasih atas partisipasinya!
               <div style="margin-top: 8px;">
@@ -4679,9 +4711,19 @@
       pill.textContent = isOnline ? "Online • Firebase Realtime" : "Mode Lokal";
     }
 
+    function setMobileDatabaseWaiting(isWaiting, message) {
+      if (!document.body.classList.contains("voter-mobile-mode")) return;
+      const overlay = document.getElementById("mobile-db-wait-overlay");
+      const messageEl = document.getElementById("mobile-db-wait-message");
+      if (!overlay) return;
+      if (messageEl && message) messageEl.textContent = message;
+      overlay.classList.toggle("hidden", !isWaiting);
+    }
+
     async function syncFromOnline() {
       if (!firebaseDbUrl) {
         updateConnectionPill(false);
+        setMobileDatabaseWaiting(true, "Database belum dikonfigurasi. Silakan hubungi petugas untuk mengaktifkan koneksi voting.");
         return;
       }
       try {
@@ -4738,8 +4780,10 @@
         saveLocalData();
         updateConnectionPill(true);
         renderAll();
+        setMobileDatabaseWaiting(false);
       } catch (e) {
         updateConnectionPill(false);
+        setMobileDatabaseWaiting(true, "Sedang menunggu koneksi database. Periksa jaringan internet Anda; sistem akan mencoba menghubungkan kembali secara otomatis.");
       }
     }
 
@@ -4770,6 +4814,7 @@
       const params = new URLSearchParams(window.location.search);
       if (params.get("mode") === "voter") {
         document.body.classList.add("voter-mobile-mode");
+        setMobileDatabaseWaiting(true, "Mohon tunggu, kami sedang menghubungkan perangkat Anda ke database voting.");
       }
 
       const savedTheme = localStorage.getItem(THEME_STORAGE_KEY) || "light";
