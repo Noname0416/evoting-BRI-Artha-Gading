@@ -417,6 +417,22 @@
 
     body.voter-mobile-mode .candidate-pick-card {
       cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: rgba(243, 112, 33, 0.18);
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    body.voter-mobile-mode .candidate-pick-card * {
+      touch-action: manipulation;
+    }
+
+    body.voter-mobile-mode #btn-submit-vote {
+      display: flex !important;
+      position: relative;
+      z-index: 5;
+      min-height: 48px;
+      touch-action: manipulation;
     }
 
     .voter-message-box {
@@ -2712,6 +2728,7 @@
     let candidates = [];
     let voterMessages = [];
     let selectedCandidateId = null;
+    let voteSubmissionInProgress = false;
     let pendingNewPhotoDataUrl = "";
     let firebaseDbUrl = (localStorage.getItem(FIREBASE_URL_KEY) || DEFAULT_FIREBASE_URL).replace(/\/+$/, "");
     let pollingTimer = null;
@@ -3641,82 +3658,116 @@
     }
 
     function selectCandidate(candidateId) {
-      if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") return;
-      selectedCandidateId = candidateId;
+      if (localStorage.getItem(VOTED_DEVICE_KEY) === "1" || voteSubmissionInProgress) return;
+      const exists = candidates.some(c => String(c.id) === String(candidateId));
+      if (!exists) return;
+      selectedCandidateId = String(candidateId);
       document.querySelectorAll(".candidate-pick-card").forEach(card => {
-        const isSelected = card.getAttribute("data-cand-id") === candidateId;
+        const isSelected = card.getAttribute("data-cand-id") === selectedCandidateId;
         card.classList.toggle("selected", isSelected);
+        card.setAttribute("aria-pressed", isSelected ? "true" : "false");
         const badge = card.querySelector(".pick-check-badge");
         if (badge) badge.textContent = isSelected ? "✓" : "";
       });
+      showToast("Kandidat dipilih. Silakan tekan Kirim Pilihan.");
     }
 
     async function submitVote() {
+      if (voteSubmissionInProgress) return;
       if (localStorage.getItem(VOTED_DEVICE_KEY) === "1") {
         showToast("Perangkat ini sudah mengirimkan pilihan sebelumnya.");
         return;
       }
       if (!selectedCandidateId) {
-        showToast("Silakan ketuk salah satu kartu kandidat terlebih dahulu.");
+        showToast("Silakan ketuk foto atau kartu kandidat terlebih dahulu.");
         return;
       }
-      const target = candidates.find(c => c.id === selectedCandidateId);
+      const target = candidates.find(c => String(c.id) === String(selectedCandidateId));
       if (!target) {
-        showToast("Kandidat tidak ditemukan.");
+        showToast("Kandidat tidak ditemukan. Silakan pilih kembali.");
         return;
       }
 
+      voteSubmissionInProgress = true;
       const btn = document.getElementById("btn-submit-vote");
-      if (btn) btn.disabled = true;
+      const originalButtonText = btn?.textContent || "Kirim Pilihan";
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = "Mengirim...";
+      }
 
       const msgInput = document.getElementById("voter-message-input");
       const msgText = String(msgInput?.value || "").trim().slice(0, 240);
       const nowTs = Date.now();
-      const nextVotes = (Number(target.votes) || 0) + 1;
+      const previousVotes = Number(target.votes) || 0;
+      const nextVotes = previousVotes + 1;
+      const newMsgObj = msgText ? {
+        id: "msg_" + nowTs + "_" + Math.random().toString(36).slice(2, 7),
+        candidateId: target.id,
+        text: msgText,
+        createdAt: nowTs
+      } : null;
 
-      target.votes = nextVotes;
-      target.updatedAt = nowTs;
-      lastUpdatedCandidateId = target.id;
-
-      let newMsgObj = null;
-      if (msgText) {
-        newMsgObj = {
-          id: "msg_" + nowTs + "_" + Math.random().toString(36).slice(2, 7),
-          candidateId: target.id,
-          text: msgText,
-          createdAt: nowTs
-        };
-        voterMessages.unshift(newMsgObj);
-      }
-
-      localStorage.setItem(VOTED_DEVICE_KEY, "1");
-      if (msgInput) msgInput.value = "";
-
-      if (firebaseDbUrl) {
-        try {
-          await fetch(`${firebaseDbUrl}/polling_candidates/${target.id}.json`, {
+      try {
+        if (firebaseDbUrl) {
+          const voteRes = await fetch(`${firebaseDbUrl}/polling_candidates/${encodeURIComponent(target.id)}.json`, {
             method: "PATCH",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ votes: nextVotes, updatedAt: nowTs })
           });
-          if (newMsgObj) {
-            await fetch(`${firebaseDbUrl}/polling_messages/${newMsgObj.id}.json`, {
-              method: "PUT",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify(newMsgObj)
-            });
-          }
-          await syncFromOnline();
-        } catch (e) {
-          saveLocalData();
-          renderAll();
-        }
-      } else {
-        saveLocalData();
-        renderAll();
-      }
+          if (!voteRes.ok) throw new Error(`Gagal menyimpan suara (HTTP ${voteRes.status}).`);
 
-      showToast(`Pilihan Anda untuk "${target.name}" berhasil dikirim!`);
+          // The vote is already safely stored. A message failure must not cause a duplicate vote on retry.
+          let messageSaved = true;
+          if (newMsgObj) {
+            try {
+              const msgRes = await fetch(`${firebaseDbUrl}/polling_messages/${encodeURIComponent(newMsgObj.id)}.json`, {
+                method: "PUT",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(newMsgObj)
+              });
+              messageSaved = msgRes.ok;
+            } catch (messageError) {
+              messageSaved = false;
+            }
+          }
+
+          localStorage.setItem(VOTED_DEVICE_KEY, "1");
+          if (msgInput) msgInput.value = "";
+          await syncFromOnline();
+          if (!messageSaved) {
+            showToast(`Suara untuk "${target.name}" tersimpan, tetapi pesan dukungan belum terkirim.`);
+          } else {
+            showToast(`Pilihan Anda untuk "${target.name}" berhasil dikirim!`);
+          }
+        } else {
+          target.votes = nextVotes;
+          target.updatedAt = nowTs;
+          lastUpdatedCandidateId = target.id;
+          if (newMsgObj) voterMessages.unshift(newMsgObj);
+          saveLocalData();
+          localStorage.setItem(VOTED_DEVICE_KEY, "1");
+          if (msgInput) msgInput.value = "";
+          renderAll();
+          showToast(`Pilihan Anda untuk "${target.name}" berhasil disimpan di perangkat ini.`);
+        }
+      } catch (e) {
+        // Keep the voter eligible to retry when the server did not accept the vote.
+        target.votes = previousVotes;
+        localStorage.removeItem(VOTED_DEVICE_KEY);
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = originalButtonText;
+        }
+        showToast(e?.message || "Pilihan gagal dikirim. Periksa koneksi internet lalu coba lagi.");
+      } finally {
+        voteSubmissionInProgress = false;
+        if (btn && localStorage.getItem(VOTED_DEVICE_KEY) !== "1") {
+          btn.disabled = false;
+          btn.textContent = originalButtonText;
+        }
+        renderVoteState();
+      }
     }
 
     function allowRevoteOnDevice() {
@@ -3763,6 +3814,13 @@
         const isJustUpdated = lastUpdatedCandidateId === c.id;
         const rankClass = rank <= 3 ? `is-rank-${rank}` : "";
         const msgCount = getMessagesForCandidate(c.id).length;
+        const voterMode = isVoterLockMode();
+        const avatarClickAction = voterMode
+          ? `event.stopPropagation(); handlePickCardClick('${escapeHtml(c.id)}')`
+          : `event.stopPropagation(); openCandidateProfileSlide('${escapeHtml(c.id)}', 'next')`;
+        const nameClickAction = voterMode
+          ? `event.stopPropagation(); handlePickCardClick('${escapeHtml(c.id)}')`
+          : `event.stopPropagation(); openCandidateProfileSlide('${escapeHtml(c.id)}', 'next')`;
 
         return `
           <div class="candidate-pick-card ${isSelected ? "selected" : ""} ${rankClass} ${isJustUpdated ? "just-updated" : ""}"
@@ -3775,9 +3833,9 @@
             <span class="pick-rank-pill" data-rank-badge="#${rank}">#${rank}</span>
             <span class="pick-check-badge">${isSelected ? "✓" : ""}</span>
             <div class="candidate-pick-card-top">
-              ${getAvatarHtml(c, "cand-avatar-pick cand-avatar-clickable", `event.stopPropagation(); openCandidateProfileSlide('${escapeHtml(c.id)}', 'next')`)}
+              ${getAvatarHtml(c, "cand-avatar-pick cand-avatar-clickable", avatarClickAction)}
               <div class="candidate-pick-card-body">
-                <div class="pick-name" onclick="event.stopPropagation(); openCandidateProfileSlide('${escapeHtml(c.id)}', 'next')">${escapeHtml(c.name)}</div>
+                <div class="pick-name" onclick="${nameClickAction}">${escapeHtml(c.name)}</div>
                 ${c.unit ? `<div class="pick-sub">${escapeHtml(c.unit)}</div>` : `<div class="pick-sub">Kandidat CAK</div>`}
                 <div class="pick-realtime-bar-wrap">
                   <div class="pick-realtime-numbers">
